@@ -1,0 +1,328 @@
+/**
+ * Wireframe UI Framework
+ * Modals Component
+ */
+
+/*   MODAL BACKDROP   */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-index-modal);
+  display: none;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  outline: 0;
+}
+
+.modal.show {
+  display: block;
+}
+
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-index-modal-backdrop);
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-backdrop.show {
+  opacity: 1;
+}
+
+/*   MODAL DIALOG   */
+.modal-dialog {
+  position: relative;
+  width: auto;
+  margin: var(--spacing-xl);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  min-height: calc(100% - calc(var(--spacing-xl) * 2));
+}
+
+.modal-dialog-centered {
+  display: flex;
+  align-items: center;
+  min-height: calc(100% - calc(var(--spacing-xl) * 2));
+}
+
+.modal-dialog-scrollable {
+  max-height: calc(100% - calc(var(--spacing-xl) * 2));
+}
+
+.modal-dialog-scrollable .modal-content {
+  max-height: calc(100vh - calc(var(--spacing-xl) * 2));
+  overflow: hidden;
+}
+
+.modal-dialog-scrollable .modal-body {
+  overflow-y: auto;
+}
+
+/*   MODAL CONTENT   */
+.modal-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  pointer-events: auto;
+  background-color: var(--color-bg-primary);
+  border: var(--border-width-medium) solid var(--color-border-primary);
+  outline: 0;
+}
+
+/*   MODAL HEADER   */
+.modal-header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-lg);
+  border-bottom: var(--border-width-thin) solid var(--color-border-primary);
+}
+
+.modal-title {
+  margin-bottom: 0;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  color: var(--color-text-primary);
+}
+
+.modal-header .btn-close {
+  padding: 0;
+  margin: calc(var(--spacing-sm) * -1) calc(var(--spacing-sm) * -1) calc(var(--spacing-sm) * -1) auto;
+}
+
+/*   MODAL BODY   */
+.modal-body {
+  position: relative;
+  flex: 1 1 auto;
+  padding: var(--spacing-lg);
+  color: var(--color-text-primary);
+}
+
+/*   MODAL FOOTER   */
+.modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: flex-end;
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-top: var(--border-width-thin) solid var(--color-border-primary);
+  gap: var(--spacing-sm);
+}
+
+.modal-footer > * {
+  margin: 0;
+}
+
+/*   MODAL SIZES   */
+.modal-sm {
+  max-width: 400px;
+}
+
+.modal-lg {
+  max-width: 800px;
+}
+
+.modal-xl {
+  max-width: 1140px;
+}
+
+.modal-fullscreen {
+  width: 100vw;
+  max-width: none;
+  height: 100%;
+  margin: 0;
+}
+
+.modal-fullscreen .modal-content {
+  height: 100%;
+  border: 0;
+}
+
+/*   CLOSE BUTTON   */
+.btn-close {
+  box-sizing: content-box;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  color: var(--color-text-primary);
+  background: transparent;
+  border: var(--border-width-thin) solid var(--color-border-primary);
+  opacity: 1;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  position: relative;
+}
+
+.btn-close:hover {
+  color: var(--color-text-primary);
+  border-color: var(--color-text-primary);
+  opacity: 1;
+}
+
+.btn-close:focus {
+  outline: var(--border-width-medium) solid var(--color-accent-blue);
+  outline-offset: 2px;
+}
+
+.btn-close::before,
+.btn-close::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 60%;
+  height: var(--border-width-medium);
+  background-color: var(--color-text-primary);
+}
+
+.btn-close::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.btn-close::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+/* Scrollbar Styling */
+.modal-dialog-scrollable .modal-body {
+    overflow-y: auto;
+    scroll-behavior: smooth;
+    padding-right: calc(var(--spacing-lg) + 8px);
+}
+
+    /* Custom scrollbar styling for modal (Webkit browsers - Chrome, Safari, Edge) */
+    .modal-dialog-scrollable .modal-body::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    .modal-dialog-scrollable .modal-body::-webkit-scrollbar-track {
+        background: var(--color-bg-secondary);
+        border-left: var(--border-width-thin) solid var(--color-border-primary);
+    }
+
+    .modal-dialog-scrollable .modal-body::-webkit-scrollbar-thumb {
+        background: var(--color-border-secondary);
+        border-left: var(--border-width-thin) solid var(--color-border-primary);
+    }
+
+        .modal-dialog-scrollable .modal-body::-webkit-scrollbar-thumb:hover {
+            background: var(--color-text-tertiary);
+        }
+
+/* Firefox scrollbar styling */
+.modal-dialog-scrollable .modal-body {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-secondary) var(--color-bg-secondary);
+}
+
+    /* Add visual indicator that content is scrollable */
+    .modal-dialog-scrollable .modal-body::before {
+        content: '';
+        position: sticky;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(to bottom, var(--color-border-primary), transparent);
+        display: block;
+        margin: calc(var(--spacing-lg) * -1) calc(var(--spacing-lg) * -1) var(--spacing-md);
+        z-index: 1;
+    }
+
+    .modal-dialog-scrollable .modal-body::after {
+        content: '';
+        position: sticky;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(to top, var(--color-border-primary), transparent);
+        display: block;
+        margin: var(--spacing-md) calc(var(--spacing-lg) * -1) calc(var(--spacing-lg) * -1);
+        z-index: 1;
+    }
+
+    /* Improve spacing when content is not overflowing */
+    .modal-dialog-scrollable .modal-body:not(:hover):not(:focus-within) {
+        padding-right: var(--spacing-lg);
+    }
+
+    /* Better focus indicator for scrollable content */
+    .modal-dialog-scrollable .modal-body:focus-within {
+        outline: none;
+    }
+
+/*   ANIMATIONS   */
+@keyframes modal-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modal-fade-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+}
+
+.modal.show .modal-dialog {
+  animation: modal-fade-in var(--transition-normal);
+}
+
+/*   RESPONSIVE   */
+@media (min-width: 576px) {
+  .modal-dialog {
+    max-width: 500px;
+    margin: var(--spacing-2xl) auto;
+  }
+  
+  .modal-dialog-centered {
+    min-height: calc(100% - calc(var(--spacing-2xl) * 2));
+  }
+  
+  .modal-dialog-scrollable {
+    max-height: calc(100% - calc(var(--spacing-2xl) * 2));
+  }
+  
+  .modal-dialog-scrollable .modal-content {
+    max-height: calc(100vh - calc(var(--spacing-2xl) * 2));
+  }
+  
+  .modal-sm {
+    max-width: 400px;
+  }
+}
+
+@media (min-width: 992px) {
+  .modal-lg,
+  .modal-xl {
+    max-width: 800px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .modal-xl {
+    max-width: 1140px;
+  }
+}

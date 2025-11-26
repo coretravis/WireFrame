@@ -1,0 +1,67 @@
+@inherits BaseComponent
+
+<nav class="pager" aria-label="pagination" @attributes="FilteredAttributes">
+    <ul class="pager-list">
+        @if (ShowPrevious)
+        {
+            <li class="pager-item @(CurrentPage == 1 ? "disabled" : "")">
+                <a href="#" 
+                   class="pager-link" 
+                   @onclick="() => ChangePage(CurrentPage - 1)"
+                   @onclick:preventDefault>
+                    ← Previous
+                </a>
+            </li>
+        }
+
+        @if (ShowPages)
+        {
+            @for (int i = StartPage; i <= EndPage; i++)
+            {
+                var pageNumber = i;
+                <li class="pager-item @(CurrentPage == pageNumber ? "active" : "")">
+                    <a href="#" 
+                       class="pager-link" 
+                       @onclick="() => ChangePage(pageNumber)"
+                       @onclick:preventDefault>
+                        @pageNumber
+                    </a>
+                </li>
+            }
+        }
+
+        @if (ShowNext)
+        {
+            <li class="pager-item @(CurrentPage == TotalPages ? "disabled" : "")">
+                <a href="#" 
+                   class="pager-link" 
+                   @onclick="() => ChangePage(CurrentPage + 1)"
+                   @onclick:preventDefault>
+                    Next →
+                </a>
+            </li>
+        }
+    </ul>
+</nav>
+
+@code {
+    [Parameter] public int CurrentPage { get; set; } = 1;
+    [Parameter] public int TotalPages { get; set; } = 1;
+    [Parameter] public int MaxVisiblePages { get; set; } = 5;
+    [Parameter] public bool ShowPrevious { get; set; } = true;
+    [Parameter] public bool ShowNext { get; set; } = true;
+    [Parameter] public bool ShowPages { get; set; } = true;
+    [Parameter] public EventCallback<int> OnPageChanged { get; set; }
+    
+    private int StartPage => Math.Max(1, CurrentPage - MaxVisiblePages / 2);
+    private int EndPage => Math.Min(TotalPages, StartPage + MaxVisiblePages - 1);
+
+    private async Task ChangePage(int page)
+    {
+        if (page >= 1 && page <= TotalPages && page != CurrentPage)
+        {
+            CurrentPage = page;
+            await OnPageChanged.InvokeAsync(page);
+        }
+    }
+}

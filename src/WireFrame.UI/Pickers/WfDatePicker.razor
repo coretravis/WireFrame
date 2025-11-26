@@ -1,0 +1,249 @@
+@inherits BaseComponent
+
+<div class="form-group @ContainerClass">
+    @if (!string.IsNullOrEmpty(Label))
+    {
+        <label class="form-label @(Required ? "form-label-required" : "")" for="@Id">@Label</label>
+    }
+
+    <div class="date-picker @CssClass">
+        <div class="date-picker-input-wrapper">
+            <input id="@Id"
+                   type="text"
+                   class="form-input date-picker-input"
+                   value="@(SelectedDate?.ToString(DisplayFormat) ?? "")"
+                   placeholder="@Placeholder"
+                   disabled="@Disabled"
+                   readonly="true"
+                   @onfocus="OpenPicker"
+                   @attributes="FilteredAttributes" />
+            <span class="date-picker-icon">📅</span>
+        </div>
+
+        @if (IsPickerOpen)
+        {
+            <div class="date-picker-backdrop" @onclick="ClosePicker"></div>
+            <div class="date-picker-panel">
+                <div class="date-picker-header">
+                    <button type="button" class="btn btn-icon date-picker-nav" @onclick="PreviousMonth">‹</button>
+                    <div class="date-picker-header-text">
+                        <select class="date-picker-select" @bind="CurrentMonth">
+                            @for (int i = 1; i <= 12; i++)
+                            {
+                                <option value="@i">@(new DateTime(2000, i, 1).ToString("MMMM"))</option>
+                            }
+                        </select>
+                        <select class="date-picker-select" @bind="CurrentYear">
+                            @for (int year = MinYear; year <= MaxYear; year++)
+                            {
+                                <option value="@year">@year</option>
+                            }
+                        </select>
+                    </div>
+                    <button type="button" class="btn btn-icon date-picker-nav" @onclick="NextMonth">›</button>
+                </div>
+
+                <div class="date-picker-calendar">
+                    <div class="date-picker-weekdays">
+                        @foreach (var day in new[] { "Su", "Mo", "Tu", "We", "Th", "Fr", "Sa" })
+                        {
+                            <div class="date-picker-weekday">@day</div>
+                        }
+                    </div>
+                    <div class="date-picker-days">
+                        @foreach (var date in GetCalendarDays())
+                        {
+                            <button type="button"
+                                    class="date-picker-day @GetDayClass(date)"
+                                    disabled="@(!IsDateInCurrentMonth(date) || IsDateDisabled(date))"
+                                    @onclick="() => SelectDate(date)">
+                                @date.Day
+                            </button>
+                        }
+                    </div>
+                </div>
+
+                <div class="date-picker-footer">
+                    <button type="button" class="btn btn-sm" @onclick="SelectToday">Today</button>
+                    <button type="button" class="btn btn-sm" @onclick="ClearDate">Clear</button>
+                </div>
+            </div>
+        }
+    </div>
+
+    @if (!string.IsNullOrEmpty(HelpText))
+    {
+        <small class="form-help">@HelpText</small>
+    }
+
+    @if (!string.IsNullOrEmpty(ErrorMessage))
+    {
+        <small class="form-error">@ErrorMessage</small>
+    }
+</div>
+
+@code {
+    [Parameter] public DateTime? SelectedDate { get; set; }
+    [Parameter] public EventCallback<DateTime?> SelectedDateChanged { get; set; }
+    [Parameter] public string? Label { get; set; }
+    [Parameter] public string? Placeholder { get; set; } = "Select date";
+    [Parameter] public string? HelpText { get; set; }
+    [Parameter] public string? ErrorMessage { get; set; }
+    [Parameter] public bool Required { get; set; }
+    [Parameter] public bool Disabled { get; set; }
+    [Parameter] public DateTime? MinDate { get; set; }
+    [Parameter] public DateTime? MaxDate { get; set; }
+    [Parameter] public string DisplayFormat { get; set; } = "MM/dd/yyyy";
+    [Parameter] public PickerSize Size { get; set; } = PickerSize.Medium;
+    [Parameter] public ValidationState State { get; set; } = ValidationState.None;
+    [Parameter] public string ContainerClass { get; set; } = "";
+    
+    private string Id { get; set; } = Guid.NewGuid().ToString("N");
+    private bool IsPickerOpen { get; set; }
+    private int CurrentMonth { get; set; }
+    private int CurrentYear { get; set; }
+    private int MinYear => MinDate?.Year ?? DateTime.Now.Year - 100;
+    private int MaxYear => MaxDate?.Year ?? DateTime.Now.Year + 100;
+
+    protected override void OnInitialized()
+    {
+        var referenceDate = SelectedDate ?? DateTime.Today;
+        CurrentMonth = referenceDate.Month;
+        CurrentYear = referenceDate.Year;
+    }
+
+    protected override string GetCssClass()
+    {
+        var classes = new List<string>();
+
+        classes.Add(Size switch
+        {
+            PickerSize.Small => "date-picker-sm",
+            PickerSize.Large => "date-picker-lg",
+            _ => ""
+        });
+
+        classes.Add(State switch
+        {
+            ValidationState.Valid => "date-picker-valid",
+            ValidationState.Invalid => "date-picker-invalid",
+            _ => ""
+        });
+
+        if (IsPickerOpen) classes.Add("open");
+
+        return string.Join(" ", classes.Where(c => !string.IsNullOrEmpty(c)));
+    }
+
+    private void OpenPicker()
+    {
+        if (!Disabled)
+        {
+            IsPickerOpen = true;
+        }
+    }
+
+    private void ClosePicker()
+    {
+        IsPickerOpen = false;
+    }
+
+    private void PreviousMonth()
+    {
+        if (CurrentMonth == 1)
+        {
+            CurrentMonth = 12;
+            CurrentYear--;
+        }
+        else
+        {
+            CurrentMonth--;
+        }
+    }
+
+    private void NextMonth()
+    {
+        if (CurrentMonth == 12)
+        {
+            CurrentMonth = 1;
+            CurrentYear++;
+        }
+        else
+        {
+            CurrentMonth++;
+        }
+    }
+
+    private async Task SelectDate(DateTime date)
+    {
+        if (IsDateInCurrentMonth(date) && !IsDateDisabled(date))
+        {
+            SelectedDate = date;
+            await SelectedDateChanged.InvokeAsync(SelectedDate);
+            IsPickerOpen = false;
+        }
+    }
+
+    private async Task SelectToday()
+    {
+        SelectedDate = DateTime.Today;
+        CurrentMonth = DateTime.Today.Month;
+        CurrentYear = DateTime.Today.Year;
+        await SelectedDateChanged.InvokeAsync(SelectedDate);
+        IsPickerOpen = false;
+    }
+
+    private async Task ClearDate()
+    {
+        SelectedDate = null;
+        await SelectedDateChanged.InvokeAsync(SelectedDate);
+        IsPickerOpen = false;
+    }
+
+    private List<DateTime> GetCalendarDays()
+    {
+        var firstDayOfMonth = new DateTime(CurrentYear, CurrentMonth, 1);
+        var startDate = firstDayOfMonth.AddDays(-(int)firstDayOfMonth.DayOfWeek);
+        var days = new List<DateTime>();
+
+        for (int i = 0; i < 42; i++)
+        {
+            days.Add(startDate.AddDays(i));
+        }
+
+        return days;
+    }
+
+    private bool IsDateInCurrentMonth(DateTime date)
+    {
+        return date.Month == CurrentMonth && date.Year == CurrentYear;
+    }
+
+    private bool IsDateDisabled(DateTime date)
+    {
+        if (MinDate.HasValue && date < MinDate.Value.Date)
+            return true;
+        if (MaxDate.HasValue && date > MaxDate.Value.Date)
+            return true;
+        return false;
+    }
+
+    private string GetDayClass(DateTime date)
+    {
+        var classes = new List<string>();
+
+        if (!IsDateInCurrentMonth(date))
+            classes.Add("other-month");
+
+        if (SelectedDate.HasValue && date.Date == SelectedDate.Value.Date)
+            classes.Add("selected");
+
+        if (date.Date == DateTime.Today)
+            classes.Add("today");
+
+        return string.Join(" ", classes);
+    }
+
+    public enum PickerSize { Small, Medium, Large }
+    public enum ValidationState { None, Valid, Invalid }
+}

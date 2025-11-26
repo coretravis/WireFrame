@@ -1,0 +1,16 @@
+@inherits BaseComponent
+
+<div @attributes="FilteredAttributes" class="@CssClass">
+    @ChildContent
+</div>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public bool Fluid { get; set; }
+    
+
+    protected override string GetCssClass()
+    {
+        return Fluid ? "container-fluid" : "container";
+    }
+}

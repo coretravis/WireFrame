@@ -1,0 +1,131 @@
+@inherits BaseComponent
+
+<div class="@CssClass" @attributes="FilteredAttributes">
+    @if (!string.IsNullOrEmpty(Title))
+    {
+        <div class="chart-header">
+            <h3 class="chart-title">@Title</h3>
+            @if (!string.IsNullOrEmpty(Subtitle))
+            {
+                <p class="chart-subtitle">@Subtitle</p>
+            }
+        </div>
+    }
+
+    <div class="chart-container">
+        <svg class="pie-chart-svg" viewBox="0 0 200 200">
+            @{
+                double currentAngle = 0;
+                double total = Data.Sum(d => d.Value);
+
+                foreach (var item in Data)
+                {
+                    var percentage = item.Value / total;
+                    var angle = percentage * 360;
+                    var color = GetColor(Data.IndexOf(item));
+
+                    <path d="@GetPieSlicePath(100, 100, 80, currentAngle, currentAngle + angle)"
+                          fill="@color"
+                          stroke="var(--color-bg-primary)"
+                          stroke-width="2"
+                          class="pie-slice">
+                        <title>@item.Label: @item.Value.ToString("F2") (@((percentage * 100).ToString("F1"))%)</title>
+                    </path>
+
+                    currentAngle += angle;
+                }
+            }
+
+            @if (ShowCenterLabel)
+            {
+                <circle cx="100" cy="100" r="50" fill="var(--color-bg-primary)" />
+                @:<text x="100" y="100" class="pie-chart-center-label" text-anchor="middle" dominant-baseline="middle">@CenterLabel</text>
+            }
+        </svg>
+
+        @if (ShowLegend)
+        {
+            <div class="chart-legend">
+                @for (int i = 0; i < Data.Count; i++)
+                {
+                    var item = Data[i];
+                    var color = GetColor(i);
+                    var percentage = (item.Value / Data.Sum(d => d.Value)) * 100;
+
+                    <div class="chart-legend-item">
+                        <span class="chart-legend-color" style="background-color: @color;"></span>
+                        <span class="chart-legend-label">@item.Label</span>
+                        <span class="chart-legend-value">@item.Value.ToString("F2") (@percentage.ToString("F1")%)</span>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter] public string? Title { get; set; }
+    [Parameter] public string? Subtitle { get; set; }
+    [Parameter] public List<ChartDataPoint> Data { get; set; } = new();
+    [Parameter] public ChartSize Size { get; set; } = ChartSize.Medium;
+    [Parameter] public bool ShowLegend { get; set; } = true;
+    [Parameter] public bool ShowCenterLabel { get; set; }
+    [Parameter] public string CenterLabel { get; set; } = "Total";
+    
+    // todo: probably move these base colors to a static shared class for all chart types
+    private string[] Colors = new[]
+    {
+        "#4a9eff", // blue
+        "#4ade80", // green
+        "#fb923c", // orange
+        "#f87171", // red
+        "#a78bfa", // purple
+        "#fbbf24", // yellow
+        "#3b82f6", // blue variant
+        "#10b981"  // green variant
+    };
+
+    protected override  string GetCssClass()
+    {
+        var classes = new List<string> { "chart", "pie-chart" };
+
+        classes.Add(Size switch
+        {
+            ChartSize.Small => "chart-sm",
+            ChartSize.Large => "chart-lg",
+            ChartSize.ExtraLarge => "chart-xl",
+            _ => "chart-md"
+        });
+
+        return string.Join(" ", classes);
+    }
+
+    private string GetColor(int index)
+    {
+        return Colors[index % Colors.Length];
+    }
+
+    private string GetPieSlicePath(double cx, double cy, double radius, double startAngle, double endAngle)
+    {
+        var startRadians = (startAngle - 90) * Math.PI / 180;
+        var endRadians = (endAngle - 90) * Math.PI / 180;
+
+        var x1 = cx + radius * Math.Cos(startRadians);
+        var y1 = cy + radius * Math.Sin(startRadians);
+        var x2 = cx + radius * Math.Cos(endRadians);
+        var y2 = cy + radius * Math.Sin(endRadians);
+
+        var largeArc = endAngle - startAngle > 180 ? 1 : 0;
+
+        return $"M {cx} {cy} L {x1} {y1} A {radius} {radius} 0 {largeArc} 1 {x2} {y2} Z";
+    }
+
+    public class ChartDataPoint
+    {
+        public string Label { get; set; } = "";
+        public double Value { get; set; }
+        public string Color { get; set; } = "";
+    }
+
+    public enum ChartSize { Small, Medium, Large, ExtraLarge }
+}

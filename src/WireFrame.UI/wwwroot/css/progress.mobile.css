@@ -1,0 +1,317 @@
+/**
+ * Wireframe UI Framework
+ * Mobile Progress - Responsive progress bars, spinners, and loaders
+ */
+
+@media (max-width: 768px) {
+  
+  /*   PROGRESS BARS   */
+  .progress {
+    height: 1.25rem;
+    font-size: 11px;
+  }
+
+  .progress-bar {
+    font-size: 11px;
+  }
+
+  /*   PROGRESS SIZES   */
+  .progress-sm {
+    height: 0.625rem;
+  }
+
+  .progress-lg {
+    height: 1.75rem;
+    font-size: var(--font-size-sm);
+  }
+
+  .progress-xl {
+    height: 2.25rem;
+    font-size: var(--font-size-base);
+  }
+
+  /*   PROGRESS WITH LABEL   */
+  .progress-labeled {
+    height: 1.75rem;
+  }
+
+  .progress-label {
+    font-size: var(--font-size-sm);
+  }
+
+  /*   CIRCULAR PROGRESS   */
+  .progress-circle {
+    width: 80px;
+    height: 80px;
+  }
+
+  .progress-circle-text {
+    font-size: var(--font-size-base);
+  }
+
+  /*   CIRCULAR PROGRESS SIZES   */
+  .progress-circle-sm {
+    width: 50px;
+    height: 50px;
+  }
+
+  .progress-circle-sm .progress-circle-text {
+    font-size: var(--font-size-xs);
+  }
+
+  .progress-circle-lg {
+    width: 120px;
+    height: 120px;
+  }
+
+  .progress-circle-lg .progress-circle-text {
+    font-size: var(--font-size-xl);
+  }
+
+  /*   STEPPED PROGRESS   */
+  .progress-steps {
+    margin-bottom: var(--spacing-lg);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    flex-wrap: nowrap;
+  }
+
+  .progress-steps::before {
+    top: 1.25rem;
+  }
+
+  .progress-step {
+    min-width: 80px;
+  }
+
+  .progress-step-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .progress-step-label {
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  /*   SKELETON LOADERS   */
+  .skeleton-text {
+    height: 0.875rem;
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .skeleton-heading {
+    height: 1.5rem;
+    width: 70%;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .skeleton-avatar {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .skeleton-block {
+    height: 150px;
+  }
+
+  /*   LOADING SPINNER   */
+  .spinner {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .spinner-sm {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .spinner-lg {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  /*   LOADING DOTS   */
+  .loading-dots {
+    gap: var(--spacing-xs);
+  }
+
+  .loading-dot {
+    width: 0.625rem;
+    height: 0.625rem;
+  }
+
+  /*   LOADING BARS   */
+  .loading-bars {
+    height: 1.5rem;
+    gap: var(--spacing-xs);
+  }
+
+  .loading-bar {
+    width: 3px;
+  }
+
+  /*   FULL SCREEN LOADER   */
+  .loader-fullscreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-bg-primary);
+    z-index: var(--z-index-modal);
+  }
+
+  .loader-fullscreen .spinner {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .loader-fullscreen .loader-text {
+    margin-top: var(--spacing-lg);
+    font-size: var(--font-size-base);
+    color: var(--color-text-secondary);
+  }
+
+  /*   INLINE LOADER   */
+  .loader-inline {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+  }
+
+  /*   PROGRESS PERCENTAGE   */
+  .progress-percentage {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-xs);
+    font-size: var(--font-size-sm);
+  }
+
+  /*   PROGRESS GROUP   */
+  .progress-group {
+    margin-bottom: var(--spacing-md);
+  }
+
+  .progress-group-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-xs);
+    font-size: var(--font-size-sm);
+  }
+}
+
+/*   SMALL MOBILE (max-width: 480px)   */
+@media (max-width: 480px) {
+  .progress {
+    height: 1rem;
+    font-size: 10px;
+  }
+
+  .progress-lg {
+    height: 1.5rem;
+    font-size: 12px;
+  }
+
+  .progress-xl {
+    height: 2rem;
+    font-size: var(--font-size-sm);
+  }
+
+  .progress-circle {
+    width: 60px;
+    height: 60px;
+  }
+
+  .progress-circle-text {
+    font-size: var(--font-size-sm);
+  }
+
+  .progress-circle-lg {
+    width: 100px;
+    height: 100px;
+  }
+
+  .progress-circle-lg .progress-circle-text {
+    font-size: var(--font-size-lg);
+  }
+
+  .progress-step {
+    min-width: 60px;
+  }
+
+  .progress-step-icon {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .progress-step-label {
+    font-size: 10px;
+  }
+
+  .skeleton-avatar {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .skeleton-block {
+    height: 120px;
+  }
+
+  .spinner {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .spinner-lg {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .loading-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+  }
+
+  .loading-bars {
+    height: 1.25rem;
+  }
+}
+
+/*   LANDSCAPE MODE   */
+@media (max-height: 500px) and (orientation: landscape) {
+  .progress-steps {
+    margin-bottom: var(--spacing-md);
+  }
+
+  .progress-step-icon {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .loader-fullscreen .spinner {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}
+
+/*   REDUCED MOTION   */
+@media (prefers-reduced-motion: reduce) {
+  .spinner,
+  .loading-dots,
+  .loading-bars,
+  .progress-bar-animated {
+    animation: none;
+  }
+
+  .skeleton::after {
+    animation: none;
+  }
+}

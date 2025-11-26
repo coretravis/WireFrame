@@ -1,0 +1,149 @@
+@inherits BaseComponent
+
+<CascadingValue Value="this">
+    @ChildContent
+</CascadingValue>
+
+<div class="@CssClass" @attributes="AdditionalAttributes">
+    <div class="carousel-viewport">
+        <div class="carousel-track" style="@GetTrackStyle()">
+            @foreach (var item in _carouselItems)
+            {
+                <div class="carousel-item">
+                    @item.ChildContent
+                </div>
+            }
+        </div>
+    </div>
+
+    @if (ShowControls)
+    {
+        <button class="carousel-control carousel-control-prev" 
+                @onclick="Previous" 
+                disabled="@(CurrentIndex == 0 && !Loop)">
+            <span class="carousel-control-icon">‹</span>
+        </button>
+        <button class="carousel-control carousel-control-next" 
+                @onclick="Next" 
+                disabled="@(CurrentIndex >= TotalItems - ItemsPerView && !Loop)">
+            <span class="carousel-control-icon">›</span>
+        </button>
+    }
+
+    @if (ShowIndicators)
+    {
+        <div class="carousel-indicators">
+            @for (int i = 0; i < GetIndicatorCount(); i++)
+            {
+                var index = i;
+                <button class="@GetIndicatorClass(index)" 
+                        @onclick="() => GoToSlide(index)">
+                </button>
+            }
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public int ItemsPerView { get; set; } = 1;
+    [Parameter] public CarouselSize Size { get; set; } = CarouselSize.Medium;
+    [Parameter] public bool ShowControls { get; set; } = true;
+    [Parameter] public bool ShowIndicators { get; set; } = true;
+    [Parameter] public bool Loop { get; set; } = true;
+    [Parameter] public bool AutoPlay { get; set; }
+    [Parameter] public int AutoPlayInterval { get; set; } = 3000;
+    [Parameter] public double Gap { get; set; } = 16;
+    [Parameter] public EventCallback<int> OnSlideChange { get; set; }
+    
+    private int CurrentIndex { get; set; } = 0;
+    private int TotalItems => _carouselItems.Count;
+    private readonly List<WfCarouselItem> _carouselItems = new();
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+        {
+            StateHasChanged();
+        }
+    }
+
+    internal void AddItem(WfCarouselItem item)
+    {
+        _carouselItems.Add(item);
+        StateHasChanged();
+    }
+
+    internal void RemoveItem(WfCarouselItem item)
+    {
+        _carouselItems.Remove(item);
+        StateHasChanged();
+    }
+
+    protected override string GetCssClass()
+    {
+        var classes = new List<string> { "carousel" };
+
+        classes.Add(Size switch
+        {
+            CarouselSize.Small => "carousel-sm",
+            CarouselSize.Large => "carousel-lg",
+            CarouselSize.ExtraLarge => "carousel-xl",
+            _ => "carousel-md"
+        });
+
+        return string.Join(" ", classes);
+    }
+
+    private string GetTrackStyle()
+    {
+        var translateValue = -(CurrentIndex * (100.0 / ItemsPerView));
+        var gapValue = Gap / 16.0; // Convert px to rem
+        return $"transform: translateX({translateValue}%); gap: {gapValue}rem;";
+    }
+
+    private string GetIndicatorClass(int index)
+    {
+        return index == CurrentIndex ? "carousel-indicator active" : "carousel-indicator";
+    }
+
+    private int GetIndicatorCount()
+    {
+        return Math.Max(1, (int)Math.Ceiling((double)TotalItems / ItemsPerView));
+    }
+
+    private void Previous()
+    {
+        if (CurrentIndex > 0)
+        {
+            CurrentIndex--;
+        }
+        else if (Loop)
+        {
+            CurrentIndex = Math.Max(0, TotalItems - ItemsPerView);
+        }
+        OnSlideChange.InvokeAsync(CurrentIndex);
+    }
+
+    private void Next()
+    {
+        if (CurrentIndex < TotalItems - ItemsPerView)
+        {
+            CurrentIndex++;
+        }
+        else if (Loop)
+        {
+            CurrentIndex = 0;
+        }
+        OnSlideChange.InvokeAsync(CurrentIndex);
+    }
+
+    private void GoToSlide(int index)
+    {
+        CurrentIndex = index * ItemsPerView;
+        if (CurrentIndex >= TotalItems) CurrentIndex = Math.Max(0, TotalItems - ItemsPerView);
+        OnSlideChange.InvokeAsync(CurrentIndex);
+    }
+
+    public enum CarouselSize { Small, Medium, Large, ExtraLarge }
+}

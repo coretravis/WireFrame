@@ -1,0 +1,327 @@
+@page "/components/modals"
+
+<PageTitle>Modals - WireFrameUI</PageTitle>
+
+<h1>Modals</h1>
+<p>Modal dialogs for focused user interactions.</p>
+
+<WfDivider />
+
+<WfContainer>
+    <div class="mb-xl">
+        <h2>Basic Modal</h2>
+        <div class="example-box">
+            <WfButton Variant="WfButton.ButtonVariant.Primary" Filled="true" OnClick="() => showModal = true">
+                <WfIcon Category="WfIcon.IconCategory.Interface" Name="Expand" Size="16" />
+                Open Modal
+            </WfButton>
+        </div>
+        <WfModal Title="Modal Title" @bind-IsVisible="showModal">
+            <ChildContent>
+                <p>This is the modal content. You can put any content here.</p>
+                <p style="color: var(--color-text-secondary);">
+                    Modals are great for focusing user attention on important actions.
+                </p>
+            </ChildContent>
+            <FooterContent>
+                <WfButton Variant="WfButton.ButtonVariant.Secondary" OnClick="() => showModal = false">
+                    Cancel
+                </WfButton>
+                <WfButton Variant="WfButton.ButtonVariant.Primary" Filled="true" OnClick="() => showModal = false">
+                    Confirm
+                </WfButton>
+            </FooterContent>
+        </WfModal>
+        <WfCard>
+            <pre><code>&lt;WfButton OnClick="() =&gt; showModal = true"&gt;Open Modal&lt;/WfButton&gt;
+
+&lt;WfModal Title="Modal Title" @@bind-IsVisible="showModal"&gt;
+    &lt;ChildContent&gt;
+        &lt;p&gt;This is the modal content.&lt;/p&gt;
+    &lt;/ChildContent&gt;
+    &lt;FooterContent&gt;
+        &lt;WfButton OnClick="() =&gt; showModal = false"&gt;Cancel&lt;/WfButton&gt;
+        &lt;WfButton Variant="WfButton.ButtonVariant.Primary" Filled="true"&gt;
+            Confirm
+        &lt;/WfButton&gt;
+    &lt;/FooterContent&gt;
+&lt;/WfModal&gt;
+
+@@code {
+    private bool showModal = false;
+}</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Modal Sizes</h2>
+        <div class="example-box">
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <WfButton OnClick="() => showSmallModal = true">Small Modal</WfButton>
+                <WfButton OnClick="() => showMediumModal = true">Medium Modal</WfButton>
+                <WfButton OnClick="() => showLargeModal = true">Large Modal</WfButton>
+                <WfButton OnClick="() => showXLModal = true">Extra Large Modal</WfButton>
+            </div>
+        </div>
+        <WfModal Title="Small Modal" Size="WfModal.ModalSize.Small" @bind-IsVisible="showSmallModal">
+            <ChildContent>
+                <p>This is a small modal, perfect for quick confirmations.</p>
+            </ChildContent>
+            <FooterContent>
+                <WfButton OnClick="() => showSmallModal = false">Close</WfButton>
+            </FooterContent>
+        </WfModal>
+        <WfModal Title="Medium Modal" Size="WfModal.ModalSize.Medium" @bind-IsVisible="showMediumModal">
+            <ChildContent>
+                <p>This is a medium modal, the default size.</p>
+            </ChildContent>
+            <FooterContent>
+                <WfButton OnClick="() => showMediumModal = false">Close</WfButton>
+            </FooterContent>
+        </WfModal>
+        <WfModal Title="Large Modal" Size="WfModal.ModalSize.Large" @bind-IsVisible="showLargeModal">
+            <ChildContent>
+                <p>This is a large modal with more space for content.</p>
+            </ChildContent>
+            <FooterContent>
+                <WfButton OnClick="() => showLargeModal = false">Close</WfButton>
+            </FooterContent>
+        </WfModal>
+        <WfModal Title="Extra Large Modal" Size="WfModal.ModalSize.ExtraLarge" @bind-IsVisible="showXLModal">
+            <ChildContent>
+                <p>This is an extra large modal for complex content and forms.</p>
+            </ChildContent>
+            <FooterContent>
+                <WfButton OnClick="() => showXLModal = false">Close</WfButton>
+            </FooterContent>
+        </WfModal>
+        <WfCard>
+            <pre><code>&lt;WfModal Title="Small Modal" 
+         Size="WfModal.ModalSize.Small" 
+         @@bind-IsVisible="showSmallModal"&gt;
+    &lt;ChildContent&gt;
+        &lt;p&gt;Content&lt;/p&gt;
+    &lt;/ChildContent&gt;
+&lt;/WfModal&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Centered Modal</h2>
+        <div class="example-box">
+            <WfButton OnClick="() => showCenteredModal = true">Centered Modal</WfButton>
+        </div>
+        <WfModal Title="Centered Modal" Centered="true" @bind-IsVisible="showCenteredModal">
+            <ChildContent>
+                <p>This modal is vertically centered on the screen.</p>
+            </ChildContent>
+            <FooterContent>
+                <WfButton OnClick="() => showCenteredModal = false">Close</WfButton>
+            </FooterContent>
+        </WfModal>
+        <WfCard>
+            <pre><code>&lt;WfModal Title="Centered Modal" 
+         Centered="true" 
+         @@bind-IsVisible="showCenteredModal"&gt;
+    &lt;ChildContent&gt;
+        &lt;p&gt;Content&lt;/p&gt;
+    &lt;/ChildContent&gt;
+&lt;/WfModal&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Scrollable Modal</h2>
+        <div class="example-box">
+            <WfButton OnClick="() => showScrollableModal = true">Scrollable Content</WfButton>
+        </div>
+        <WfModal Title="Scrollable Modal" Scrollable="true" @bind-IsVisible="showScrollableModal">
+            <ChildContent>
+                @for (int i = 1; i <= 20; i++)
+                {
+                    <p>This is paragraph @i of scrollable content.</p>
+                }
+            </ChildContent>
+            <FooterContent>
+                <WfButton OnClick="() => showScrollableModal = false">Close</WfButton>
+            </FooterContent>
+        </WfModal>
+        <WfCard>
+            <pre><code>&lt;WfModal Title="Scrollable Modal" 
+         Scrollable="true" 
+         @@bind-IsVisible="showScrollableModal"&gt;
+    &lt;ChildContent&gt;
+        &lt;!-- Long content here --&gt;
+    &lt;/ChildContent&gt;
+&lt;/WfModal&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Fullscreen Modal</h2>
+        <div class="example-box">
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <WfButton OnClick="() => showFullscreenModal = true">Fullscreen</WfButton>
+                <WfButton OnClick="() => showFullscreenMobileModal = true">Fullscreen Mobile Only</WfButton>
+            </div>
+        </div>
+        <WfModal Title="Fullscreen Modal" FullScreen="true" @bind-IsVisible="showFullscreenModal">
+            <ChildContent>
+                <p>This modal is fullscreen on all devices.</p>
+            </ChildContent>
+            <FooterContent>
+                <WfButton OnClick="() => showFullscreenModal = false">Close</WfButton>
+            </FooterContent>
+        </WfModal>
+        <WfModal Title="Fullscreen Mobile" FullScreenMobile="true" @bind-IsVisible="showFullscreenMobileModal">
+            <ChildContent>
+                <p>This modal is fullscreen only on mobile devices.</p>
+            </ChildContent>
+            <FooterContent>
+                <WfButton OnClick="() => showFullscreenMobileModal = false">Close</WfButton>
+            </FooterContent>
+        </WfModal>
+        <WfCard>
+            <pre><code>&lt;WfModal Title="Fullscreen Modal" 
+         FullScreen="true" 
+         @@bind-IsVisible="showFullscreenModal"&gt;
+    &lt;ChildContent&gt;
+        &lt;p&gt;Content&lt;/p&gt;
+    &lt;/ChildContent&gt;
+&lt;/WfModal&gt;
+
+&lt;WfModal FullScreenMobile="true" @@bind-IsVisible="showModal"&gt;
+    &lt;!-- Fullscreen on mobile only --&gt;
+&lt;/WfModal&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Bottom Sheet</h2>
+        <div class="example-box">
+            <WfButton OnClick="() => showBottomSheet = true">Open Bottom Sheet</WfButton>
+        </div>
+        <WfModal Title="Bottom Sheet" BottomSheet="true" @bind-IsVisible="showBottomSheet">
+            <ChildContent>
+                <p>This modal slides up from the bottom, great for mobile actions.</p>
+            </ChildContent>
+            <FooterContent>
+                <WfButton OnClick="() => showBottomSheet = false" FullWidthMobile="true">Close</WfButton>
+            </FooterContent>
+        </WfModal>
+        <WfCard>
+            <pre><code>&lt;WfModal Title="Bottom Sheet" 
+         BottomSheet="true" 
+         @@bind-IsVisible="showBottomSheet"&gt;
+    &lt;ChildContent&gt;
+        &lt;p&gt;Content&lt;/p&gt;
+    &lt;/ChildContent&gt;
+&lt;/WfModal&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Custom Header</h2>
+        <div class="example-box">
+            <WfButton OnClick="() => showCustomHeaderModal = true">Custom Header</WfButton>
+        </div>
+        <WfModal @bind-IsVisible="showCustomHeaderModal">
+            <HeaderContent>
+                <div style="display: flex; align-items: center; gap: var(--spacing-sm);">
+                    <WfIcon Category="WfIcon.IconCategory.System" Name="Alert" Size="24" Color="var(--color-accent-orange)" />
+                    <h3 style="margin: 0;">Warning Message</h3>
+                </div>
+            </HeaderContent>
+            <ChildContent>
+                <p>This modal has a custom header with an icon.</p>
+            </ChildContent>
+            <FooterContent>
+                <WfButton OnClick="() => showCustomHeaderModal = false">Close</WfButton>
+            </FooterContent>
+        </WfModal>
+        <WfCard>
+            <pre><code>&lt;WfModal @@bind-IsVisible="showModal"&gt;
+    &lt;HeaderContent&gt;
+        &lt;h3&gt;Custom Header&lt;/h3&gt;
+    &lt;/HeaderContent&gt;
+    &lt;ChildContent&gt;
+        &lt;p&gt;Content&lt;/p&gt;
+    &lt;/ChildContent&gt;
+&lt;/WfModal&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Modal Options</h2>
+        <div class="example-box">
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <WfButton OnClick="() => showNoCloseButtonModal = true">No Close Button</WfButton>
+                <WfButton OnClick="() => showNoBackdropClickModal = true">No Backdrop Click</WfButton>
+            </div>
+        </div>
+        <WfModal Title="No Close Button" ShowCloseButton="false" @bind-IsVisible="showNoCloseButtonModal">
+            <ChildContent>
+                <p>This modal has no close button in the header.</p>
+            </ChildContent>
+            <FooterContent>
+                <WfButton OnClick="() => showNoCloseButtonModal = false">Dismiss</WfButton>
+            </FooterContent>
+        </WfModal>
+        <WfModal Title="No Backdrop Click" CloseOnBackdropClick="false" @bind-IsVisible="showNoBackdropClickModal">
+            <ChildContent>
+                <p>This modal cannot be closed by clicking the backdrop.</p>
+            </ChildContent>
+            <FooterContent>
+                <WfButton OnClick="() => showNoBackdropClickModal = false">Close</WfButton>
+            </FooterContent>
+        </WfModal>
+        <WfCard>
+            <pre><code>&lt;WfModal ShowCloseButton="false" @@bind-IsVisible="showModal"&gt;
+    &lt;!-- No close button in header --&gt;
+&lt;/WfModal&gt;
+
+&lt;WfModal CloseOnBackdropClick="false" @@bind-IsVisible="showModal"&gt;
+    &lt;!-- Cannot close by clicking backdrop --&gt;
+&lt;/WfModal&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Parameters</h2>
+        <WfCard Title="WfModal">
+            <ul>
+                <li><code>Title</code> (string) - Modal title text</li>
+                <li><code>IsVisible</code> (bool) - Controls modal visibility</li>
+                <li><code>IsVisibleChanged</code> (EventCallback&lt;bool&gt;) - Callback when visibility changes</li>
+                <li><code>Size</code> (ModalSize enum) - Modal width (Small, Medium, Large, ExtraLarge)</li>
+                <li><code>Centered</code> (bool) - Vertically center the modal</li>
+                <li><code>Scrollable</code> (bool) - Make modal body scrollable</li>
+                <li><code>FullScreen</code> (bool) - Make modal fullscreen on all devices</li>
+                <li><code>FullScreenMobile</code> (bool) - Make modal fullscreen on mobile devices only</li>
+                <li><code>BottomSheet</code> (bool) - Display as bottom sheet (slides up from bottom)</li>
+                <li><code>ShowCloseButton</code> (bool) - Show close button in header (default: true)</li>
+                <li><code>CloseOnBackdropClick</code> (bool) - Close modal when clicking backdrop (default: true)</li>
+                <li><code>HeaderContent</code> (RenderFragment) - Custom header content</li>
+                <li><code>ChildContent</code> (RenderFragment) - Modal body content</li>
+                <li><code>FooterContent</code> (RenderFragment) - Modal footer content</li>
+                <li><code>AdditionalAttributes</code> - Pass-through attributes</li>
+            </ul>
+        </WfCard>
+    </div>
+</WfContainer>
+
+@code {
+    private bool showModal = false;
+    private bool showSmallModal = false;
+    private bool showMediumModal = false;
+    private bool showLargeModal = false;
+    private bool showXLModal = false;
+    private bool showCenteredModal = false;
+    private bool showScrollableModal = false;
+    private bool showFullscreenModal = false;
+    private bool showFullscreenMobileModal = false;
+    private bool showBottomSheet = false;
+    private bool showCustomHeaderModal = false;
+    private bool showNoCloseButtonModal = false;
+    private bool showNoBackdropClickModal = false;
+}

@@ -1,0 +1,40 @@
+@inherits BaseComponent
+
+<div class="@CssClass" @attributes="FilteredAttributes">
+    <CascadingValue Value="this">
+        @ChildContent
+    </CascadingValue>
+</div>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public bool AllowMultiple { get; set; } = true;
+
+    protected override string GetCssClass()
+    {
+        return "accordion";
+    }
+
+    internal List<WfAccordionItem> Items { get; } = new();
+
+    internal void RegisterItem(WfAccordionItem item)
+    {
+        Items.Add(item);
+    }
+
+    internal void UnregisterItem(WfAccordionItem item)
+    {
+        Items.Remove(item);
+    }
+
+    internal void OnItemToggled(WfAccordionItem toggledItem)
+    {
+        if (!AllowMultiple && toggledItem.IsExpanded)
+        {
+            foreach (var item in Items.Where(i => i != toggledItem))
+            {
+                item.Collapse();
+            }
+        }
+    }
+}

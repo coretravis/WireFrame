@@ -1,0 +1,134 @@
+/**
+ * Wireframe UI Framework
+ * Mobile Dialog - Responsive dialog component
+ */
+
+@media (max-width: 768px) {
+  
+  /*   DIALOG CONTAINER   */
+  .dialog {
+    width: 95%;
+    max-width: 95%;
+    margin: var(--spacing-md);
+  }
+
+  /*   DIALOG HEADER   */
+  .dialog-header {
+    padding: var(--spacing-md);
+  }
+
+  .dialog-title {
+    font-size: var(--font-size-lg);
+  }
+
+  /*   DIALOG BODY   */
+  .dialog-body {
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+
+  .dialog-message {
+    font-size: var(--font-size-sm);
+  }
+
+  /*   DIALOG INPUT   */
+  .dialog-input {
+    padding: var(--spacing-sm);
+    font-size: var(--font-size-sm);
+  }
+
+  /*   DIALOG FOOTER   */
+  .dialog-footer {
+    padding: var(--spacing-sm) var(--spacing-md);
+    gap: var(--spacing-xs);
+  }
+
+  .dialog-footer .btn {
+    min-width: 80px;
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: var(--font-size-sm);
+  }
+}
+
+/*   SMALL MOBILE (max-width: 480px)   */
+@media (max-width: 480px) {
+  .dialog {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .dialog-overlay {
+    align-items: stretch;
+  }
+
+  .dialog-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .dialog-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--spacing-md);
+  }
+
+  .dialog-footer {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .dialog-footer .btn {
+    width: 100%;
+    min-width: auto;
+  }
+
+  /* Reverse button order on mobile for better thumb reach */
+  .dialog-footer {
+    flex-direction: column-reverse;
+  }
+}
+
+/*   LANDSCAPE MODE   */
+@media (max-height: 500px) and (orientation: landscape) {
+  .dialog {
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .dialog-body {
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  .dialog-header {
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  .dialog-footer {
+    padding: var(--spacing-xs) var(--spacing-md);
+  }
+}
+
+/*   TOUCH TARGETS   */
+@media (max-width: 768px) {
+  .dialog-footer .btn {
+    min-height: 44px;
+  }
+
+  .dialog-input {
+    min-height: 44px;
+  }
+}
+
+/*   REDUCED MOTION   */
+@media (prefers-reduced-motion: reduce) {
+  .dialog {
+    animation: none;
+  }
+}

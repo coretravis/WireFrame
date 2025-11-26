@@ -1,0 +1,54 @@
+@inherits BaseComponent
+
+<div class="@CssClass" @attributes="FilteredAttributes">
+    @if (!string.IsNullOrEmpty(ImageUrl))
+    {
+        <img src="@ImageUrl" alt="@Alt" />
+    }
+
+    @if (Caption != null || !string.IsNullOrEmpty(Title) || !string.IsNullOrEmpty(Text))
+    {
+        <div class="thumbnail-caption">
+            @if (Caption != null)
+            {
+                @Caption
+            }
+            else
+            {
+                @if (!string.IsNullOrEmpty(Title))
+                {
+                    <h4 class="thumbnail-title">@Title</h4>
+                }
+                @if (!string.IsNullOrEmpty(Text))
+                {
+                    <p class="thumbnail-text">@Text</p>
+                }
+            }
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter] public RenderFragment? Caption { get; set; }
+    [Parameter] public string? ImageUrl { get; set; }
+    [Parameter] public string? Alt { get; set; }
+    [Parameter] public string? Title { get; set; }
+    [Parameter] public string? Text { get; set; }
+    [Parameter] public bool Accent { get; set; }
+    [Parameter] public bool Clickable { get; set; }
+    [Parameter] public bool Circle { get; set; }
+    [Parameter] public bool Square { get; set; }
+    
+
+    protected override string GetCssClass()
+    {
+        var classes = new List<string> { "thumbnail" };
+
+        if (Accent) classes.Add("thumbnail-accent");
+        if (Clickable) classes.Add("thumbnail-clickable");
+        if (Circle) classes.Add("thumbnail-circle");
+        if (Square) classes.Add("thumbnail-square");
+
+        return string.Join(" ", classes);
+    }
+}

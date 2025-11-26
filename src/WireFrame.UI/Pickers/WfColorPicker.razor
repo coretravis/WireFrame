@@ -1,0 +1,146 @@
+@inherits BaseComponent
+
+<div class="form-group @ContainerClass">
+    @if (!string.IsNullOrEmpty(Label))
+    {
+        <label class="form-label @(Required ? "form-label-required" : "")" for="@Id">@Label</label>
+    }
+
+    <div class="color-picker @CssClass">
+        <div class="color-picker-display" @onclick="TogglePicker">
+            <div class="color-picker-swatch" style="background-color: @Value;"></div>
+            <input id="@Id"
+                   type="text"
+                   class="color-picker-input form-input"
+                   value="@Value"
+                   placeholder="@Placeholder"
+                   disabled="@Disabled"
+                   readonly="@ReadOnly"
+                   @oninput="HandleInput"
+                   @attributes="FilteredAttributes" />
+        </div>
+
+        @if (IsPickerOpen)
+        {
+            <div class="color-picker-backdrop" @onclick="ClosePicker"></div>
+            <div class="color-picker-panel">
+                <div class="color-picker-presets">
+                    @foreach (var preset in Presets)
+                    {
+                        <button type="button" 
+                                class="color-preset @(Value == preset ? "active" : "")"
+                                style="background-color: @preset;"
+                                @onclick="() => SelectColor(preset)"
+                                @onclick:stopPropagation="true">
+                        </button>
+                    }
+                </div>
+                @if (AllowCustom)
+                {
+                    <div class="color-picker-custom">
+                        <label class="color-picker-custom-label">Custom Color</label>
+                        <input type="color" 
+                               class="color-picker-native"
+                               value="@Value"
+                               @oninput="HandleColorInput" />
+                    </div>
+                }
+            </div>
+        }
+    </div>
+
+    @if (!string.IsNullOrEmpty(HelpText))
+    {
+        <small class="form-help">@HelpText</small>
+    }
+
+    @if (!string.IsNullOrEmpty(ErrorMessage))
+    {
+        <small class="form-error">@ErrorMessage</small>
+    }
+</div>
+
+@code {
+    [Parameter] public string? Value { get; set; } = "#4a9eff";
+    [Parameter] public EventCallback<string> ValueChanged { get; set; }
+    [Parameter] public string? Label { get; set; }
+    [Parameter] public string? Placeholder { get; set; } = "#000000";
+    [Parameter] public string? HelpText { get; set; }
+    [Parameter] public string? ErrorMessage { get; set; }
+    [Parameter] public bool Required { get; set; }
+    [Parameter] public bool Disabled { get; set; }
+    [Parameter] public bool ReadOnly { get; set; }
+    [Parameter] public bool AllowCustom { get; set; } = true;
+    [Parameter] public PickerSize Size { get; set; } = PickerSize.Medium;
+    [Parameter] public ValidationState State { get; set; } = ValidationState.None;
+    [Parameter] public string ContainerClass { get; set; } = "";
+    [Parameter] public List<string>? CustomPresets { get; set; }
+    
+    private string Id { get; set; } = Guid.NewGuid().ToString("N");
+    private bool IsPickerOpen { get; set; }
+
+    private List<string> Presets => CustomPresets ?? new List<string>
+    {
+        "#1a1a1a", "#404040", "#808080", "#e0e0e0",
+        "#4a9eff", "#4ade80", "#fbbf24", "#f87171",
+        "#a78bfa", "#fb923c", "#ec4899", "#14b8a6"
+    };
+
+    protected override string GetCssClass()
+    {
+        var classes = new List<string>();
+
+        classes.Add(Size switch
+        {
+            PickerSize.Small => "color-picker-sm",
+            PickerSize.Large => "color-picker-lg",
+            _ => ""
+        });
+
+        classes.Add(State switch
+        {
+            ValidationState.Valid => "color-picker-valid",
+            ValidationState.Invalid => "color-picker-invalid",
+            _ => ""
+        });
+
+        if (IsPickerOpen) classes.Add("open");
+
+        return string.Join(" ", classes.Where(c => !string.IsNullOrEmpty(c)));
+    }
+
+    private void TogglePicker()
+    {
+        if (!Disabled && !ReadOnly)
+        {
+            IsPickerOpen = !IsPickerOpen;
+        }
+    }
+
+    private void ClosePicker()
+    {
+        IsPickerOpen = false;
+    }
+
+    private async Task SelectColor(string color)
+    {
+        Value = color;
+        await ValueChanged.InvokeAsync(Value);
+        IsPickerOpen = false;
+    }
+
+    private async Task HandleInput(ChangeEventArgs e)
+    {
+        Value = e.Value?.ToString();
+        await ValueChanged.InvokeAsync(Value);
+    }
+
+    private async Task HandleColorInput(ChangeEventArgs e)
+    {
+        Value = e.Value?.ToString();
+        await ValueChanged.InvokeAsync(Value);
+    }
+
+    public enum PickerSize { Small, Medium, Large }
+    public enum ValidationState { None, Valid, Invalid }
+}

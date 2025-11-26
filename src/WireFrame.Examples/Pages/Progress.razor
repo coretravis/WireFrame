@@ -1,0 +1,266 @@
+@page "/components/progress"
+
+<PageTitle>Progress - WireFrameUI</PageTitle>
+
+<h1>Progress Bars</h1>
+<p>Visual indicators for task completion and loading states.</p>
+
+<WfDivider />
+
+<WfContainer>
+    <div class="mb-xl">
+        <h2>Basic Progress</h2>
+        <div class="example-box">
+            <WfProgress Value="25" />
+            <WfProgress Value="50" />
+            <WfProgress Value="75" />
+            <WfProgress Value="100" />
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfProgress Value="25" /&gt;
+&lt;WfProgress Value="50" /&gt;
+&lt;WfProgress Value="75" /&gt;
+&lt;WfProgress Value="100" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Progress Variants</h2>
+        <div class="example-box">
+            <div style="margin-bottom: var(--spacing-md);">
+                <p style="margin-bottom: var(--spacing-sm); color: var(--color-text-secondary);">Primary</p>
+                <WfProgress Value="60" Variant="WfProgress.ProgressVariant.Primary" />
+            </div>
+            <div style="margin-bottom: var(--spacing-md);">
+                <p style="margin-bottom: var(--spacing-sm); color: var(--color-text-secondary);">Success</p>
+                <WfProgress Value="80" Variant="WfProgress.ProgressVariant.Success" />
+            </div>
+            <div style="margin-bottom: var(--spacing-md);">
+                <p style="margin-bottom: var(--spacing-sm); color: var(--color-text-secondary);">Warning</p>
+                <WfProgress Value="50" Variant="WfProgress.ProgressVariant.Warning" />
+            </div>
+            <div>
+                <p style="margin-bottom: var(--spacing-sm); color: var(--color-text-secondary);">Error</p>
+                <WfProgress Value="30" Variant="WfProgress.ProgressVariant.Error" />
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfProgress Value="60" Variant="WfProgress.ProgressVariant.Primary" /&gt;
+&lt;WfProgress Value="80" Variant="WfProgress.ProgressVariant.Success" /&gt;
+&lt;WfProgress Value="50" Variant="WfProgress.ProgressVariant.Warning" /&gt;
+&lt;WfProgress Value="30" Variant="WfProgress.ProgressVariant.Error" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Progress Sizes</h2>
+        <div class="example-box">
+            <div style="margin-bottom: var(--spacing-md);">
+                <p style="margin-bottom: var(--spacing-sm); color: var(--color-text-secondary);">Small</p>
+                <WfProgress Value="45" Size="WfProgress.ProgressSize.Small" />
+            </div>
+            <div style="margin-bottom: var(--spacing-md);">
+                <p style="margin-bottom: var(--spacing-sm); color: var(--color-text-secondary);">Medium</p>
+                <WfProgress Value="65" Size="WfProgress.ProgressSize.Medium" />
+            </div>
+            <div>
+                <p style="margin-bottom: var(--spacing-sm); color: var(--color-text-secondary);">Large</p>
+                <WfProgress Value="85" Size="WfProgress.ProgressSize.Large" />
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfProgress Value="45" Size="WfProgress.ProgressSize.Small" /&gt;
+&lt;WfProgress Value="65" Size="WfProgress.ProgressSize.Medium" /&gt;
+&lt;WfProgress Value="85" Size="WfProgress.ProgressSize.Large" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Progress with Label</h2>
+        <div class="example-box">
+            <WfProgress Value="35" ShowLabel="true" />
+            <WfProgress Value="70" ShowLabel="true" Variant="WfProgress.ProgressVariant.Success" />
+            <WfProgress Value="90" ShowLabel="true" Variant="WfProgress.ProgressVariant.Warning" Size="WfProgress.ProgressSize.Large" />
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfProgress Value="35" ShowLabel="true" /&gt;
+&lt;WfProgress Value="70" 
+            ShowLabel="true" 
+            Variant="WfProgress.ProgressVariant.Success" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Striped Progress</h2>
+        <div class="example-box">
+            <WfProgress Value="40" Striped="true" />
+            <WfProgress Value="60" Striped="true" Variant="WfProgress.ProgressVariant.Success" />
+            <WfProgress Value="80" Striped="true" Variant="WfProgress.ProgressVariant.Warning" />
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfProgress Value="40" Striped="true" /&gt;
+&lt;WfProgress Value="60" 
+            Striped="true" 
+            Variant="WfProgress.ProgressVariant.Success" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Animated Progress</h2>
+        <div class="example-box">
+            <WfProgress Value="45" Striped="true" Animated="true" />
+            <WfProgress Value="65" Striped="true" Animated="true" Variant="WfProgress.ProgressVariant.Success" />
+            <WfProgress Value="85" Striped="true" Animated="true" Variant="WfProgress.ProgressVariant.Warning" />
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfProgress Value="45" Striped="true" Animated="true" /&gt;
+&lt;WfProgress Value="65" 
+            Striped="true" 
+            Animated="true" 
+            Variant="WfProgress.ProgressVariant.Success" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Interactive Progress</h2>
+        <div class="example-box">
+            <div style="margin-bottom: var(--spacing-md);">
+                <WfProgress Value="@progressValue" ShowLabel="true" Variant="WfProgress.ProgressVariant.Primary" />
+            </div>
+            <div style="display: flex; gap: var(--spacing-sm);">
+                <WfButton OnClick="DecreaseProgress" Disabled="@(progressValue == 0)">
+                    <WfIcon Category="WfIcon.IconCategory.Interface" Name="CaretLeft" Size="16" />
+                    Decrease
+                </WfButton>
+                <WfButton OnClick="IncreaseProgress" Variant="WfButton.ButtonVariant.Primary" Disabled="@(progressValue == 100)">
+                    <WfIcon Category="WfIcon.IconCategory.Interface" Name="CaretRight" Size="16" />
+                    Increase
+                </WfButton>
+                <WfButton OnClick="ResetProgress">
+                    <WfIcon Category="WfIcon.IconCategory.Interface" Name="Refresh" Size="16" />
+                    Reset
+                </WfButton>
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfProgress Value="@@progressValue" ShowLabel="true" /&gt;
+
+&lt;WfButton OnClick="IncreaseProgress"&gt;Increase&lt;/WfButton&gt;
+&lt;WfButton OnClick="DecreaseProgress"&gt;Decrease&lt;/WfButton&gt;
+
+@@code {
+    private int progressValue = 0;
+
+    private void IncreaseProgress()
+    {
+        if (progressValue &lt; 100)
+            progressValue += 10;
+    }
+
+    private void DecreaseProgress()
+    {
+        if (progressValue &gt; 0)
+            progressValue -= 10;
+    }
+
+    private void ResetProgress()
+    {
+        progressValue = 0;
+    }
+}</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Upload Progress Example</h2>
+        <div class="example-box">
+            <div style="margin-bottom: var(--spacing-md);">
+                <p style="margin-bottom: var(--spacing-sm);">Uploading file.pdf...</p>
+                <WfProgress Value="@uploadProgress" ShowLabel="true" Variant="WfProgress.ProgressVariant.Success" Animated="true" Striped="true" />
+            </div>
+            <WfButton OnClick="SimulateUpload" Disabled="@isUploading" Variant="WfButton.ButtonVariant.Primary" Filled="true">
+                <WfIcon Category="WfIcon.IconCategory.Actions" Name="Upload" Size="16" />
+                Start Upload
+            </WfButton>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfProgress Value="@@uploadProgress" 
+            ShowLabel="true" 
+            Variant="WfProgress.ProgressVariant.Success" 
+            Animated="true" 
+            Striped="true" /&gt;
+
+@@code {
+    private int uploadProgress = 0;
+    private bool isUploading = false;
+
+    private async Task SimulateUpload()
+    {
+        isUploading = true;
+        uploadProgress = 0;
+
+        while (uploadProgress &lt; 100)
+        {
+            await Task.Delay(100);
+            uploadProgress += 5;
+        }
+
+        isUploading = false;
+    }
+}</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Parameters</h2>
+        <WfCard Title="WfProgress">
+            <ul>
+                <li><code>Value</code> (int) - Progress value (0-100)</li>
+                <li><code>Variant</code> (ProgressVariant enum) - Progress bar color (Primary, Success, Warning, Error)</li>
+                <li><code>Size</code> (ProgressSize enum) - Progress bar height (Small, Medium, Large)</li>
+                <li><code>ShowLabel</code> (bool) - Display percentage label</li>
+                <li><code>Striped</code> (bool) - Add striped pattern</li>
+                <li><code>Animated</code> (bool) - Animate stripes (requires Striped="true")</li>
+                <li><code>AdditionalAttributes</code> - Pass-through attributes</li>
+            </ul>
+        </WfCard>
+    </div>
+</WfContainer>
+
+@code {
+    private int progressValue = 50;
+    private int uploadProgress = 0;
+    private bool isUploading = false;
+
+    private void IncreaseProgress()
+    {
+        if (progressValue < 100)
+            progressValue += 10;
+    }
+
+    private void DecreaseProgress()
+    {
+        if (progressValue > 0)
+            progressValue -= 10;
+    }
+
+    private void ResetProgress()
+    {
+        progressValue = 0;
+    }
+
+    private async Task SimulateUpload()
+    {
+        isUploading = true;
+        uploadProgress = 0;
+
+        while (uploadProgress < 100)
+        {
+            await Task.Delay(100);
+            uploadProgress += 5;
+            StateHasChanged();
+        }
+
+        isUploading = false;
+    }
+}

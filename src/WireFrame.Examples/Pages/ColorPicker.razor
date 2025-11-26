@@ -1,0 +1,234 @@
+@page "/components/colorpicker"
+
+
+<PageTitle>Color Picker - WireFrameUI</PageTitle>
+
+<h1>Color Picker</h1>
+<p>A color selection component with preset colors and custom color input support.</p>
+
+<WfDivider />
+
+<WfContainer>
+    <div class="mb-xl">
+        <h2>Basic Color Picker</h2>
+        <div class="example-box">
+            <WfRow Gap="WfRow.GapSize.Medium">
+                <WfColumn Md="6">
+                    <WfColorPicker Label="Theme Color" @bind-Value="selectedColor" />
+                </WfColumn>
+                <WfColumn Md="6">
+                    <WfColorPicker Label="Accent Color" @bind-Value="accentColor" Placeholder="#FF0000" />
+                </WfColumn>
+            </WfRow>
+            <p class="mt-md">Selected color: <strong>@selectedColor</strong></p>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfColorPicker Label="Theme Color" 
+               @@bind-Value="selectedColor" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Color Picker Sizes</h2>
+        <div class="example-box">
+            <WfRow Gap="WfRow.GapSize.Small">
+                <WfColumn Span="12">
+                    <WfColorPicker Label="Small Color Picker" 
+                                   Size="WfColorPicker.PickerSize.Small" 
+                                   @bind-Value="smallColor" />
+                </WfColumn>
+                <WfColumn Span="12">
+                    <WfColorPicker Label="Medium Color Picker" 
+                                   Size="WfColorPicker.PickerSize.Medium" 
+                                   @bind-Value="mediumColor" />
+                </WfColumn>
+                <WfColumn Span="12">
+                    <WfColorPicker Label="Large Color Picker" 
+                                   Size="WfColorPicker.PickerSize.Large" 
+                                   @bind-Value="largeColor" />
+                </WfColumn>
+            </WfRow>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfColorPicker Label="Small" 
+               Size="WfColorPicker.PickerSize.Small" 
+               @@bind-Value="color" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Custom Color Presets</h2>
+        <div class="example-box">
+            <WfColorPicker Label="Brand Colors" 
+                          @bind-Value="brandColor"
+                          CustomPresets="brandColorPresets" />
+            <p class="mt-md">Selected brand color: <strong>@brandColor</strong></p>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfColorPicker Label="Brand Colors" 
+               @@bind-Value="brandColor"
+               CustomPresets="brandColorPresets" /&gt;
+
+@@code {
+    private List&lt;string&gt; brandColorPresets = new List&lt;string&gt;
+    {
+        "#0066CC", "#FF6600", "#00CC66", "#CC0066",
+        "#6600CC", "#FFCC00", "#00CCFF", "#FF0066"
+    };
+}</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Validation States</h2>
+        <div class="example-box">
+            <WfRow Gap="WfRow.GapSize.Small">
+                <WfColumn Span="12">
+                    <WfColorPicker Label="Valid Color" 
+                                   State="WfColorPicker.ValidationState.Valid" 
+                                   Value="#4ade80" 
+                                   HelpText="Color selection looks good!" />
+                </WfColumn>
+                <WfColumn Span="12">
+                    <WfColorPicker Label="Invalid Color" 
+                                   State="WfColorPicker.ValidationState.Invalid" 
+                                   Value="#000000" 
+                                   ErrorMessage="Please select a lighter color" />
+                </WfColumn>
+            </WfRow>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfColorPicker Label="Valid Color" 
+               State="WfColorPicker.ValidationState.Valid" 
+               HelpText="Looks good!" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Disabled & Read-Only States</h2>
+        <div class="example-box">
+            <WfRow Gap="WfRow.GapSize.Medium">
+                <WfColumn Md="6">
+                    <WfColorPicker Label="Disabled Color Picker" 
+                                   Value="#808080" 
+                                   Disabled="true" />
+                </WfColumn>
+                <WfColumn Md="6">
+                    <WfColorPicker Label="Read-Only Color Picker" 
+                                   Value="#4a9eff" 
+                                   ReadOnly="true" />
+                </WfColumn>
+            </WfRow>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfColorPicker Label="Disabled" Disabled="true" /&gt;
+&lt;WfColorPicker Label="Read-Only" ReadOnly="true" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Without Custom Colors</h2>
+        <div class="example-box">
+            <WfColorPicker Label="Presets Only" 
+                          @bind-Value="presetOnlyColor"
+                          AllowCustom="false"
+                          HelpText="Choose from preset colors only" />
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfColorPicker Label="Presets Only" 
+               @@bind-Value="color"
+               AllowCustom="false" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Complete Form Example</h2>
+        <WfCard Title="Design Settings" Accent="true">
+            <WfRow Gap="WfRow.GapSize.Medium">
+                <WfColumn Span="12">
+                    <WfColorPicker Label="Primary Color" 
+                                   @bind-Value="formData.PrimaryColor" 
+                                   Required="true" />
+                </WfColumn>
+                <WfColumn Md="6">
+                    <WfColorPicker Label="Secondary Color" 
+                                   @bind-Value="formData.SecondaryColor" />
+                </WfColumn>
+                <WfColumn Md="6">
+                    <WfColorPicker Label="Accent Color" 
+                                   @bind-Value="formData.AccentColor" />
+                </WfColumn>
+                <WfColumn Span="12">
+                    <WfColorPicker Label="Background Color" 
+                                   @bind-Value="formData.BackgroundColor"
+                                   CustomPresets="backgroundPresets" />
+                </WfColumn>
+                <WfColumn Span="12">
+                    <WfButton Variant="WfButton.ButtonVariant.Primary" Filled="true" OnClick="SaveColors">
+                        Save Color Scheme
+                    </WfButton>
+                </WfColumn>
+            </WfRow>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Parameters</h2>
+        <WfCard Title="WfColorPicker">
+            <ul>
+                <li><code>Value</code> (string) - Selected color value (hex format)</li>
+                <li><code>ValueChanged</code> (EventCallback&lt;string&gt;) - Callback when value changes</li>
+                <li><code>Label</code> (string) - Label text</li>
+                <li><code>Placeholder</code> (string) - Placeholder text (default: "#000000")</li>
+                <li><code>HelpText</code> (string) - Help text below the picker</li>
+                <li><code>ErrorMessage</code> (string) - Error message text</li>
+                <li><code>Required</code> (bool) - Marks field as required</li>
+                <li><code>Disabled</code> (bool) - Disables the picker</li>
+                <li><code>ReadOnly</code> (bool) - Makes picker read-only</li>
+                <li><code>AllowCustom</code> (bool) - Allow custom color input (default: true)</li>
+                <li><code>Size</code> (PickerSize enum) - Picker size (Small, Medium, Large)</li>
+                <li><code>State</code> (ValidationState enum) - Validation state (None, Valid, Invalid)</li>
+                <li><code>ContainerClass</code> (string) - Additional CSS classes for container</li>
+                <li><code>CustomPresets</code> (List&lt;string&gt;) - Custom preset colors</li>
+                <li><code>AdditionalAttributes</code> - Pass-through attributes</li>
+            </ul>
+        </WfCard>
+    </div>
+</WfContainer>
+
+@code {
+    private string selectedColor = "#4a9eff";
+    private string accentColor = "#ec4899";
+    private string smallColor = "#fbbf24";
+    private string mediumColor = "#4ade80";
+    private string largeColor = "#a78bfa";
+    private string brandColor = "#0066CC";
+    private string presetOnlyColor = "#4a9eff";
+
+    private List<string> brandColorPresets = new List<string>
+    {
+        "#0066CC", "#FF6600", "#00CC66", "#CC0066",
+        "#6600CC", "#FFCC00", "#00CCFF", "#FF0066"
+    };
+
+    private List<string> backgroundPresets = new List<string>
+    {
+        "#ffffff", "#f8f9fa", "#e9ecef", "#dee2e6",
+        "#ced4da", "#adb5bd", "#6c757d", "#495057"
+    };
+
+    private FormData formData = new();
+
+    private void SaveColors()
+    {
+
+    }
+
+    private class FormData
+    {
+        public string PrimaryColor { get; set; } = "#4a9eff";
+        public string SecondaryColor { get; set; } = "#6c757d";
+        public string AccentColor { get; set; } = "#ec4899";
+        public string BackgroundColor { get; set; } = "#ffffff";
+    }
+}

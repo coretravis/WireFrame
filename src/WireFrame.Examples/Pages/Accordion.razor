@@ -1,0 +1,352 @@
+@page "/components/accordion"
+
+<PageTitle>Accordion - WireFrameUI</PageTitle>
+
+<h1>Accordion</h1>
+<p>Collapsible content panels for organizing and displaying information hierarchically.</p>
+
+<WfDivider />
+
+<WfContainer>
+    <div class="mb-xl">
+        <h2>Basic Accordion</h2>
+        <div class="example-box">
+            <WfAccordion>
+                <WfAccordionItem Title="Section 1" IsExpanded="true">
+                    <p>Content for section 1 goes here. This section is expanded by default.</p>
+                </WfAccordionItem>
+                <WfAccordionItem Title="Section 2">
+                    <p>Content for section 2 goes here.</p>
+                </WfAccordionItem>
+                <WfAccordionItem Title="Section 3">
+                    <p>Content for section 3 goes here.</p>
+                </WfAccordionItem>
+            </WfAccordion>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfAccordion&gt;
+    &lt;WfAccordionItem Title="Section 1" IsExpanded="true"&gt;
+        &lt;p&gt;Content&lt;/p&gt;
+    &lt;/WfAccordionItem&gt;
+    &lt;WfAccordionItem Title="Section 2"&gt;
+        &lt;p&gt;Content&lt;/p&gt;
+    &lt;/WfAccordionItem&gt;
+&lt;/WfAccordion&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Accordion with Rich Content</h2>
+        <div class="example-box">
+            <WfAccordion>
+                <WfAccordionItem Title="Project Overview">
+                    <h4>Description</h4>
+                    <p>This is a comprehensive project overview with multiple content types.</p>
+                    <WfButton Size="WfButton.ButtonSize.Small" Variant="WfButton.ButtonVariant.Primary">
+                        View Details
+                    </WfButton>
+                </WfAccordionItem>
+                <WfAccordionItem Title="Team Members">
+                    <ul>
+                        <li>John Doe - Project Manager</li>
+                        <li>Jane Smith - Lead Developer</li>
+                        <li>Bob Johnson - Designer</li>
+                    </ul>
+                </WfAccordionItem>
+                <WfAccordionItem Title="Timeline & Milestones">
+                    <WfRow Gap="WfRow.GapSize.Small">
+                        <WfColumn Span="6">
+                            <WfBadge Variant="WfBadge.BadgeVariant.Success">Q1 - Complete</WfBadge>
+                        </WfColumn>
+                        <WfColumn Span="6">
+                            <WfBadge Variant="WfBadge.BadgeVariant.Warning">Q2 - In Progress</WfBadge>
+                        </WfColumn>
+                    </WfRow>
+                </WfAccordionItem>
+            </WfAccordion>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfAccordion&gt;
+    &lt;WfAccordionItem Title="Project Overview"&gt;
+        &lt;h4&gt;Description&lt;/h4&gt;
+        &lt;p&gt;Content with nested components&lt;/p&gt;
+        &lt;WfButton&gt;View Details&lt;/WfButton&gt;
+    &lt;/WfAccordionItem&gt;
+&lt;/WfAccordion&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Accordion with Icons</h2>
+        <div class="example-box">
+            <WfAccordion>
+                <WfAccordionItem Title="Dashboard" IsExpanded="true">
+                    <TitleContent>
+                        <WfIcon Category="WfIcon.IconCategory.Interface" Name="Dashboard" />
+                    </TitleContent>
+                    <ChildContent>
+                        <p>View your dashboard statistics and analytics.</p>
+                    </ChildContent>
+                </WfAccordionItem>
+
+                <WfAccordionItem Title="Settings">
+                    <TitleContent>
+                        <WfIcon Category="WfIcon.IconCategory.Data" Name="Dataset" />
+                    </TitleContent>
+                    <ChildContent>
+                        <p>Configure your account and application preferences.</p>
+                    </ChildContent>
+                </WfAccordionItem>
+
+                <WfAccordionItem Title="Users">
+                    <TitleContent>
+                        <WfIcon Category="WfIcon.IconCategory.Users" Name="User" />
+                    </TitleContent>
+                    <ChildContent>
+                        <p>Manage user accounts and permissions.</p>
+                    </ChildContent>
+                </WfAccordionItem>
+
+                <WfAccordionItem Title="Notifications">
+                    <TitleContent>
+                        <WfIcon Category="WfIcon.IconCategory.System" Name="NotificationDot" />
+                    </TitleContent>
+                    <ChildContent>
+                        <p>Configure notification preferences and view alerts.</p>
+                    </ChildContent>
+                </WfAccordionItem>
+            </WfAccordion>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfAccordion&gt;
+    &lt;WfAccordionItem Title="Dashboard"&gt;
+        &lt;TitleContent&gt;
+            &lt;WfIcon Category="WfIcon.IconCategory.Interface" Name="Dashboard" /&gt;
+        &lt;/TitleContent&gt;
+        &lt;ChildContent&gt;
+            &lt;p&gt;Content&lt;/p&gt;
+        &lt;/ChildContent&gt;
+    &lt;/WfAccordionItem&gt;
+
+    &lt;WfAccordionItem Title="Settings"&gt;
+        &lt;TitleContent&gt;
+            &lt;WfIcon Category="WfIcon.IconCategory.Data" Name="Dataset" /&gt;
+        &lt;/TitleContent&gt;
+        &lt;ChildContent&gt;
+            &lt;p&gt;Content&lt;/p&gt;
+        &lt;/ChildContent&gt;
+    &lt;/WfAccordionItem&gt;
+&lt;/WfAccordion&gt;</code></pre>
+        </WfCard>
+
+    </div>
+
+    <div class="mb-xl">
+        <h2>FAQ Example</h2>
+        <div class="example-box">
+            <WfAccordion>
+                <WfAccordionItem Title="What is WireFrameUI?">
+                    <p>WireFrameUI is a comprehensive Blazor component library that provides 50+ production-ready components following a flat, minimalist design philosophy.</p>
+                </WfAccordionItem>
+                <WfAccordionItem Title="How do I install WireFrameUI?">
+                    <p>Install the WireFrame.UI package from NuGet using the command:</p>
+                    <code>dotnet add package WireFrame.UI</code>
+                </WfAccordionItem>
+                <WfAccordionItem Title="Is WireFrameUI free to use?">
+                    <p>Yes, WireFrameUI is free to use in your projects.</p>
+                </WfAccordionItem>
+                <WfAccordionItem Title="Does WireFrameUI require JavaScript?">
+                    <p>No, WireFrameUI components are pure CSS-driven with zero JavaScript dependencies (minimal JS only for advanced editor features).</p>
+                </WfAccordionItem>
+            </WfAccordion>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfAccordion&gt;
+    &lt;WfAccordionItem Title="Question 1?"&gt;
+        &lt;p&gt;Answer to question 1&lt;/p&gt;
+    &lt;/WfAccordionItem&gt;
+    &lt;WfAccordionItem Title="Question 2?"&gt;
+        &lt;p&gt;Answer to question 2&lt;/p&gt;
+    &lt;/WfAccordionItem&gt;
+&lt;/WfAccordion&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Nested Accordion</h2>
+        <div class="example-box">
+            <WfAccordion>
+                <WfAccordionItem Title="Parent Section 1" IsExpanded="true">
+                    <p>Parent content here.</p>
+                    <WfAccordion>
+                        <WfAccordionItem Title="Child Section 1.1">
+                            <p>Nested child content.</p>
+                        </WfAccordionItem>
+                        <WfAccordionItem Title="Child Section 1.2">
+                            <p>Nested child content.</p>
+                        </WfAccordionItem>
+                    </WfAccordion>
+                </WfAccordionItem>
+                <WfAccordionItem Title="Parent Section 2">
+                    <p>Another parent section.</p>
+                </WfAccordionItem>
+            </WfAccordion>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfAccordion&gt;
+    &lt;WfAccordionItem Title="Parent"&gt;
+        &lt;p&gt;Parent content&lt;/p&gt;
+        &lt;WfAccordion&gt;
+            &lt;WfAccordionItem Title="Child"&gt;
+                &lt;p&gt;Child content&lt;/p&gt;
+            &lt;/WfAccordionItem&gt;
+        &lt;/WfAccordion&gt;
+    &lt;/WfAccordionItem&gt;
+&lt;/WfAccordion&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>With Event Handler</h2>
+        <div class="example-box">
+            <WfAccordion>
+                <WfAccordionItem Title="Section with Event" IsExpanded="@isExpanded" OnToggle="HandleToggle">
+                    <p>This section tracks toggle events. Toggled @toggleCount times.</p>
+                </WfAccordionItem>
+            </WfAccordion>
+            <p class="mt-md">Toggle Count: @toggleCount | Current State: @(isExpanded ? "Expanded" : "Collapsed")</p>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfAccordionItem Title="Section" 
+                 IsExpanded="@@isExpanded"
+                 OnToggle="HandleToggle"&gt;
+    &lt;p&gt;Content&lt;/p&gt;
+&lt;/WfAccordionItem&gt;
+
+@@code {
+    private bool isExpanded = false;
+    private int toggleCount = 0;
+    
+    private void HandleToggle(bool expanded)
+    {
+        isExpanded = expanded;
+        toggleCount++;
+    }
+}</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Disabled Accordion Item</h2>
+        <div class="example-box">
+            <WfAccordion>
+                <WfAccordionItem Title="Active Section" IsExpanded="true">
+                    <p>This section can be toggled normally.</p>
+                </WfAccordionItem>
+                <WfAccordionItem Title="Disabled Section" Disabled="true">
+                    <p>This content cannot be accessed.</p>
+                </WfAccordionItem>
+                <WfAccordionItem Title="Another Active Section">
+                    <p>This section is also active.</p>
+                </WfAccordionItem>
+            </WfAccordion>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfAccordion&gt;
+    &lt;WfAccordionItem Title="Active Section"&gt;
+        &lt;p&gt;Content&lt;/p&gt;
+    &lt;/WfAccordionItem&gt;
+    &lt;WfAccordionItem Title="Disabled Section" Disabled="true"&gt;
+        &lt;p&gt;Inaccessible content&lt;/p&gt;
+    &lt;/WfAccordionItem&gt;
+&lt;/WfAccordion&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Single Item Expansion (AllowMultiple=false)</h2>
+        <div class="example-box">
+            <WfAccordion AllowMultiple="false">
+                <WfAccordionItem Title="Section A" IsExpanded="true">
+                    <p>Only one section can be open at a time.</p>
+                </WfAccordionItem>
+                <WfAccordionItem Title="Section B">
+                    <p>Opening this will close the other section.</p>
+                </WfAccordionItem>
+                <WfAccordionItem Title="Section C">
+                    <p>This behavior is useful for wizards or step-by-step processes.</p>
+                </WfAccordionItem>
+            </WfAccordion>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfAccordion AllowMultiple="false"&gt;
+    &lt;WfAccordionItem Title="Section A" IsExpanded="true"&gt;
+        &lt;p&gt;Content&lt;/p&gt;
+    &lt;/WfAccordionItem&gt;
+    &lt;WfAccordionItem Title="Section B"&gt;
+        &lt;p&gt;Content&lt;/p&gt;
+    &lt;/WfAccordionItem&gt;
+&lt;/WfAccordion&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>All Collapsed Initially</h2>
+        <div class="example-box">
+            <WfAccordion>
+                <WfAccordionItem Title="Section A">
+                    <p>All sections start collapsed by default.</p>
+                </WfAccordionItem>
+                <WfAccordionItem Title="Section B">
+                    <p>User must click to expand any section.</p>
+                </WfAccordionItem>
+                <WfAccordionItem Title="Section C">
+                    <p>This is useful for compact layouts.</p>
+                </WfAccordionItem>
+            </WfAccordion>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfAccordion&gt;
+    &lt;!-- No IsExpanded="true" parameter --&gt;
+    &lt;WfAccordionItem Title="Section A"&gt;
+        &lt;p&gt;Content&lt;/p&gt;
+    &lt;/WfAccordionItem&gt;
+&lt;/WfAccordion&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Parameters</h2>
+
+        <WfCard Title="WfAccordion">
+            <ul>
+                <li><code>AllowMultiple</code> (bool) - Allow multiple items to be expanded simultaneously (default: true)</li>
+                <li><code>ChildContent</code> (RenderFragment) - Accordion items</li>
+                <li><code>AdditionalAttributes</code> - Pass-through attributes</li>
+            </ul>
+        </WfCard>
+
+        <WfCard Title="WfAccordionItem" class="mt-md">
+            <ul>
+                <li><code>Title</code> (string) - Item header text</li>
+                <li><code>TitleContent</code> (RenderFragment) - Content before the Title (e.g., icons)</li>
+                <li><code>IsExpanded</code> (bool) - Initial expanded state (default: false)</li>
+                <li><code>Disabled</code> (bool) - Disable item interaction (default: false)</li>
+                <li><code>OnToggle</code> (EventCallback&lt;bool&gt;) - Event fired when item is toggled</li>
+                <li><code>ChildContent</code> (RenderFragment) - Item content</li>
+                <li><code>AdditionalAttributes</code> - Pass-through attributes</li>
+            </ul>
+        </WfCard>
+    </div>
+</WfContainer>
+
+@code {
+    private bool isExpanded = false;
+    private int toggleCount = 0;
+
+    private void HandleToggle(bool expanded)
+    {
+        isExpanded = expanded;
+        toggleCount++;
+    }
+}

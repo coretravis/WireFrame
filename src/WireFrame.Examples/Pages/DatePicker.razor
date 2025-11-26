@@ -1,0 +1,261 @@
+@page "/components/datepicker"
+
+<PageTitle>Date Picker - WireFrameUI</PageTitle>
+
+<h1>Date Picker</h1>
+<p>A date selection component with calendar view and date range restrictions.</p>
+
+<WfDivider />
+
+<WfContainer>
+    <div class="mb-xl">
+        <h2>Basic Date Picker</h2>
+        <div class="example-box">
+            <WfRow Gap="WfRow.GapSize.Medium">
+                <WfColumn Md="6">
+                    <WfDatePicker Label="Event Date" @bind-SelectedDate="selectedDate" />
+                </WfColumn>
+                <WfColumn Md="6">
+                    <WfDatePicker Label="Due Date" @bind-SelectedDate="dueDate" Placeholder="Choose a date" />
+                </WfColumn>
+            </WfRow>
+            @if (selectedDate.HasValue)
+            {
+                <p class="mt-md">Selected date: <strong>@selectedDate.Value.ToString("MMMM dd, yyyy")</strong></p>
+            }
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfDatePicker Label="Event Date" 
+              @@bind-SelectedDate="selectedDate" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Date Picker Sizes</h2>
+        <div class="example-box">
+            <WfRow Gap="WfRow.GapSize.Small">
+                <WfColumn Span="12">
+                    <WfDatePicker Label="Small Date Picker" 
+                                  Size="WfDatePicker.PickerSize.Small" 
+                                  @bind-SelectedDate="smallDate" />
+                </WfColumn>
+                <WfColumn Span="12">
+                    <WfDatePicker Label="Medium Date Picker" 
+                                  Size="WfDatePicker.PickerSize.Medium" 
+                                  @bind-SelectedDate="mediumDate" />
+                </WfColumn>
+                <WfColumn Span="12">
+                    <WfDatePicker Label="Large Date Picker" 
+                                  Size="WfDatePicker.PickerSize.Large" 
+                                  @bind-SelectedDate="largeDate" />
+                </WfColumn>
+            </WfRow>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfDatePicker Label="Small" 
+              Size="WfDatePicker.PickerSize.Small" 
+              @@bind-SelectedDate="date" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Custom Display Format</h2>
+        <div class="example-box">
+            <WfRow Gap="WfRow.GapSize.Medium">
+                <WfColumn Md="6">
+                    <WfDatePicker Label="US Format" 
+                                  @bind-SelectedDate="usDate"
+                                  DisplayFormat="MM/dd/yyyy" />
+                </WfColumn>
+                <WfColumn Md="6">
+                    <WfDatePicker Label="European Format" 
+                                  @bind-SelectedDate="euDate"
+                                  DisplayFormat="dd/MM/yyyy" />
+                </WfColumn>
+                <WfColumn Md="6">
+                    <WfDatePicker Label="ISO Format" 
+                                  @bind-SelectedDate="isoDate"
+                                  DisplayFormat="yyyy-MM-dd" />
+                </WfColumn>
+                <WfColumn Md="6">
+                    <WfDatePicker Label="Long Format" 
+                                  @bind-SelectedDate="longDate"
+                                  DisplayFormat="MMMM dd, yyyy" />
+                </WfColumn>
+            </WfRow>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfDatePicker Label="US Format" 
+              DisplayFormat="MM/dd/yyyy" 
+              @@bind-SelectedDate="date" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Date Range Restrictions</h2>
+        <div class="example-box">
+            <WfRow Gap="WfRow.GapSize.Medium">
+                <WfColumn Md="6">
+                    <WfDatePicker Label="Future Dates Only" 
+                                  @bind-SelectedDate="futureDate"
+                                  MinDate="DateTime.Today"
+                                  HelpText="Select a date from today onwards" />
+                </WfColumn>
+                <WfColumn Md="6">
+                    <WfDatePicker Label="Past Dates Only" 
+                                  @bind-SelectedDate="pastDate"
+                                  MaxDate="DateTime.Today"
+                                  HelpText="Select a date up to today" />
+                </WfColumn>
+                <WfColumn Span="12">
+                    <WfDatePicker Label="This Year Only" 
+                                  @bind-SelectedDate="yearDate"
+                                  MinDate="new DateTime(DateTime.Today.Year, 1, 1)"
+                                  MaxDate="new DateTime(DateTime.Today.Year, 12, 31)"
+                                  HelpText="@($"Select a date in {DateTime.Today.Year}")" />
+                </WfColumn>
+            </WfRow>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfDatePicker Label="Future Dates Only" 
+              MinDate="DateTime.Today" 
+              @@bind-SelectedDate="date" /&gt;
+
+&lt;WfDatePicker Label="Past Dates Only" 
+              MaxDate="DateTime.Today" 
+              @@bind-SelectedDate="date" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Validation States</h2>
+        <div class="example-box">
+            <WfRow Gap="WfRow.GapSize.Small">
+                <WfColumn Span="12">
+                    <WfDatePicker Label="Valid Date" 
+                                  State="WfDatePicker.ValidationState.Valid" 
+                                  SelectedDate="DateTime.Today" 
+                                  HelpText="Date is valid!" />
+                </WfColumn>
+                <WfColumn Span="12">
+                    <WfDatePicker Label="Invalid Date" 
+                                  State="WfDatePicker.ValidationState.Invalid" 
+                                  ErrorMessage="Please select a valid date" />
+                </WfColumn>
+                <WfColumn Span="12">
+                    <WfDatePicker Label="Required Date" 
+                                  @bind-SelectedDate="requiredDate"
+                                  Required="true"
+                                  HelpText="This field is required" />
+                </WfColumn>
+            </WfRow>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfDatePicker Label="Valid Date" 
+              State="WfDatePicker.ValidationState.Valid" 
+              HelpText="Looks good!" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Disabled State</h2>
+        <div class="example-box">
+            <WfDatePicker Label="Disabled Date Picker" 
+                          SelectedDate="DateTime.Today" 
+                          Disabled="true" />
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfDatePicker Label="Disabled" 
+              Disabled="true" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Complete Form Example</h2>
+        <WfCard Title="Event Registration" Accent="true">
+            <WfRow Gap="WfRow.GapSize.Medium">
+                <WfColumn Span="12">
+                    <WfInput Label="Event Name" @bind-Value="formData.EventName" Required="true" />
+                </WfColumn>
+                <WfColumn Md="6">
+                    <WfDatePicker Label="Start Date" 
+                                  @bind-SelectedDate="formData.StartDate"
+                                  MinDate="DateTime.Today"
+                                  Required="true" />
+                </WfColumn>
+                <WfColumn Md="6">
+                    <WfDatePicker Label="End Date" 
+                                  @bind-SelectedDate="formData.EndDate"
+                                  MinDate="formData.StartDate ?? DateTime.Today"
+                                  Required="true" />
+                </WfColumn>
+                <WfColumn Span="12">
+                    <WfDatePicker Label="Registration Deadline" 
+                                  @bind-SelectedDate="formData.Deadline"
+                                  MinDate="DateTime.Today"
+                                  MaxDate="formData.StartDate"
+                                  HelpText="Must be before the event start date" />
+                </WfColumn>
+                <WfColumn Span="12">
+                    <WfButton Variant="WfButton.ButtonVariant.Primary" Filled="true" OnClick="SubmitEvent">
+                        Register Event
+                    </WfButton>
+                </WfColumn>
+            </WfRow>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Parameters</h2>
+        <WfCard Title="WfDatePicker">
+            <ul>
+                <li><code>SelectedDate</code> (DateTime?) - Selected date value</li>
+                <li><code>SelectedDateChanged</code> (EventCallback&lt;DateTime?&gt;) - Callback when date changes</li>
+                <li><code>Label</code> (string) - Label text</li>
+                <li><code>Placeholder</code> (string) - Placeholder text (default: "Select date")</li>
+                <li><code>HelpText</code> (string) - Help text below the picker</li>
+                <li><code>ErrorMessage</code> (string) - Error message text</li>
+                <li><code>Required</code> (bool) - Marks field as required</li>
+                <li><code>Disabled</code> (bool) - Disables the picker</li>
+                <li><code>MinDate</code> (DateTime?) - Minimum selectable date</li>
+                <li><code>MaxDate</code> (DateTime?) - Maximum selectable date</li>
+                <li><code>DisplayFormat</code> (string) - Date display format (default: "MM/dd/yyyy")</li>
+                <li><code>Size</code> (PickerSize enum) - Picker size (Small, Medium, Large)</li>
+                <li><code>State</code> (ValidationState enum) - Validation state (None, Valid, Invalid)</li>
+                <li><code>ContainerClass</code> (string) - Additional CSS classes for container</li>
+                <li><code>AdditionalAttributes</code> - Pass-through attributes</li>
+            </ul>
+        </WfCard>
+    </div>
+</WfContainer>
+
+@code {
+    private DateTime? selectedDate = DateTime.Today;
+    private DateTime? dueDate;
+    private DateTime? smallDate;
+    private DateTime? mediumDate = DateTime.Today;
+    private DateTime? largeDate;
+    private DateTime? usDate = DateTime.Today;
+    private DateTime? euDate = DateTime.Today;
+    private DateTime? isoDate = DateTime.Today;
+    private DateTime? longDate = DateTime.Today;
+    private DateTime? futureDate;
+    private DateTime? pastDate;
+    private DateTime? yearDate;
+    private DateTime? requiredDate;
+
+    private FormData formData = new();
+
+    private void SubmitEvent()
+    {
+        
+    }
+
+    private class FormData
+    {
+        public string EventName { get; set; } = "";
+        public DateTime? StartDate { get; set; }
+        public DateTime? EndDate { get; set; }
+        public DateTime? Deadline { get; set; }
+    }
+}

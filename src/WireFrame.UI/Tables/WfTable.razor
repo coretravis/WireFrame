@@ -1,0 +1,29 @@
+@inherits BaseComponent
+
+<table class="@CssClass" @attributes="FilteredAttributes">
+    @ChildContent
+</table>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public bool Striped { get; set; }
+    [Parameter] public bool Hover { get; set; }
+    [Parameter] public bool Bordered { get; set; }
+    [Parameter] public bool Compact { get; set; }
+    [Parameter] public bool FixedHeader { get; set; }
+    [Parameter] public bool MobileCards { get; set; }
+    
+    protected override string GetCssClass()
+    {
+        var classes = new List<string> { "table" };
+
+        if (Striped) classes.Add("table-striped");
+        if (Hover) classes.Add("table-hover");
+        if (Bordered) classes.Add("table-bordered");
+        if (Compact) classes.Add("table-compact");
+        if (FixedHeader) classes.Add("table-fixed-header");
+        if (MobileCards) classes.Add("table-mobile-cards");
+
+        return string.Join(" ", classes);
+    }
+}

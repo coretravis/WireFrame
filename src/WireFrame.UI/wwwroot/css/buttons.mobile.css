@@ -1,0 +1,256 @@
+/**
+ * Wireframe UI Framework
+ * Mobile Buttons - Touch-friendly sizing and mobile optimizations
+ */
+
+@media (max-width: 768px) {
+  
+  /*   BUTTON TOUCH OPTIMIZATION   */
+  .btn {
+    min-height: 44px; /* iOS recommended minimum */
+    padding: var(--spacing-sm) var(--spacing-lg);
+    font-size: var(--font-size-base);
+  }
+
+  /*   BUTTON SIZES   */
+  .btn-sm {
+    min-height: 36px;
+    padding: var(--spacing-xs) var(--spacing-md);
+    font-size: var(--font-size-sm);
+  }
+
+  .btn-lg {
+    min-height: 52px;
+    padding: var(--spacing-md) var(--spacing-xl);
+    font-size: var(--font-size-lg);
+  }
+
+  .btn-xl {
+    min-height: 60px;
+    padding: var(--spacing-lg) var(--spacing-2xl);
+    font-size: var(--font-size-xl);
+  }
+
+  /*   ICON BUTTONS   */
+  .btn-icon {
+    min-width: 44px;
+    min-height: 44px;
+    padding: var(--spacing-sm);
+    width: 44px;
+    height: 44px;
+  }
+
+  .btn-icon.btn-sm {
+    min-width: 36px;
+    min-height: 36px;
+    width: 36px;
+    height: 36px;
+  }
+
+  .btn-icon.btn-lg {
+    min-width: 52px;
+    min-height: 52px;
+    width: 52px;
+    height: 52px;
+  }
+
+  .btn-icon.btn-xl {
+    min-width: 60px;
+    min-height: 60px;
+    width: 60px;
+    height: 60px;
+  }
+
+  /*   BLOCK BUTTONS   */
+  .btn-block {
+    width: 100%;
+  }
+
+  /* Make all buttons block on mobile by default with utility class */
+  .btn-mobile-block {
+    display: flex;
+    width: 100%;
+  }
+
+  /*   BUTTON GROUP   */
+  .btn-group {
+    display: flex;
+    width: 100%;
+  }
+
+  .btn-group > .btn {
+    flex: 1;
+    min-width: 0; /* Allow buttons to shrink */
+  }
+
+  /* Stack button groups on small screens if needed */
+  .btn-group-mobile-vertical {
+    flex-direction: column;
+  }
+
+  .btn-group-mobile-vertical > .btn {
+    width: 100%;
+  }
+
+  .btn-group-mobile-vertical > .btn:not(:first-child) {
+    margin-left: 0;
+    margin-top: calc(var(--border-width-medium) * -1);
+    border-radius: 0;
+  }
+
+  .btn-group-mobile-vertical > .btn:first-child {
+    border-top-left-radius: var(--border-radius-sm);
+    border-top-right-radius: var(--border-radius-sm);
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  .btn-group-mobile-vertical > .btn:last-child {
+    border-bottom-left-radius: var(--border-radius-sm);
+    border-bottom-right-radius: var(--border-radius-sm);
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+
+  /*   BUTTON TOOLBAR   */
+  .btn-toolbar {
+    gap: var(--spacing-sm);
+    flex-direction: column;
+  }
+
+  .btn-toolbar > .btn {
+    width: 100%;
+  }
+
+  /* Keep horizontal if specified */
+  .btn-toolbar-horizontal {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .btn-toolbar-horizontal > .btn {
+    width: auto;
+    flex: 1;
+  }
+
+  /*   BUTTON SPACING   */
+  /* Add more spacing between stacked buttons */
+  .btn + .btn {
+    margin-top: var(--spacing-sm);
+  }
+
+  /* For flex containers, use gap instead */
+  .d-flex.gap-sm > .btn + .btn,
+  .d-flex.gap-md > .btn + .btn {
+    margin-top: 0;
+  }
+
+  /*   LOADING STATE   */
+  .btn.loading::after {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-left: -0.625rem;
+    margin-top: -0.625rem;
+  }
+
+  /*   LINK BUTTONS   */
+  .btn-link {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /*   FLOATING ACTION BUTTON (FAB)   */
+  .btn-fab {
+    position: fixed;
+    bottom: var(--spacing-lg);
+    right: var(--spacing-lg);
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: var(--z-index-fixed);
+    box-shadow: 0 0 0 var(--border-width-medium) var(--color-border-primary);
+  }
+
+  .btn-fab:active {
+    transform: scale(0.95);
+  }
+
+  /*   ACTIVE/FOCUS STATES   */
+  /* Larger focus outline for better visibility on mobile */
+  .btn:focus {
+    outline-width: 3px;
+    outline-offset: 3px;
+  }
+
+  /* More pronounced active state for touch feedback */
+  .btn:active {
+    transform: translateY(2px);
+  }
+}
+
+/*   SMALL MOBILE (max-width: 480px)   */
+@media (max-width: 480px) {
+  .btn {
+    font-size: var(--font-size-sm);
+  }
+
+  .btn-lg {
+    font-size: var(--font-size-base);
+  }
+
+  .btn-xl {
+    font-size: var(--font-size-lg);
+  }
+
+  /* Always stack button groups */
+  .btn-group {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .btn-group > .btn {
+    width: 100%;
+  }
+
+  .btn-group > .btn:not(:first-child) {
+    margin-left: 0;
+    margin-top: calc(var(--border-width-medium) * -1);
+  }
+
+  .btn-group > .btn:first-child {
+    border-radius: var(--border-radius-sm) var(--border-radius-sm) 0 0;
+  }
+
+  .btn-group > .btn:last-child {
+    border-radius: 0 0 var(--border-radius-sm) var(--border-radius-sm);
+  }
+
+  .btn-group > .btn:not(:first-child):not(:last-child) {
+    border-radius: 0;
+  }
+
+  /* FAB position adjustment */
+  .btn-fab {
+    bottom: var(--spacing-md);
+    right: var(--spacing-md);
+  }
+}
+
+/*   LANDSCAPE MODE   */
+@media (max-height: 500px) and (orientation: landscape) {
+  /* Reduce button padding in landscape mode */
+  .btn {
+    padding-top: var(--spacing-xs);
+    padding-bottom: var(--spacing-xs);
+  }
+
+  .btn-lg {
+    padding-top: var(--spacing-sm);
+    padding-bottom: var(--spacing-sm);
+  }
+}

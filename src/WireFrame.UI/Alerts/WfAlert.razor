@@ -1,0 +1,54 @@
+@inherits BaseComponent
+
+@if (IsVisible)
+{
+    <div class="@CssClass" role="alert" @attributes="FilteredAttributes">
+        @ChildContent
+        @if (Dismissible)
+        {
+            <button class="alert-close" type="button" @onclick="Dismiss">&times;</button>
+        }
+    </div>
+}
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public AlertVariant Variant { get; set; } = AlertVariant.Primary;
+    [Parameter] public bool Accent { get; set; }
+    [Parameter] public bool Filled { get; set; }
+    [Parameter] public bool Dismissible { get; set; }
+    [Parameter] public bool Banner { get; set; }
+    [Parameter] public EventCallback OnDismiss { get; set; }
+    
+
+    private bool IsVisible { get; set; } = true;
+
+    protected override string GetCssClass()
+    {
+        var classes = new List<string> { "alert" };
+
+        classes.Add(Variant switch
+        {
+            AlertVariant.Primary => "alert-primary",
+            AlertVariant.Success => "alert-success",
+            AlertVariant.Warning => "alert-warning",
+            AlertVariant.Error => "alert-error",
+            AlertVariant.Info => "alert-info",
+            _ => "alert-primary"
+        });
+
+        if (Accent) classes.Add("alert-accent");
+        if (Filled) classes.Add("alert-filled");
+        if (Banner) classes.Add("alert-banner");
+
+        return string.Join(" ", classes);
+    }
+
+    private async Task Dismiss()
+    {
+        IsVisible = false;
+        await OnDismiss.InvokeAsync();
+    }
+
+    public enum AlertVariant { Primary, Success, Warning, Error, Info }
+}

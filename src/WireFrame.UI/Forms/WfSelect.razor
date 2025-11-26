@@ -1,0 +1,83 @@
+@inherits BaseComponent
+@typeparam TValue
+
+<div class="form-group @ContainerClass">
+    @if (!string.IsNullOrEmpty(Label))
+    {
+        <label class="form-label @(Required ? "form-label-required" : "")" for="@Id">@Label</label>
+    }
+
+    <select id="@Id"
+            class="@CssClass"
+            value="@Value"
+            disabled="@Disabled"
+            @onchange="HandleChange"
+            @attributes="FilteredAttributes">
+        @if (!string.IsNullOrEmpty(Placeholder))
+        {
+            <option value="">@Placeholder</option>
+        }
+        @ChildContent
+    </select>
+
+    @if (!string.IsNullOrEmpty(HelpText))
+    {
+        <small class="form-help">@HelpText</small>
+    }
+
+    @if (!string.IsNullOrEmpty(ErrorMessage))
+    {
+        <small class="form-error">@ErrorMessage</small>
+    }
+</div>
+
+@code {
+    [Parameter] public TValue? Value { get; set; }
+    [Parameter] public EventCallback<TValue> ValueChanged { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public string? Label { get; set; }
+    [Parameter] public string? Placeholder { get; set; }
+    [Parameter] public string? HelpText { get; set; }
+    [Parameter] public string? ErrorMessage { get; set; }
+    [Parameter] public bool Required { get; set; }
+    [Parameter] public bool Disabled { get; set; }
+    [Parameter] public SelectSize Size { get; set; } = SelectSize.Medium;
+    [Parameter] public ValidationState State { get; set; } = ValidationState.None;
+    [Parameter] public string ContainerClass { get; set; } = "";
+    
+    private string Id { get; set; } = Guid.NewGuid().ToString("N");
+
+    protected override string GetCssClass()
+    {
+        var classes = new List<string> { "form-select" };
+
+        classes.Add(Size switch
+        {
+            SelectSize.Small => "form-select-sm",
+            SelectSize.Large => "form-select-lg",
+            _ => ""
+        });
+
+        classes.Add(State switch
+        {
+            ValidationState.Valid => "form-select-valid",
+            ValidationState.Invalid => "form-select-invalid",
+            _ => ""
+        });
+
+        return string.Join(" ", classes.Where(c => !string.IsNullOrEmpty(c)));
+    }
+
+    private async Task HandleChange(ChangeEventArgs e)
+    {
+        var value = e.Value?.ToString();
+        if (!string.IsNullOrEmpty(value))
+        {
+            var convertedValue = (TValue)Convert.ChangeType(value, typeof(TValue));
+            await ValueChanged.InvokeAsync(convertedValue);
+        }
+    }
+
+    public enum SelectSize { Small, Medium, Large }
+    public enum ValidationState { None, Valid, Invalid }
+}

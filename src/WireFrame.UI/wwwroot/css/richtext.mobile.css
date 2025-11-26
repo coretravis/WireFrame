@@ -1,0 +1,129 @@
+/**
+ * Wireframe UI Framework
+ * Rich Text Editor Component - Mobile Styles
+ */
+
+@media (max-width: 768px) {
+  .richtext-container {
+    border-width: var(--border-width-thin);
+  }
+
+  .richtext-toolbar {
+    gap: var(--spacing-xs);
+    padding: var(--spacing-xs);
+    flex-wrap: wrap;
+  }
+
+  .richtext-toolbar-group {
+    padding-right: var(--spacing-xs);
+    gap: 2px;
+  }
+
+  .richtext-btn {
+    min-width: 28px;
+    height: 28px;
+    padding: var(--spacing-xs);
+    font-size: var(--font-size-xs);
+  }
+
+  .richtext-editor {
+    padding: var(--spacing-sm);
+    font-size: var(--font-size-sm);
+    min-height: 150px;
+  }
+
+  .richtext-height-sm .richtext-editor {
+    min-height: 120px;
+    max-height: 250px;
+  }
+
+  .richtext-height-md .richtext-editor {
+    min-height: 150px;
+    max-height: 300px;
+  }
+
+  .richtext-height-lg .richtext-editor {
+    min-height: 200px;
+    max-height: 400px;
+  }
+
+  .richtext-height-xl .richtext-editor {
+    min-height: 250px;
+    max-height: 500px;
+  }
+
+  .richtext-footer {
+    padding: var(--spacing-xs) var(--spacing-sm);
+  }
+
+  .richtext-char-count {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .richtext-toolbar {
+    padding: var(--spacing-xs);
+  }
+
+  .richtext-toolbar-group {
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .richtext-btn {
+    min-width: 24px;
+    height: 24px;
+    font-size: 10px;
+  }
+
+  .richtext-editor {
+    padding: var(--spacing-xs);
+    font-size: var(--font-size-xs);
+    min-height: 120px;
+  }
+
+  .richtext-height-sm .richtext-editor {
+    min-height: 100px;
+    max-height: 200px;
+  }
+
+  .richtext-height-md .richtext-editor {
+    min-height: 120px;
+    max-height: 250px;
+  }
+
+  .richtext-height-lg .richtext-editor {
+    min-height: 150px;
+    max-height: 300px;
+  }
+
+  .richtext-height-xl .richtext-editor {
+    min-height: 200px;
+    max-height: 400px;
+  }
+
+  .richtext-editor h1 {
+    font-size: var(--font-size-xl);
+  }
+
+  .richtext-editor h2 {
+    font-size: var(--font-size-lg);
+  }
+
+  .richtext-editor h3 {
+    font-size: var(--font-size-base);
+  }
+}
+
+/* Touch-friendly enhancements */
+@media (hover: none) and (pointer: coarse) {
+  .richtext-btn {
+    min-width: 36px;
+    height: 36px;
+  }
+
+  .richtext-editor {
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-relaxed);
+  }
+}

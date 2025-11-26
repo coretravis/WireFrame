@@ -1,0 +1,110 @@
+/**
+ * Wireframe UI Framework
+ * Mobile Pager - Touch-friendly sizing and mobile optimizations
+ */
+
+@media (max-width: 768px) {
+  
+  /*   BASE PAGER   */
+  .pager {
+    padding: var(--spacing-sm) 0;
+    gap: var(--spacing-sm);
+  }
+
+  .pager-link {
+    min-height: 44px; /* iOS recommended minimum */
+    padding: var(--spacing-md) var(--spacing-lg);
+    font-size: var(--font-size-base);
+  }
+
+  /*   PAGER SIZES   */
+  .pager-sm .pager-link {
+    min-height: 36px;
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: var(--font-size-sm);
+  }
+
+  .pager-lg .pager-link {
+    min-height: 52px;
+    padding: var(--spacing-lg) var(--spacing-xl);
+    font-size: var(--font-size-lg);
+  }
+
+  /*   PAGER MOBILE STACK   */
+  .pager-mobile-stack {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  .pager-mobile-stack .pager-item {
+    width: 100%;
+  }
+
+  .pager-mobile-stack .pager-link {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /*   PAGER MOBILE FULL WIDTH   */
+  .pager-mobile-full .pager-item {
+    flex: 1;
+  }
+
+  .pager-mobile-full .pager-link {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /*   PAGER WITH INFO   */
+  .pager-info {
+    gap: var(--spacing-sm);
+  }
+
+  .pager-status {
+    padding: var(--spacing-md);
+    font-size: var(--font-size-sm);
+  }
+
+  /*   PAGER LABELED   */
+  .pager-labeled .pager-link {
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+
+  /*   PAGER ARROWS   */
+  .pager-link-prev::before,
+  .pager-link-next::after {
+    font-size: var(--font-size-lg);
+  }
+
+  /*   SAFE AREA SUPPORT   */
+  .pager {
+    padding-left: max(0, env(safe-area-inset-left));
+    padding-right: max(0, env(safe-area-inset-right));
+  }
+
+  /*   FIXED PAGER   */
+  .pager-fixed-bottom {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: var(--color-bg-primary);
+    border-top: var(--border-width-thin) solid var(--color-border-primary);
+    padding: var(--spacing-md);
+    padding-bottom: max(var(--spacing-md), env(safe-area-inset-bottom));
+    z-index: var(--z-index-fixed);
+  }
+
+  /*   TOUCH OPTIMIZATIONS   */
+  .pager-link:active {
+    transform: translateY(0);
+    background-color: var(--color-bg-secondary);
+  }
+
+  /*   DISABLE HOVER EFFECTS   */
+  @media (hover: none) {
+    .pager-link:hover {
+      transform: none;
+    }
+  }
+}

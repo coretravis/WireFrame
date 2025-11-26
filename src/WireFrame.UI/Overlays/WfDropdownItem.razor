@@ -1,0 +1,53 @@
+@inherits BaseComponent
+
+@if (IsDivider)
+{
+    <div class="dropdown-divider"></div>
+}
+else if (IsHeader)
+{
+    <div class="dropdown-header">@ChildContent</div>
+}
+else
+{
+    <a href="@Href" 
+       class="@CssClass" 
+       @onclick="HandleClick"
+       @onclick:preventDefault="PreventDefault"
+       @attributes="FilteredAttributes">
+        @ChildContent
+    </a>
+}
+
+@code {
+    [CascadingParameter] public WfDropdown? ParentDropdown { get; set; }
+    
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public string Href { get; set; } = "#";
+    [Parameter] public bool Active { get; set; }
+    [Parameter] public bool Disabled { get; set; }
+    [Parameter] public bool IsDivider { get; set; }
+    [Parameter] public bool IsHeader { get; set; }
+    [Parameter] public bool PreventDefault { get; set; } = true;
+    [Parameter] public EventCallback OnClick { get; set; }
+    
+
+    protected override string GetCssClass()
+    {
+        var classes = new List<string> { "dropdown-item" };
+
+        if (Active) classes.Add("active");
+        if (Disabled) classes.Add("disabled");
+
+        return string.Join(" ", classes);
+    }
+
+    private async Task HandleClick()
+    {
+        if (!Disabled)
+        {
+            await OnClick.InvokeAsync();
+            ParentDropdown?.Close();
+        }
+    }
+}

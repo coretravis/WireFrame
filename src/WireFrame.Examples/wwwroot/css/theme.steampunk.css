@@ -1,0 +1,161 @@
+/**
+ * Wireframe UI Framework
+ * Steampunk Inventor Theme
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Special+Elite&display=swap');
+
+/** 1. ANIMATION & SVG DEFINITIONS **/
+@keyframes gear-rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/** 2. CORE VARIABLE OVERRIDES **/
+:root {
+    /* Typography: Ornate Serif & Typewriter */
+    --font-family-headings: 'Cinzel Decorative', serif;
+    --font-family-sans: 'Special Elite', monospace; /* Using mono slot for body */
+    --font-family-body: 'Special Elite', monospace;
+
+    /* Color Palette: Brass, Copper, Wood, Parchment */
+    --color-bg-primary: #EAE0C8;      /* Aged Parchment */
+    --color-bg-secondary: #DCD0B3;
+    --color-bg-tertiary: #CFC19E;
+    
+    --color-wood: #4A2B2B;             /* Mahogany */
+    --color-brass: #B5A642;            /* Brass */
+    --color-copper: #B87333;           /* Copper */
+
+    --color-text-primary: #3D2B1F;     /* Dark Sepia */
+    --color-text-secondary: #5A4435;
+    --color-text-tertiary: #785E4C;
+    --color-text-inverse: #EAE0C8;
+
+    /* Accents: Brass is the primary accent */
+    --color-accent-blue: var(--color-brass);
+    --color-accent-green: #0D4F48;
+    --color-accent-red: var(--color-copper);
+    --color-accent-yellow: var(--color-brass);
+
+    /* Borders: Engraved metal */
+    --color-border-primary: #A4973A;   /* Darker Brass */
+    --color-border-secondary: #8E8133;
+    --color-border-active: var(--color-brass);
+
+    /* Geometry: Slightly rounded, manufactured feel */
+    --border-radius-sm: 2px;
+    --border-radius-md: 4px;
+    --border-radius-lg: 4px;
+    --border-width-medium: 1px;
+    --border-width-thick: 2px;
+}
+
+/** 3. GLOBAL STYLES & TEXTURE **/
+
+body {
+    background-color: var(--color-bg-primary);
+    font-family: var(--font-family-body);
+    color: var(--color-text-primary);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-family-headings);
+    font-weight: 700;
+}
+
+/* Engraved/Inset Panel Effect */
+.card, .modal-content, .dialog, .accordion, .panel, .chart, .richtext-container {
+    background: var(--color-bg-secondary);
+    border: 1px solid var(--color-border-secondary);
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.15);
+}
+
+.card-header, .panel-header, .modal-header, .dialog-header {
+    background-color: transparent;
+    border-bottom: 1px solid var(--color-border-secondary);
+    box-shadow: 0 1px 0 var(--color-border-primary); /* bottom highlight */
+}
+
+/** 4. COMPONENT-SPECIFIC STYLING **/
+
+/* Navbar: Mahogany Wood Panel */
+.navbar, .sidebar {
+    background-color: var(--color-wood);
+    background-image: linear-gradient(45deg, rgba(255,255,255,0.05) 25%, transparent 25%, transparent 75%, rgba(255,255,255,0.05) 75%, rgba(255,255,255,0.05)), linear-gradient(45deg, rgba(255,255,255,0.05) 25%, transparent 25%, transparent 75%, rgba(255,255,255,0.05) 75%, rgba(255,255,255,0.05));
+    background-size: 10px 10px;
+    border-bottom: 2px solid #271717;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.4);
+    color: var(--color-text-inverse);
+}
+.navbar .nav-link, .navbar .navbar-brand { color: var(--color-text-inverse); }
+.nav-link.active { color: var(--color-brass) !important; }
+
+/* Buttons: Metal Plates */
+.btn {
+    border: 1px solid var(--color-border-primary);
+    background: linear-gradient(to bottom, #D9C96A, var(--color-brass));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.2), 0 1px 2px rgba(0,0,0,0.2);
+}
+.btn:hover {
+    background: linear-gradient(to bottom, #EADCA0, #C9B856);
+    transform: none;
+}
+.btn:active {
+    transform: translateY(1px);
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Forms */
+.form-input, .form-textarea, .form-select {
+    background-color: #FFF;
+    border: 1px solid var(--color-border-secondary);
+    box-shadow: inset 1px 1px 3px rgba(0,0,0,0.1);
+}
+.form-input:focus, .form-textarea:focus, .form-select:focus {
+    border-color: var(--color-brass);
+    box-shadow: 0 0 5px rgba(181, 166, 66, 0.5);
+}
+/* Lever Switch */
+.form-switch input[type="checkbox"] {
+    width: 2rem;
+    height: 3rem;
+    border-radius: 2px;
+    background: var(--color-wood);
+    border: 1px solid #271717;
+}
+.form-switch input[type="checkbox"]::before {
+    content: '';
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: linear-gradient(to bottom, #D9C96A, var(--color-brass));
+    border: 1px solid var(--color-border-primary);
+    top: 0.15rem;
+    left: 0.15rem;
+    transition: transform 0.3s ease-in-out;
+}
+.form-switch input[type="checkbox"]:checked::before {
+    transform: translateY(1rem);
+}
+
+/* Progress Bar: Steam Gauge */
+.progress {
+    background: var(--color-wood);
+    border: 1px solid #271717;
+    padding: 2px;
+}
+.progress-bar {
+    background: linear-gradient(90deg, #B87333, #D99058); /* Copper gradient */
+}
+
+/* Spinner: Turning Gears */
+.spinner {
+    width: 2rem;
+    height: 2rem;
+    border: none;
+    background-color: transparent;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23B5A642' d='M50,4 A46,46 0 0,1 50,96 A46,46 0 0,1 50,4 M50,14 A36,36 0 0,0 50,86 A36,36 0 0,0 50,14'/%3E%3Cpath fill='%23B5A642' d='M44,2 L56,2 53,16 47,16 z'/%3E%3Cpath fill='%23B5A642' d='M84,47 L84,53 98,56 98,44 z' transform='rotate(30 50 50)'/%3E%3Cpath fill='%23B5A642' d='M84,47 L84,53 98,56 98,44 z' transform='rotate(60 50 50)'/%3E%3Cpath fill='%23B5A642' d='M84,47 L84,53 98,56 98,44 z' transform='rotate(90 50 50)'/%3E%3Cpath fill='%23B5A642' d='M84,47 L84,53 98,56 98,44 z' transform='rotate(120 50 50)'/%3E%3Cpath fill='%23B5A642' d='M84,47 L84,53 98,56 98,44 z' transform='rotate(150 50 50)'/%3E%3Cpath fill='%23B5A642' d='M44,2 L56,2 53,16 47,16 z' transform='rotate(180 50 50)'/%3E%3Cpath fill='%23B5A642' d='M84,47 L84,53 98,56 98,44 z' transform='rotate(210 50 50)'/%3E%3Cpath fill='%23B5A642' d='M84,47 L84,53 98,56 98,44 z' transform='rotate(240 50 50)'/%3E%3Cpath fill='%23B5A642' d='M84,47 L84,53 98,56 98,44 z' transform='rotate(270 50 50)'/%3E%3Cpath fill='%23B5A642' d='M84,47 L84,53 98,56 98,44 z' transform='rotate(300 50 50)'/%3E%3Cpath fill='%23B5A642' d='M84,47 L84,53 98,56 98,44 z' transform='rotate(330 50 50)'/%3E%3C/svg%3E");
+    background-size: contain;
+    animation: gear-rotate 4s linear infinite;
+}

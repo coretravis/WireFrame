@@ -1,0 +1,668 @@
+@inherits ComponentBase
+
+<span class="@GetCssClass()" style="@GetStyle()" @attributes="AdditionalAttributes">
+    @((MarkupString)GetIconSvg())
+</span>
+
+@code {
+    [Parameter] public IconCategory Category { get; set; } = IconCategory.Interface;
+    [Parameter] public string Name { get; set; } = "Home";
+    [Parameter] public string? Color { get; set; }
+    [Parameter] public int Size { get; set; } = 24;
+    [Parameter] public IconWeight Weight { get; set; } = IconWeight.Regular;
+    [Parameter] public string? CustomClass { get; set; }
+    [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private string GetCssClass()
+    {
+        var classes = new List<string> { "wf-icon" };
+        
+        if (!string.IsNullOrEmpty(CustomClass))
+            classes.Add(CustomClass);
+
+        return string.Join(" ", classes);
+    }
+
+    private string GetStyle()
+    {
+        var styles = new List<string>();
+        
+        styles.Add("display: inline-flex");
+        styles.Add("align-items: center");
+        styles.Add("justify-content: center");
+        styles.Add("vertical-align: middle");
+        
+        if (!string.IsNullOrEmpty(Color))
+            styles.Add($"color: {Color}");
+
+        return string.Join("; ", styles);
+    }
+
+    private string GetIconSvg()
+    {
+        var color = Color;
+        var size = Size;
+
+        try
+        {
+            return Category switch
+            {
+                IconCategory.Interface => Name switch
+                {
+                    "Home" => WfIcons.Interface.Home(color, size),
+                    "Menu" => WfIcons.Interface.Menu(color, size),
+                    "Sidebar" => WfIcons.Interface.Sidebar(color, size),
+                    "Back" => WfIcons.Interface.Back(color, size),
+                    "Forward" => WfIcons.Interface.Forward(color, size),
+                    "Up" => WfIcons.Interface.Up(color, size),
+                    "Down" => WfIcons.Interface.Down(color, size),
+                    "Close" => WfIcons.Interface.Close(color, size),
+                    "MoreVertical" => WfIcons.Interface.MoreVertical(color, size),
+                    "MoreHorizontal" => WfIcons.Interface.MoreHorizontal(color, size),
+                    "Breadcrumb" => WfIcons.Interface.Breadcrumb(color, size),
+                    "Refresh" => WfIcons.Interface.Refresh(color, size),
+                    "Expand" => WfIcons.Interface.Expand(color, size),
+                    "Collapse" => WfIcons.Interface.Collapse(color, size),
+                    "CaretDown" => WfIcons.Interface.CaretDown(color, size),
+                    "CaretUp" => WfIcons.Interface.CaretUp(color, size),
+                    "CaretLeft" => WfIcons.Interface.CaretLeft(color, size),
+                    "CaretRight" => WfIcons.Interface.CaretRight(color, size),
+                    "NavigationArrow" => WfIcons.Interface.NavigationArrow(color, size),
+                    "HomeOutline" => WfIcons.Interface.HomeOutline(color, size),
+                    "Dashboard" => WfIcons.Interface.Dashboard(color, size),
+                    "GridView" => WfIcons.Interface.GridView(color, size),
+                    "ListView" => WfIcons.Interface.ListView(color, size),
+                    "MenuHamburger" => WfIcons.Interface.MenuHamburger(color, size),
+                    _ => WfIcons.Interface.Home(color, size)
+                },
+                
+                IconCategory.Actions => Name switch
+                {
+                    "Add" => WfIcons.Actions.Add(color, size),
+                    "PlusCircle" => WfIcons.Actions.PlusCircle(color, size),
+                    "Remove" => WfIcons.Actions.Remove(color, size),
+                    "MinusCircle" => WfIcons.Actions.MinusCircle(color, size),
+                    "Edit" => WfIcons.Actions.Edit(color, size),
+                    "Pencil" => WfIcons.Actions.Pencil(color, size),
+                    "Trash" => WfIcons.Actions.Trash(color, size),
+                    "DeleteForever" => WfIcons.Actions.DeleteForever(color, size),
+                    "Save" => WfIcons.Actions.Save(color, size),
+                    "Download" => WfIcons.Actions.Download(color, size),
+                    "Upload" => WfIcons.Actions.Upload(color, size),
+                    "Copy" => WfIcons.Actions.Copy(color, size),
+                    "Paste" => WfIcons.Actions.Paste(color, size),
+                    "Cut" => WfIcons.Actions.Cut(color, size),
+                    "Duplicate" => WfIcons.Actions.Duplicate(color, size),
+                    "Rename" => WfIcons.Actions.Rename(color, size),
+                    "Archive" => WfIcons.Actions.Archive(color, size),
+                    "Import" => WfIcons.Actions.Import(color, size),
+                    "Export" => WfIcons.Actions.Export(color, size),
+                    "Move" => WfIcons.Actions.Move(color, size),
+                    "Pin" => WfIcons.Actions.Pin(color, size),
+                    "Unpin" => WfIcons.Actions.Unpin(color, size),
+                    "Favorite" => WfIcons.Actions.Favorite(color, size),
+                    "StarOutline" => WfIcons.Actions.StarOutline(color, size),
+                    _ => WfIcons.Actions.Add(color, size)
+                },
+                
+                IconCategory.Content => Name switch
+                {
+                    "Bold" => WfIcons.Content.Bold(color, size),
+                    "Italic" => WfIcons.Content.Italic(color, size),
+                    "Underline" => WfIcons.Content.Underline(color, size),
+                    "Strikethrough" => WfIcons.Content.Strikethrough(color, size),
+                    "AlignLeft" => WfIcons.Content.AlignLeft(color, size),
+                    "AlignCenter" => WfIcons.Content.AlignCenter(color, size),
+                    "AlignRight" => WfIcons.Content.AlignRight(color, size),
+                    "AlignJustify" => WfIcons.Content.AlignJustify(color, size),
+                    "OrderedList" => WfIcons.Content.OrderedList(color, size),
+                    "UnorderedList" => WfIcons.Content.UnorderedList(color, size),
+                    "IndentIncrease" => WfIcons.Content.IndentIncrease(color, size),
+                    "IndentDecrease" => WfIcons.Content.IndentDecrease(color, size),
+                    "CodeBlock" => WfIcons.Content.CodeBlock(color, size),
+                    "Blockquote" => WfIcons.Content.Blockquote(color, size),
+                    "Link" => WfIcons.Content.Link(color, size),
+                    "Unlink" => WfIcons.Content.Unlink(color, size),
+                    "Image" => WfIcons.Content.Image(color, size),
+                    "Video" => WfIcons.Content.Video(color, size),
+                    "Table" => WfIcons.Content.Table(color, size),
+                    "Formula" => WfIcons.Content.Formula(color, size),
+                    "Spellcheck" => WfIcons.Content.Spellcheck(color, size),
+                    "Translate" => WfIcons.Content.Translate(color, size),
+                    _ => WfIcons.Content.Bold(color, size)
+                },
+                
+                IconCategory.Communication => Name switch
+                {
+                    "Chat" => WfIcons.Communication.Chat(color, size),
+                    "ChatBubble" => WfIcons.Communication.ChatBubble(color, size),
+                    "Comment" => WfIcons.Communication.Comment(color, size),
+                    "CommentAdd" => WfIcons.Communication.CommentAdd(color, size),
+                    "Message" => WfIcons.Communication.Message(color, size),
+                    "Send" => WfIcons.Communication.Send(color, size),
+                    "Inbox" => WfIcons.Communication.Inbox(color, size),
+                    "Outbox" => WfIcons.Communication.Outbox(color, size),
+                    "Mail" => WfIcons.Communication.Mail(color, size),
+                    "MailOpen" => WfIcons.Communication.MailOpen(color, size),
+                    "MailRead" => WfIcons.Communication.MailRead(color, size),
+                    "Phone" => WfIcons.Communication.Phone(color, size),
+                    "Call" => WfIcons.Communication.Call(color, size),
+                    "VideoCall" => WfIcons.Communication.VideoCall(color, size),
+                    "Megaphone" => WfIcons.Communication.Megaphone(color, size),
+                    "Announcement" => WfIcons.Communication.Announcement(color, size),
+                    "Mention" => WfIcons.Communication.Mention(color, size),
+                    "Reply" => WfIcons.Communication.Reply(color, size),
+                    "ReplyAll" => WfIcons.Communication.ReplyAll(color, size),
+                    "Forward" => WfIcons.Communication.Forward(color, size),
+                    "Share" => WfIcons.Communication.Share(color, size),
+                    "Broadcast" => WfIcons.Communication.Broadcast(color, size),
+                    "Rss" => WfIcons.Communication.Rss(color, size),
+                    _ => WfIcons.Communication.Chat(color, size)
+                },
+                
+                IconCategory.Media => Name switch
+                {
+                    "Play" => WfIcons.Media.Play(color, size),
+                    "Pause" => WfIcons.Media.Pause(color, size),
+                    "Stop" => WfIcons.Media.Stop(color, size),
+                    "Record" => WfIcons.Media.Record(color, size),
+                    "Rewind" => WfIcons.Media.Rewind(color, size),
+                    "FastForward" => WfIcons.Media.FastForward(color, size),
+                    "Previous" => WfIcons.Media.Previous(color, size),
+                    "Next" => WfIcons.Media.Next(color, size),
+                    "VolumeOff" => WfIcons.Media.VolumeOff(color, size),
+                    "VolumeLow" => WfIcons.Media.VolumeLow(color, size),
+                    "VolumeHigh" => WfIcons.Media.VolumeHigh(color, size),
+                    "Mute" => WfIcons.Media.Mute(color, size),
+                    "Speaker" => WfIcons.Media.Speaker(color, size),
+                    "Playlist" => WfIcons.Media.Playlist(color, size),
+                    "Shuffle" => WfIcons.Media.Shuffle(color, size),
+                    "Loop" => WfIcons.Media.Loop(color, size),
+                    "Picture" => WfIcons.Media.Picture(color, size),
+                    "Image" => WfIcons.Media.Image(color, size),
+                    "Gallery" => WfIcons.Media.Gallery(color, size),
+                    "Camera" => WfIcons.Media.Camera(color, size),
+                    "Video" => WfIcons.Media.Video(color, size),
+                    "Subtitles" => WfIcons.Media.Subtitles(color, size),
+                    "Streaming" => WfIcons.Media.Streaming(color, size),
+                    "Podcast" => WfIcons.Media.Podcast(color, size),
+                    _ => WfIcons.Media.Play(color, size)
+                },
+                
+                IconCategory.System => Name switch
+                {
+                    "Info" => WfIcons.System.Info(color, size),
+                    "InfoCircle" => WfIcons.System.InfoCircle(color, size),
+                    "Success" => WfIcons.System.Success(color, size),
+                    "CheckCircle" => WfIcons.System.CheckCircle(color, size),
+                    "Error" => WfIcons.System.Error(color, size),
+                    "XCircle" => WfIcons.System.XCircle(color, size),
+                    "Warning" => WfIcons.System.Warning(color, size),
+                    "Alert" => WfIcons.System.Alert(color, size),
+                    "Bell" => WfIcons.System.Bell(color, size),
+                    "BellOff" => WfIcons.System.BellOff(color, size),
+                    "NotificationDot" => WfIcons.System.NotificationDot(color, size),
+                    "Badge" => WfIcons.System.Badge(color, size),
+                    "Toast" => WfIcons.System.Toast(color, size),
+                    "ToastClose" => WfIcons.System.ToastClose(color, size),
+                    "Unread" => WfIcons.System.Unread(color, size),
+                    "Read" => WfIcons.System.Read(color, size),
+                    _ => WfIcons.System.Info(color, size)
+                },
+                
+                IconCategory.Security => Name switch
+                {
+                    "Lock" => WfIcons.Security.Lock(color, size),
+                    "Unlock" => WfIcons.Security.Unlock(color, size),
+                    "Key" => WfIcons.Security.Key(color, size),
+                    "Shield" => WfIcons.Security.Shield(color, size),
+                    "ShieldCheck" => WfIcons.Security.ShieldCheck(color, size),
+                    "ShieldAlert" => WfIcons.Security.ShieldAlert(color, size),
+                    "Fingerprint" => WfIcons.Security.Fingerprint(color, size),
+                    "FaceId" => WfIcons.Security.FaceId(color, size),
+                    "Eye" => WfIcons.Security.Eye(color, size),
+                    "EyeOff" => WfIcons.Security.EyeOff(color, size),
+                    "ShieldLock" => WfIcons.Security.ShieldLock(color, size),
+                    "SecurePayment" => WfIcons.Security.SecurePayment(color, size),
+                    "Certificate" => WfIcons.Security.Certificate(color, size),
+                    "Ssl" => WfIcons.Security.Ssl(color, size),
+                    "TwoFactor" => WfIcons.Security.TwoFactor(color, size),
+                    "Token" => WfIcons.Security.Token(color, size),
+                    _ => WfIcons.Security.Lock(color, size)
+                },
+                
+                IconCategory.Users => Name switch
+                {
+                    "User" => WfIcons.Users.User(color, size),
+                    "UserCircle" => WfIcons.Users.UserCircle(color, size),
+                    "UserOutline" => WfIcons.Users.UserOutline(color, size),
+                    "UserAdd" => WfIcons.Users.UserAdd(color, size),
+                    "UserRemove" => WfIcons.Users.UserRemove(color, size),
+                    "Users" => WfIcons.Users.UsersIcon(color, size),
+                    "Group" => WfIcons.Users.Group(color, size),
+                    "Team" => WfIcons.Users.Team(color, size),
+                    "Avatar" => WfIcons.Users.Avatar(color, size),
+                    "Profile" => WfIcons.Users.Profile(color, size),
+                    "IdBadge" => WfIcons.Users.IdBadge(color, size),
+                    "UserCheck" => WfIcons.Users.UserCheck(color, size),
+                    "UserTimes" => WfIcons.Users.UserTimes(color, size),
+                    "UserShield" => WfIcons.Users.UserShield(color, size),
+                    "PresenceOnline" => WfIcons.Users.PresenceOnline(color, size),
+                    "PresenceOffline" => WfIcons.Users.PresenceOffline(color, size),
+                    _ => WfIcons.Users.User(color, size)
+                },
+                
+                IconCategory.Commerce => Name switch
+                {
+                    "Cart" => WfIcons.Commerce.Cart(color, size),
+                    "CartPlus" => WfIcons.Commerce.CartPlus(color, size),
+                    "CartMinus" => WfIcons.Commerce.CartMinus(color, size),
+                    "Bag" => WfIcons.Commerce.Bag(color, size),
+                    "Store" => WfIcons.Commerce.Store(color, size),
+                    "Storefront" => WfIcons.Commerce.Storefront(color, size),
+                    "Tag" => WfIcons.Commerce.Tag(color, size),
+                    "Sale" => WfIcons.Commerce.Sale(color, size),
+                    "PriceTag" => WfIcons.Commerce.PriceTag(color, size),
+                    "Wallet" => WfIcons.Commerce.Wallet(color, size),
+                    "CreditCard" => WfIcons.Commerce.CreditCard(color, size),
+                    "Bank" => WfIcons.Commerce.Bank(color, size),
+                    "Coin" => WfIcons.Commerce.Coin(color, size),
+                    "MoneyBill" => WfIcons.Commerce.MoneyBill(color, size),
+                    "Invoice" => WfIcons.Commerce.Invoice(color, size),
+                    "Receipt" => WfIcons.Commerce.Receipt(color, size),
+                    "Transaction" => WfIcons.Commerce.Transaction(color, size),
+                    "Refund" => WfIcons.Commerce.Refund(color, size),
+                    "Gift" => WfIcons.Commerce.Gift(color, size),
+                    "Coupon" => WfIcons.Commerce.Coupon(color, size),
+                    _ => WfIcons.Commerce.Cart(color, size)
+                },
+                
+                IconCategory.Time => Name switch
+                {
+                    "Calendar" => WfIcons.Time.Calendar(color, size),
+                    "CalendarCheck" => WfIcons.Time.CalendarCheck(color, size),
+                    "CalendarAdd" => WfIcons.Time.CalendarAdd(color, size),
+                    "DateRange" => WfIcons.Time.DateRange(color, size),
+                    "Event" => WfIcons.Time.Event(color, size),
+                    "Clock" => WfIcons.Time.Clock(color, size),
+                    "Alarm" => WfIcons.Time.Alarm(color, size),
+                    "Timer" => WfIcons.Time.Timer(color, size),
+                    "Stopwatch" => WfIcons.Time.Stopwatch(color, size),
+                    "Hourglass" => WfIcons.Time.Hourglass(color, size),
+                    "Recurring" => WfIcons.Time.Recurring(color, size),
+                    "Schedule" => WfIcons.Time.Schedule(color, size),
+                    "Deadline" => WfIcons.Time.Deadline(color, size),
+                    "Reminder" => WfIcons.Time.Reminder(color, size),
+                    _ => WfIcons.Time.Calendar(color, size)
+                },
+
+                IconCategory.Files => Name switch
+                {
+                    // General file & folder icons
+                    "File" => WfIcons.Files.File(color, size),
+                    "FileOutline" => WfIcons.Files.FileOutline(color, size),
+                    "FileAdd" => WfIcons.Files.FileAdd(color, size),
+                    "FileRemove" => WfIcons.Files.FileRemove(color, size),
+                    "FileDownload" => WfIcons.Files.FileDownload(color, size),
+                    "FileUpload" => WfIcons.Files.FileUpload(color, size),
+                    "FileZip" => WfIcons.Files.FileZip(color, size),
+                    "FileText" => WfIcons.Files.FileText(color, size),
+                    "FileCode" => WfIcons.Files.FileCode(color, size),
+                    "Folder" => WfIcons.Files.Folder(color, size),
+                    "FolderOpen" => WfIcons.Files.FolderOpen(color, size),
+                    "FolderAdd" => WfIcons.Files.FolderAdd(color, size),
+                    "FolderLock" => WfIcons.Files.FolderLock(color, size),
+                    "FolderShared" => WfIcons.Files.FolderShared(color, size),
+                    "DriveCloud" => WfIcons.Files.DriveCloud(color, size),
+                    "RecentFiles" => WfIcons.Files.RecentFiles(color, size),
+                    "TrashFile" => WfIcons.Files.TrashFile(color, size),
+
+                    // File type icons
+                    "FilePdf" => WfIcons.Files.FilePdf(color, size),
+                    "FileDoc" => WfIcons.Files.FileDoc(color, size),
+                    
+                    "FileXls" => WfIcons.Files.FileXls(color, size),
+                    
+                    "FileCsv" => WfIcons.Files.FileCsv(color, size),
+    
+                    
+                    "FileAudio" => WfIcons.Files.FileAudio(color, size),
+                    "FileVideo" => WfIcons.Files.FileVideo(color, size),
+                    "FileImage" => WfIcons.Files.FileImage(color, size),
+                    _ => WfIcons.Files.File(color, size)
+                },
+
+                IconCategory.Data => Name switch
+                {
+                    "ChartLine" => WfIcons.Data.ChartLine(color, size),
+                    "ChartArea" => WfIcons.Data.ChartArea(color, size),
+                    "ChartBar" => WfIcons.Data.ChartBar(color, size),
+                    "ChartPie" => WfIcons.Data.ChartPie(color, size),
+                    "ChartDonut" => WfIcons.Data.ChartDonut(color, size),
+                    "ScatterPlot" => WfIcons.Data.ScatterPlot(color, size),
+                    "Histogram" => WfIcons.Data.Histogram(color, size),
+                    "TrendUp" => WfIcons.Data.TrendUp(color, size),
+                    "TrendDown" => WfIcons.Data.TrendDown(color, size),
+                    "Aggregate" => WfIcons.Data.Aggregate(color, size),
+                    "Table" => WfIcons.Data.Table(color, size),
+                    "Pivot" => WfIcons.Data.Pivot(color, size),
+                    "Dashboard" => WfIcons.Data.Dashboard(color, size),
+                    "Metrics" => WfIcons.Data.Metrics(color, size),
+                    "Datapoint" => WfIcons.Data.Datapoint(color, size),
+                    "Heatmap" => WfIcons.Data.Heatmap(color, size),
+                    "Funnel" => WfIcons.Data.Funnel(color, size),
+                    "Query" => WfIcons.Data.Query(color, size),
+                    "Database" => WfIcons.Data.Database(color, size),
+                    "Dataset" => WfIcons.Data.Dataset(color, size),
+                    "ConnectData" => WfIcons.Data.ConnectData(color, size),
+                    "ExportData" => WfIcons.Data.ExportData(color, size),
+                    "ImportData" => WfIcons.Data.ImportData(color, size),
+                    _ => WfIcons.Data.ChartBar(color, size)
+                },
+
+                IconCategory.Devices => Name switch
+                {
+                    "Computer" => WfIcons.Devices.Computer(color, size),
+                    "Laptop" => WfIcons.Devices.Laptop(color, size),
+                    "Monitor" => WfIcons.Devices.Monitor(color, size),
+                    "Tablet" => WfIcons.Devices.Tablet(color, size),
+                    "Phone" => WfIcons.Devices.Phone(color, size),
+                    "Smartwatch" => WfIcons.Devices.Smartwatch(color, size),
+                    "Headphone" => WfIcons.Devices.Headphone(color, size),
+                    "Keyboard" => WfIcons.Devices.Keyboard(color, size),
+                    "Mouse" => WfIcons.Devices.Mouse(color, size),
+                    "Printer" => WfIcons.Devices.Printer(color, size),
+                    "Server" => WfIcons.Devices.Server(color, size),
+                    "Router" => WfIcons.Devices.Router(color, size),
+                    "Cloud" => WfIcons.Devices.Cloud(color, size),
+                    "CloudUpload" => WfIcons.Devices.CloudUpload(color, size),
+                    "CloudDownload" => WfIcons.Devices.CloudDownload(color, size),
+                    "Network" => WfIcons.Devices.Network(color, size),
+                    "Wifi" => WfIcons.Devices.Wifi(color, size),
+                    "Bluetooth" => WfIcons.Devices.Bluetooth(color, size),
+                    "Usb" => WfIcons.Devices.Usb(color, size),
+                    "Lan" => WfIcons.Devices.Lan(color, size),
+                    "Hotspot" => WfIcons.Devices.Hotspot(color, size),
+                    _ => WfIcons.Devices.Computer(color, size)
+                },
+
+                IconCategory.Development => Name switch
+                {
+                    "Code" => WfIcons.Development.Code(color, size),
+                    "CodeBranch" => WfIcons.Development.CodeBranch(color, size),
+                    "Terminal" => WfIcons.Development.Terminal(color, size),
+                    "CommandLine" => WfIcons.Development.CommandLine(color, size),
+                    "Bug" => WfIcons.Development.Bug(color, size),
+                    "BugFixed" => WfIcons.Development.BugFixed(color, size),
+                    "Commit" => WfIcons.Development.Commit(color, size),
+                    "GitBranch" => WfIcons.Development.GitBranch(color, size),
+                    "Merge" => WfIcons.Development.Merge(color, size),
+                    "PullRequest" => WfIcons.Development.PullRequest(color, size),
+                    "Deploy" => WfIcons.Development.Deploy(color, size),
+                    "Package" => WfIcons.Development.Package(color, size),
+                    "Build" => WfIcons.Development.Build(color, size),
+                    "Pipeline" => WfIcons.Development.Pipeline(color, size),
+                    "Api" => WfIcons.Development.Api(color, size),
+                    "Endpoint" => WfIcons.Development.Endpoint(color, size),
+                    "Webhook" => WfIcons.Development.Webhook(color, size),
+                    "Container" => WfIcons.Development.Container(color, size),
+                    "Docker" => WfIcons.Development.Docker(color, size),
+                    "Kubernetes" => WfIcons.Development.Kubernetes(color, size),
+                    "Serverless" => WfIcons.Development.Serverless(color, size),
+                    "Schema" => WfIcons.Development.Schema(color, size),
+                    _ => WfIcons.Development.Code(color, size)
+                },
+
+                IconCategory.Admin => Name switch
+                {
+                    "Settings" => WfIcons.Admin.Settings(color, size),
+                    "Cog" => WfIcons.Admin.Cog(color, size),
+                    "SettingsAdvanced" => WfIcons.Admin.SettingsAdvanced(color, size),
+                    "Admin" => WfIcons.Admin.Administrator(color, size),
+                    "Sudo" => WfIcons.Admin.Sudo(color, size),
+                    "Logs" => WfIcons.Admin.Logs(color, size),
+                    "Monitor" => WfIcons.Admin.Monitor(color, size),
+                    "EyeMonitor" => WfIcons.Admin.EyeMonitor(color, size),
+                    "Audit" => WfIcons.Admin.Audit(color, size),
+                    "Backup" => WfIcons.Admin.Backup(color, size),
+                    "Restore" => WfIcons.Admin.Restore(color, size),
+                    "Snapshot" => WfIcons.Admin.Snapshot(color, size),
+                    "ScheduleBackup" => WfIcons.Admin.ScheduleBackup(color, size),
+                    "Escalate" => WfIcons.Admin.Escalate(color, size),
+                    "Root" => WfIcons.Admin.Root(color, size),
+                    "Permissions" => WfIcons.Admin.Permissions(color, size),
+                    "Roles" => WfIcons.Admin.Roles(color, size),
+                    _ => WfIcons.Admin.Settings(color, size)
+                },
+
+                IconCategory.Weather => Name switch
+                {
+                    "Sun" => WfIcons.Weather.Sun(color, size),
+                    "Moon" => WfIcons.Weather.Moon(color, size),
+                    "Cloud" => WfIcons.Weather.Cloud(color, size),
+                    "CloudSun" => WfIcons.Weather.CloudSun(color, size),
+                    "CloudMoon" => WfIcons.Weather.CloudMoon(color, size),
+                    "Rain" => WfIcons.Weather.Rain(color, size),
+                    "Thunderstorm" => WfIcons.Weather.Thunderstorm(color, size),
+                    "Snowflake" => WfIcons.Weather.Snowflake(color, size),
+                    "Wind" => WfIcons.Weather.Wind(color, size),
+                    "Fog" => WfIcons.Weather.Fog(color, size),
+                    "Drizzle" => WfIcons.Weather.Drizzle(color, size),
+                    "Tornado" => WfIcons.Weather.Tornado(color, size),
+                    "Umbrella" => WfIcons.Weather.Umbrella(color, size),
+                    "Humidity" => WfIcons.Weather.Humidity(color, size),
+                    "Temperature" => WfIcons.Weather.Temperature(color, size),
+                    "Leaf" => WfIcons.Weather.Leaf(color, size),
+                    "Tree" => WfIcons.Weather.Tree(color, size),
+                    "Fire" => WfIcons.Weather.Fire(color, size),
+                    "WaterDrop" => WfIcons.Weather.WaterDrop(color, size),
+                    "Mountain" => WfIcons.Weather.Mountain(color, size),
+                    _ => WfIcons.Weather.Sun(color, size)
+                },
+
+                IconCategory.Travel => Name switch
+                {
+                    "Map" => WfIcons.Travel.Map(color, size),
+                    "MapPin" => WfIcons.Travel.MapPin(color, size),
+                    "MapMarker" => WfIcons.Travel.MapMarker(color, size),
+                    "Location" => WfIcons.Travel.Location(color, size),
+                    "LocationOutline" => WfIcons.Travel.LocationOutline(color, size),
+                    "Directions" => WfIcons.Travel.Directions(color, size),
+                    "Compass" => WfIcons.Travel.Compass(color, size),
+                    "Navigation" => WfIcons.Travel.Navigation(color, size),
+                    "Route" => WfIcons.Travel.Route(color, size),
+                    "Car" => WfIcons.Travel.Car(color, size),
+                    "Taxi" => WfIcons.Travel.Taxi(color, size),
+                    "Bus" => WfIcons.Travel.Bus(color, size),
+                    "Train" => WfIcons.Travel.Train(color, size),
+                    "Subway" => WfIcons.Travel.Subway(color, size),
+                    "Bike" => WfIcons.Travel.Bike(color, size),
+                    "Scooter" => WfIcons.Travel.Scooter(color, size),
+                    "Plane" => WfIcons.Travel.Plane(color, size),
+                    "Ship" => WfIcons.Travel.Ship(color, size),
+                    "Ferry" => WfIcons.Travel.Ferry(color, size),
+                    "Parking" => WfIcons.Travel.Parking(color, size),
+                    "GasStation" => WfIcons.Travel.GasStation(color, size),
+                    "TrafficLight" => WfIcons.Travel.TrafficLight(color, size),
+                    _ => WfIcons.Travel.Map(color, size)
+                },
+
+                IconCategory.Health => Name switch
+                {
+                    "Heart" => WfIcons.Health.Heart(color, size),
+                    "HeartPulse" => WfIcons.Health.HeartPulse(color, size),
+                    "HeartBroken" => WfIcons.Health.HeartBroken(color, size),
+                    "Hospital" => WfIcons.Health.Hospital(color, size),
+                    "Clinic" => WfIcons.Health.Clinic(color, size),
+                    "Cross" => WfIcons.Health.Cross(color, size),
+                    "Ambulance" => WfIcons.Health.Ambulance(color, size),
+                    "Doctor" => WfIcons.Health.Doctor(color, size),
+                    "Nurse" => WfIcons.Health.Nurse(color, size),
+                    "Pill" => WfIcons.Health.Pill(color, size),
+                    "Capsule" => WfIcons.Health.Capsule(color, size),
+                    "Syringe" => WfIcons.Health.Syringe(color, size),
+                    "Bandage" => WfIcons.Health.Bandage(color, size),
+                    "Stethoscope" => WfIcons.Health.Stethoscope(color, size),
+                    "Dna" => WfIcons.Health.Dna(color, size),
+                    "TestTube" => WfIcons.Health.TestTube(color, size),
+                    "Lab" => WfIcons.Health.Lab(color, size),
+                    "FirstAid" => WfIcons.Health.FirstAid(color, size),
+                    "HealthRecord" => WfIcons.Health.HealthRecord(color, size),
+                    _ => WfIcons.Health.Heart(color, size)
+                },
+
+                IconCategory.Food => Name switch
+                {
+                    "Restaurant" => WfIcons.Food.Restaurant(color, size),
+                    "ForkKnife" => WfIcons.Food.ForkKnife(color, size),
+                    "CupCoffee" => WfIcons.Food.CupCoffee(color, size),
+                    "Mug" => WfIcons.Food.Mug(color, size),
+                    "Beer" => WfIcons.Food.Beer(color, size),
+                    "Wine" => WfIcons.Food.Wine(color, size),
+                    "Bottle" => WfIcons.Food.Bottle(color, size),
+                    "Pizza" => WfIcons.Food.Pizza(color, size),
+                    "Burger" => WfIcons.Food.Burger(color, size),
+                    "IceCream" => WfIcons.Food.IceCream(color, size),
+                    "Cake" => WfIcons.Food.Cake(color, size),
+                    "Apple" => WfIcons.Food.Apple(color, size),
+                    "GroceryBag" => WfIcons.Food.GroceryBag(color, size),
+                    "Menu" => WfIcons.Food.Menu(color, size),
+                    "ChefHat" => WfIcons.Food.ChefHat(color, size),
+                    "Takeaway" => WfIcons.Food.Takeaway(color, size),
+                    "Delivery" => WfIcons.Food.Delivery(color, size),
+                    _ => WfIcons.Food.Restaurant(color, size)
+                },
+
+                IconCategory.Sports => Name switch
+                {
+                    "Trophy" => WfIcons.Sports.Trophy(color, size),
+                    "Medal" => WfIcons.Sports.Medal(color, size),
+                    "Dumbbell" => WfIcons.Sports.Dumbbell(color, size),
+                    "Running" => WfIcons.Sports.Running(color, size),
+                    "Cycling" => WfIcons.Sports.Cycling(color, size),
+                    "Football" => WfIcons.Sports.Football(color, size),
+                    "Basketball" => WfIcons.Sports.Basketball(color, size),
+                    "Tennis" => WfIcons.Sports.Tennis(color, size),
+                    "Boxing" => WfIcons.Sports.Boxing(color, size),
+                    "Whistle" => WfIcons.Sports.Whistle(color, size),
+                    "Scoreboard" => WfIcons.Sports.Scoreboard(color, size),
+                    "Yoga" => WfIcons.Sports.Yoga(color, size),
+                    "Fitness" => WfIcons.Sports.Fitness(color, size),
+                    "RouteRun" => WfIcons.Sports.RouteRun(color, size),
+                    "StopwatchSport" => WfIcons.Sports.StopwatchSport(color, size),
+                    _ => WfIcons.Sports.Trophy(color, size)
+                },
+
+                IconCategory.Education => Name switch
+                {
+                    "Book" => WfIcons.Education.Book(color, size),
+                    "Books" => WfIcons.Education.Books(color, size),
+                    "GraduationCap" => WfIcons.Education.GraduationCap(color, size),
+                    "School" => WfIcons.Education.School(color, size),
+                    "Chalkboard" => WfIcons.Education.Chalkboard(color, size),
+                    "Teacher" => WfIcons.Education.Teacher(color, size),
+                    "Microscope" => WfIcons.Education.Microscope(color, size),
+                    "Flask" => WfIcons.Education.Flask(color, size),
+                    "Atom" => WfIcons.Education.Atom(color, size),
+                    "Telescope" => WfIcons.Education.Telescope(color, size),
+                    "Research" => WfIcons.Education.Research(color, size),
+                    "Thesis" => WfIcons.Education.Thesis(color, size),
+                    "Certificate" => WfIcons.Education.Certificate(color, size),
+                    "Library" => WfIcons.Education.Library(color, size),
+                    "Lecture" => WfIcons.Education.Lecture(color, size),
+                    _ => WfIcons.Education.Book(color, size)
+                },
+
+                IconCategory.Brands => Name switch
+                {
+                    "BrandApple" => WfIcons.Brands.BrandApple(color, size),
+                    "BrandGoogle" => WfIcons.Brands.BrandGoogle(color, size),
+                    "BrandMicrosoft" => WfIcons.Brands.BrandMicrosoft(color, size),
+                    "BrandGithub" => WfIcons.Brands.BrandGithub(color, size),
+                    "BrandGitlab" => WfIcons.Brands.BrandGitlab(color, size),
+                    "BrandBitbucket" => WfIcons.Brands.BrandBitbucket(color, size),
+                    "BrandAmazon" => WfIcons.Brands.BrandAmazon(color, size),
+                    "BrandAws" => WfIcons.Brands.BrandAws(color, size),
+                    "BrandAzure" => WfIcons.Brands.BrandAzure(color, size),
+                    "BrandFacebook" => WfIcons.Brands.BrandFacebook(color, size),
+                    "BrandInstagram" => WfIcons.Brands.BrandInstagram(color, size),
+                    "BrandX" => WfIcons.Brands.BrandX(color, size),
+                    "BrandTwitter" => WfIcons.Brands.BrandTwitter(color, size),
+                    "BrandLinkedin" => WfIcons.Brands.BrandLinkedin(color, size),
+                    "BrandYoutube" => WfIcons.Brands.BrandYoutube(color, size),
+                    "BrandDiscord" => WfIcons.Brands.BrandDiscord(color, size),
+                    "BrandSlack" => WfIcons.Brands.BrandSlack(color, size),
+                    "BrandTiktok" => WfIcons.Brands.BrandTiktok(color, size),
+                    "BrandReddit" => WfIcons.Brands.BrandReddit(color, size),
+                    "BrandNpm" => WfIcons.Brands.BrandNpm(color, size),
+                    "BrandDocker" => WfIcons.Brands.BrandDocker(color, size),
+                    _ => WfIcons.Brands.BrandGithub(color, size)
+                },
+
+                IconCategory.Legal => Name switch
+                {
+                    "Document" => WfIcons.Legal.Document(color, size),
+                    "Contract" => WfIcons.Legal.Contract(color, size),
+                    "Signature" => WfIcons.Legal.Signature(color, size),
+                    "Stamp" => WfIcons.Legal.Stamp(color, size),
+                    "Gavel" => WfIcons.Legal.Gavel(color, size),
+                    "Scales" => WfIcons.Legal.Scales(color, size),
+                    "LegalLaw" => WfIcons.Legal.LegalLaw(color, size),
+                    "Notary" => WfIcons.Legal.Notary(color, size),
+                    "Clipboard" => WfIcons.Legal.Clipboard(color, size),
+                    "Checklist" => WfIcons.Legal.Checklist(color, size),
+                    "Policy" => WfIcons.Legal.Policy(color, size),
+                    "Terms" => WfIcons.Legal.Terms(color, size),
+                    "PrivacyPolicy" => WfIcons.Legal.PrivacyPolicy(color, size),
+                    "Compliance" => WfIcons.Legal.Compliance(color, size),
+                    "License" => WfIcons.Legal.License(color, size),
+                    "Certificate" => WfIcons.Legal.Certificate(color, size),
+                    "Nda" => WfIcons.Legal.Nda(color, size),
+                    _ => WfIcons.Legal.Document(color, size)
+                },
+
+
+                _ => WfIcons.Interface.Home(color, size)
+            };
+        }
+        catch
+        {
+            return WfIcons.Interface.Home(color, size);
+        }
+    }
+
+    public enum IconCategory
+    {
+        Interface,
+        Actions,
+        Content,
+        Communication,
+        Media,
+        System,
+        Security,
+        Users,
+        Commerce,
+        Time,
+        Files,
+        Devices,
+        Development,
+        Admin,
+        Weather,
+        Travel,
+        Health,
+        Food,
+        Sports,
+        Education,
+        Legal,
+        Brands,
+        Data
+    }
+
+    public enum IconWeight
+    {
+        Thin,
+        Light,
+        Regular,
+        Bold
+    }
+}

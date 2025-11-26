@@ -1,0 +1,503 @@
+@page "/components/thumbnails"
+@using WireFrame.UI.Media
+
+<PageTitle>Thumbnails - WireFrameUI</PageTitle>
+
+<h1>Thumbnails</h1>
+<p>Display images with optional captions and styling.</p>
+
+<WfDivider />
+
+<WfContainer>
+    <div class="mb-xl">
+        <h2>Basic Thumbnail</h2>
+        <div class="example-box">
+            <WfThumbnail ImageUrl="https://placehold.co/300x200"
+                         Alt="Placeholder image"
+                         Title="Sample Thumbnail"
+                         Text="This is a basic thumbnail with a caption." />
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfThumbnail 
+    ImageUrl="image.jpg" 
+    Alt="Image description"
+    Title="Thumbnail Title"
+    Text="Caption text" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Thumbnail Grid</h2>
+        <div class="example-box">
+            <WfThumbnailGrid>
+                <WfThumbnail ImageUrl="https://placehold.co/300x200/4a9eff/ffffff"
+                             Alt="Image 1"
+                             Title="Image 1"
+                             Text="First thumbnail" />
+                <WfThumbnail ImageUrl="https://placehold.co/300x200/4ade80/ffffff"
+                             Alt="Image 2"
+                             Title="Image 2"
+                             Text="Second thumbnail" />
+                <WfThumbnail ImageUrl="https://placehold.co/300x200/fb923c/ffffff"
+                             Alt="Image 3"
+                             Title="Image 3"
+                             Text="Third thumbnail" />
+                <WfThumbnail ImageUrl="https://placehold.co/300x200/f87171/ffffff"
+                             Alt="Image 4"
+                             Title="Image 4"
+                             Text="Fourth thumbnail" />
+            </WfThumbnailGrid>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfThumbnailGrid&gt;
+    &lt;WfThumbnail ImageUrl="image1.jpg" Title="Image 1" /&gt;
+    &lt;WfThumbnail ImageUrl="image2.jpg" Title="Image 2" /&gt;
+    &lt;WfThumbnail ImageUrl="image3.jpg" Title="Image 3" /&gt;
+&lt;/WfThumbnailGrid&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Grid Sizes</h2>
+        <div class="example-box">
+            <h4 style="margin-bottom: var(--spacing-md);">Small Grid (More Columns)</h4>
+            <WfThumbnailGrid Size="WfThumbnailGrid.GridSize.Small">
+                <WfThumbnail ImageUrl="https://placehold.co/200x200/4a9eff/ffffff"
+                             Alt="Image 1"
+                             Title="Image 1"
+                             Square="true" />
+                <WfThumbnail ImageUrl="https://placehold.co/200x200/4ade80/ffffff"
+                             Alt="Image 2"
+                             Title="Image 2"
+                             Square="true" />
+                <WfThumbnail ImageUrl="https://placehold.co/200x200/fb923c/ffffff"
+                             Alt="Image 3"
+                             Title="Image 3"
+                             Square="true" />
+                <WfThumbnail ImageUrl="https://placehold.co/200x200/f87171/ffffff"
+                             Alt="Image 4"
+                             Title="Image 4"
+                             Square="true" />
+                <WfThumbnail ImageUrl="https://placehold.co/200x200/a78bfa/ffffff"
+                             Alt="Image 5"
+                             Title="Image 5"
+                             Square="true" />
+                <WfThumbnail ImageUrl="https://placehold.co/200x200/fbbf24/ffffff"
+                             Alt="Image 6"
+                             Title="Image 6"
+                             Square="true" />
+            </WfThumbnailGrid>
+
+            <h4 style="margin: var(--spacing-xl) 0 var(--spacing-md) 0;">Large Grid (Fewer Columns)</h4>
+            <WfThumbnailGrid Size="WfThumbnailGrid.GridSize.Large">
+                <WfThumbnail ImageUrl="https://placehold.co/400x300/4a9eff/ffffff"
+                             Alt="Image 1"
+                             Title="Featured Image 1"
+                             Text="Larger format for emphasis"
+                             Accent="true" />
+                <WfThumbnail ImageUrl="https://placehold.co/400x300/4ade80/ffffff"
+                             Alt="Image 2"
+                             Title="Featured Image 2"
+                             Text="Perfect for showcasing"
+                             Accent="true" />
+            </WfThumbnailGrid>
+        </div>
+        <WfCard>
+            <pre><code>&lt;!-- Small grid with more columns --&gt;
+&lt;WfThumbnailGrid Size="WfThumbnailGrid.GridSize.Small"&gt;
+    &lt;WfThumbnail ImageUrl="image1.jpg" /&gt;
+    &lt;WfThumbnail ImageUrl="image2.jpg" /&gt;
+    &lt;!-- More items... --&gt;
+&lt;/WfThumbnailGrid&gt;
+
+&lt;!-- Large grid with fewer columns --&gt;
+&lt;WfThumbnailGrid Size="WfThumbnailGrid.GridSize.Large"&gt;
+    &lt;WfThumbnail ImageUrl="image1.jpg" /&gt;
+    &lt;WfThumbnail ImageUrl="image2.jpg" /&gt;
+&lt;/WfThumbnailGrid&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Custom Grid Gap</h2>
+        <div class="example-box">
+            <WfThumbnailGrid CustomGap="2rem">
+                <WfThumbnail ImageUrl="https://placehold.co/300x200/4a9eff/ffffff"
+                             Alt="Image 1"
+                             Title="Wider Spacing"
+                             Square="true" />
+                <WfThumbnail ImageUrl="https://placehold.co/300x200/4ade80/ffffff"
+                             Alt="Image 2"
+                             Title="More Room"
+                             Square="true" />
+                <WfThumbnail ImageUrl="https://placehold.co/300x200/fb923c/ffffff"
+                             Alt="Image 3"
+                             Title="Custom Gap"
+                             Square="true" />
+            </WfThumbnailGrid>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfThumbnailGrid CustomGap="2rem"&gt;
+    &lt;WfThumbnail ImageUrl="image1.jpg" Title="Image 1" /&gt;
+    &lt;WfThumbnail ImageUrl="image2.jpg" Title="Image 2" /&gt;
+&lt;/WfThumbnailGrid&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Thumbnail List</h2>
+        <div class="example-box">
+            <WfThumbnailList>
+                <WfThumbnailListItem ImageUrl="https://placehold.co/150x150/4a9eff/ffffff"
+                                     Alt="User 1"
+                                     Title="List Item 1"
+                                     Description="Description for list item 1" />
+                <WfThumbnailListItem ImageUrl="https://placehold.co/150x150/4ade80/ffffff"
+                                     Alt="User 2"
+                                     Title="List Item 2"
+                                     Description="Description for list item 2" />
+                <WfThumbnailListItem ImageUrl="https://placehold.co/150x150/fb923c/ffffff"
+                                     Alt="User 3"
+                                     Title="List Item 3"
+                                     Description="Description for list item 3" />
+            </WfThumbnailList>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfThumbnailList&gt;
+    &lt;WfThumbnailListItem 
+        ImageUrl="image1.jpg" 
+        Alt="Item 1"
+        Title="Item 1"
+        Description="Description" /&gt;
+    &lt;WfThumbnailListItem 
+        ImageUrl="image2.jpg" 
+        Alt="Item 2"
+        Title="Item 2"
+        Description="Description" /&gt;
+&lt;/WfThumbnailList&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>List with Custom Content</h2>
+        <div class="example-box">
+            <WfThumbnailList>
+                <WfThumbnailListItem ImageUrl="https://placehold.co/150x150/4a9eff/ffffff"
+                                     Alt="Product 1"
+                                     Title="Premium Widget">
+                    <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                        <span style="color: var(--color-text-secondary);">$29.99</span>
+                        <WfBadge Variant="WfBadge.BadgeVariant.Success">In Stock</WfBadge>
+                    </div>
+                </WfThumbnailListItem>
+
+                <WfThumbnailListItem ImageUrl="https://placehold.co/150x150/4ade80/ffffff"
+                                     Alt="Product 2"
+                                     Title="Deluxe Gadget">
+                    <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                        <span style="color: var(--color-text-secondary);">$49.99</span>
+                        <WfBadge Variant="WfBadge.BadgeVariant.Warning">Low Stock</WfBadge>
+                    </div>
+                </WfThumbnailListItem>
+
+                <WfThumbnailListItem ImageUrl="https://placehold.co/150x150/fb923c/ffffff"
+                                     Alt="Product 3"
+                                     Title="Basic Tool">
+                    <div>
+                        <p style="margin: 0 0 var(--spacing-xs) 0; color: var(--color-text-secondary); font-size: 0.875rem;">
+                            Simple and effective tool for everyday use
+                        </p>
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <span style="color: var(--color-text-secondary);">$19.99</span>
+                            <WfButton Size="WfButton.ButtonSize.Small" Variant="WfButton.ButtonVariant.Primary">
+                                Add to Cart
+                            </WfButton>
+                        </div>
+                    </div>
+                </WfThumbnailListItem>
+            </WfThumbnailList>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfThumbnailList&gt;
+    &lt;WfThumbnailListItem 
+        ImageUrl="product.jpg" 
+        Alt="Product"
+        Title="Product Name"&gt;
+        &lt;div style="display: flex; gap: 0.5rem;"&gt;
+            &lt;span&gt;$29.99&lt;/span&gt;
+            &lt;WfBadge Variant="WfBadge.BadgeVariant.Success"&gt;
+                In Stock
+            &lt;/WfBadge&gt;
+        &lt;/div&gt;
+    &lt;/WfThumbnailListItem&gt;
+&lt;/WfThumbnailList&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Clickable Thumbnails</h2>
+        <div class="example-box">
+            <WfThumbnailGrid>
+                <WfThumbnail ImageUrl="https://placehold.co/300x200/a78bfa/ffffff"
+                             Alt="Clickable 1"
+                             Title="Clickable Thumbnail"
+                             Text="Hover to see the effect"
+                             Clickable="true" />
+                <WfThumbnail ImageUrl="https://placehold.co/300x200/fbbf24/ffffff"
+                             Alt="Clickable 2"
+                             Title="Another Clickable"
+                             Text="These are interactive"
+                             Clickable="true" />
+                <WfThumbnail ImageUrl="https://placehold.co/300x200/f87171/ffffff"
+                             Alt="Clickable 3"
+                             Title="Click for Action"
+                             Text="Can trigger events"
+                             Clickable="true" />
+            </WfThumbnailGrid>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfThumbnail 
+    ImageUrl="image.jpg" 
+    Title="Title"
+    Clickable="true" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Accent Thumbnails</h2>
+        <div class="example-box">
+            <WfThumbnailGrid>
+                <WfThumbnail ImageUrl="https://placehold.co/300x200/4a9eff/ffffff"
+                             Alt="Accent 1"
+                             Title="With Accent Border"
+                             Text="Highlighted thumbnail"
+                             Accent="true" />
+                <WfThumbnail ImageUrl="https://placehold.co/300x200/4ade80/ffffff"
+                             Alt="Accent 2"
+                             Title="Accented"
+                             Text="Stands out more"
+                             Accent="true" />
+                <WfThumbnail ImageUrl="https://placehold.co/300x200/fb923c/ffffff"
+                             Alt="Accent 3"
+                             Title="Featured Item"
+                             Text="Draw attention here"
+                             Accent="true" />
+            </WfThumbnailGrid>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfThumbnail 
+    ImageUrl="image.jpg" 
+    Title="Title"
+    Accent="true" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Circle Thumbnails</h2>
+        <div class="example-box">
+            <div style="display: flex; gap: var(--spacing-lg); flex-wrap: wrap; justify-content: center;">
+                <WfThumbnail ImageUrl="https://placehold.co/200x200/4a9eff/ffffff"
+                             Alt="Circle 1"
+                             Circle="true" />
+                <WfThumbnail ImageUrl="https://placehold.co/200x200/4ade80/ffffff"
+                             Alt="Circle 2"
+                             Circle="true" />
+                <WfThumbnail ImageUrl="https://placehold.co/200x200/fb923c/ffffff"
+                             Alt="Circle 3"
+                             Circle="true" />
+                <WfThumbnail ImageUrl="https://placehold.co/200x200/f87171/ffffff"
+                             Alt="Circle 4"
+                             Circle="true" />
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfThumbnail 
+    ImageUrl="image.jpg" 
+    Alt="Avatar"
+    Circle="true" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Square Thumbnails</h2>
+        <div class="example-box">
+            <WfThumbnailGrid>
+                <WfThumbnail ImageUrl="https://placehold.co/300x300/f87171/ffffff"
+                             Alt="Square 1"
+                             Title="Square Format"
+                             Text="1:1 aspect ratio"
+                             Square="true" />
+                <WfThumbnail ImageUrl="https://placehold.co/300x300/a78bfa/ffffff"
+                             Alt="Square 2"
+                             Title="Perfect Square"
+                             Text="Uniform dimensions"
+                             Square="true" />
+                <WfThumbnail ImageUrl="https://placehold.co/300x300/fbbf24/ffffff"
+                             Alt="Square 3"
+                             Title="Consistent Size"
+                             Text="Great for galleries"
+                             Square="true" />
+            </WfThumbnailGrid>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfThumbnail 
+    ImageUrl="image.jpg" 
+    Title="Title"
+    Square="true" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Combined Properties</h2>
+        <div class="example-box">
+            <div style="display: flex; gap: var(--spacing-xl); flex-wrap: wrap; justify-content: center;">
+                <div style="text-align: center;">
+                    <WfThumbnail ImageUrl="https://placehold.co/250x250/4a9eff/ffffff"
+                                 Alt="User Avatar"
+                                 Circle="true"
+                                 Clickable="true"
+                                 Accent="true" />
+                    <h4 style="margin-top: var(--spacing-sm); margin-bottom: var(--spacing-xs);">John Doe</h4>
+                    <p style="margin: 0; color: var(--color-text-secondary); font-size: var(--font-size-sm);">Administrator</p>
+                </div>
+                <div style="text-align: center;">
+                    <WfThumbnail ImageUrl="https://placehold.co/250x250/4ade80/ffffff"
+                                 Alt="User Avatar"
+                                 Circle="true"
+                                 Clickable="true"
+                                 Accent="true" />
+                    <h4 style="margin-top: var(--spacing-sm); margin-bottom: var(--spacing-xs);">Jane Smith</h4>
+                    <p style="margin: 0; color: var(--color-text-secondary); font-size: var(--font-size-sm);">Designer</p>
+                </div>
+                <div style="text-align: center;">
+                    <WfThumbnail ImageUrl="https://placehold.co/250x250/fb923c/ffffff"
+                                 Alt="User Avatar"
+                                 Circle="true"
+                                 Clickable="true"
+                                 Accent="true" />
+                    <h4 style="margin-top: var(--spacing-sm); margin-bottom: var(--spacing-xs);">Bob Wilson</h4>
+                    <p style="margin: 0; color: var(--color-text-secondary); font-size: var(--font-size-sm);">Developer</p>
+                </div>
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfThumbnail 
+    ImageUrl="avatar.jpg" 
+    Title="John Doe"
+    Text="Administrator"
+    Circle="true"
+    Clickable="true"
+    Accent="true" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Custom Caption</h2>
+        <div class="example-box">
+            <WfThumbnail ImageUrl="https://placehold.co/400x300">
+                <Caption>
+                    <div style="padding: var(--spacing-md);">
+                        <h4 style="margin: 0 0 var(--spacing-xs) 0;">Custom Caption Content</h4>
+                        <p style="margin: 0 0 var(--spacing-sm) 0; color: var(--color-text-secondary);">
+                            You can add any custom content in the caption area including buttons, badges, and more.
+                        </p>
+                        <div style="display: flex; gap: var(--spacing-sm); flex-wrap: wrap;">
+                            <WfButton Size="WfButton.ButtonSize.Small" Variant="WfButton.ButtonVariant.Primary">
+                                <WfIcon Category="WfIcon.IconCategory.Actions" Name="Download" Size="14" />
+                                Download
+                            </WfButton>
+                            <WfButton Size="WfButton.ButtonSize.Small">
+                                <WfIcon Category="WfIcon.IconCategory.Actions" Name="Share" Size="14" />
+                                Share
+                            </WfButton>
+                        </div>
+                    </div>
+                </Caption>
+            </WfThumbnail>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfThumbnail ImageUrl="image.jpg"&gt;
+    &lt;Caption&gt;
+        &lt;h4&gt;Custom Caption&lt;/h4&gt;
+        &lt;p&gt;Custom content&lt;/p&gt;
+        &lt;WfButton&gt;Action&lt;/WfButton&gt;
+    &lt;/Caption&gt;
+&lt;/WfThumbnail&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Without Images</h2>
+        <div class="example-box">
+            <WfThumbnailList>
+                <WfThumbnailListItem Title="Text Only Item"
+                                     Description="This list item has no thumbnail image" />
+                <WfThumbnailListItem Title="Another Text Item"
+                                     Description="Useful for fallback states or text-only lists" />
+                <WfThumbnailListItem Title="Third Item">
+                    <div>
+                        <p style="margin: 0; color: var(--color-text-secondary); font-size: 0.875rem;">
+                            Custom content without an image
+                        </p>
+                        <WfBadge class="mt-xs">Status</WfBadge>
+                    </div>
+                </WfThumbnailListItem>
+            </WfThumbnailList>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfThumbnailList&gt;
+    &lt;WfThumbnailListItem 
+        Title="Text Only"
+        Description="No image needed" /&gt;
+&lt;/WfThumbnailList&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Parameters</h2>
+        <WfCard Title="WfThumbnail">
+            <ul>
+                <li><code>ImageUrl</code> (string?) - Image source URL</li>
+                <li><code>Alt</code> (string?) - Alternative text for accessibility</li>
+                <li><code>Title</code> (string?) - Thumbnail title (displayed in caption)</li>
+                <li><code>Text</code> (string?) - Thumbnail description (displayed in caption)</li>
+                <li><code>Caption</code> (RenderFragment?) - Custom caption content (overrides Title and Text)</li>
+                <li><code>Accent</code> (bool) - Add accent border styling (default: false)</li>
+                <li><code>Clickable</code> (bool) - Add hover effects for clickable thumbnails (default: false)</li>
+                <li><code>Circle</code> (bool) - Display image in circular shape (default: false)</li>
+                <li><code>Square</code> (bool) - Enforce square aspect ratio (default: false)</li>
+                <li><code>AdditionalAttributes</code> - Pass-through attributes</li>
+            </ul>
+            <p class="mt-sm"><strong>Note:</strong> Caption RenderFragment takes precedence over Title and Text. Use Circle for avatar-style thumbnails.</p>
+        </WfCard>
+
+        <WfCard Title="WfThumbnailGrid" class="mt-md">
+            <ul>
+                <li><code>Size</code> (GridSize enum) - Grid size preset (default: Medium)</li>
+                <li><code>CustomGap</code> (string?) - Custom gap between items (overrides Size preset)</li>
+                <li><code>ChildContent</code> (RenderFragment?) - Thumbnail items</li>
+                <li><code>AdditionalAttributes</code> - Pass-through attributes</li>
+            </ul>
+            <p class="mt-sm"><strong>GridSize values:</strong> Small (more columns), Medium, Large (fewer columns)</p>
+        </WfCard>
+
+        <WfCard Title="WfThumbnailList" class="mt-md">
+            <ul>
+                <li><code>ChildContent</code> (RenderFragment?) - Thumbnail list items (WfThumbnailListItem components)</li>
+                <li><code>AdditionalAttributes</code> - Pass-through attributes</li>
+            </ul>
+        </WfCard>
+
+        <WfCard Title="WfThumbnailListItem" class="mt-md">
+            <ul>
+                <li><code>ImageUrl</code> (string?) - Image source URL (optional)</li>
+                <li><code>Alt</code> (string?) - Alternative text for accessibility</li>
+                <li><code>Title</code> (string?) - List item title</li>
+                <li><code>Description</code> (string?) - List item description (only shown if ChildContent is null)</li>
+                <li><code>ChildContent</code> (RenderFragment?) - Custom content (overrides Description)</li>
+                <li><code>AdditionalAttributes</code> - Pass-through attributes</li>
+            </ul>
+            <p class="mt-sm"><strong>Note:</strong> ChildContent overrides Description. Images are optional and items can display with just title and description.</p>
+        </WfCard>
+    </div>
+</WfContainer>

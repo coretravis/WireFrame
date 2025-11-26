@@ -1,0 +1,119 @@
+@inherits BaseComponent
+
+<nav class="@CssClass" @attributes="FilteredAttributes">
+    <div class="@GetContainerClass()">
+        @if (BottomNav)
+        {
+            @* Bottom nav layout - mobile app style *@
+            @ChildContent
+        }
+        else
+        {
+            @* Standard navbar layout *@
+            @if (!string.IsNullOrEmpty(Brand) || BrandContent != null)
+            {
+                <a href="@BrandHref" class="navbar-brand">
+                    @if (BrandContent != null)
+                    {
+                        @BrandContent
+                    }
+                    else
+                    {
+                        @Brand
+                    }
+                </a>
+            }
+
+            @if (Collapsible)
+            {
+                <button class="navbar-toggler" type="button" @onclick="ToggleCollapse" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            }
+
+            <div class="@GetCollapseClass()" id="navbarCollapse">
+                @ChildContent
+            </div>
+
+            @* Mobile overlay *@
+            @if (Collapsible && !IsCollapsed)
+            {
+                <div class="navbar-overlay" @onclick="ToggleCollapse"></div>
+            }
+        }
+    </div>
+</nav>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public RenderFragment? BrandContent { get; set; }
+    [Parameter] public string? Brand { get; set; }
+    [Parameter] public string BrandHref { get; set; } = "#";
+    [Parameter] public NavbarVariant Variant { get; set; } = NavbarVariant.Default;
+    [Parameter] public bool Fixed { get; set; }
+    [Parameter] public FixedPosition Position { get; set; } = FixedPosition.Top;
+    [Parameter] public bool Sticky { get; set; }
+    [Parameter] public bool Fluid { get; set; }
+    [Parameter] public bool Collapsible { get; set; } = true;
+    [Parameter] public bool BottomNav { get; set; }
+    
+    private bool IsCollapsed { get; set; } = true;
+
+    protected override string GetCssClass()
+    {
+        var classes = new List<string> { "navbar" };
+
+        if (BottomNav)
+        {
+            classes.Add("navbar-bottom-mobile");
+        }
+
+        classes.Add(Variant switch
+        {
+            NavbarVariant.Dark => "navbar-dark",
+            NavbarVariant.Light => "navbar-light",
+            _ => ""
+        });
+
+        if (Fixed)
+        {
+            classes.Add(Position == FixedPosition.Top ? "navbar-fixed-top" : "navbar-fixed-bottom");
+        }
+
+        if (Sticky) classes.Add("navbar-sticky-top");
+
+        return string.Join(" ", classes.Where(c => !string.IsNullOrEmpty(c)));
+    }
+
+    private string GetContainerClass()
+    {
+        var classes = new List<string>();
+        
+        if (BottomNav)
+        {
+            classes.Add("navbar-bottom-container");
+        }
+        else
+        {
+            classes.Add(Fluid ? "container-fluid" : "container");
+            classes.Add("navbar-container");
+        }
+        
+        return string.Join(" ", classes);
+    }
+
+    private string GetCollapseClass()
+    {
+        var classes = new List<string> { "navbar-collapse" };
+        if (Collapsible && IsCollapsed) classes.Add("navbar-collapsed");
+        return string.Join(" ", classes);
+    }
+
+    private void ToggleCollapse()
+    {
+        IsCollapsed = !IsCollapsed;
+    }
+
+    public enum NavbarVariant { Default, Dark, Light }
+    public enum FixedPosition { Top, Bottom }
+}

@@ -1,0 +1,369 @@
+@page "/components/grid-system"
+@using WireFrame.Examples.GridComponents
+
+<div class="p-lg">
+    <WfContainer>
+        <!-- Header -->
+        <div class="mb-2xl">
+            <h1 class="mb-sm">Wireframe UI Layout System</h1>
+            <p class="text-secondary text-lg">
+                Comprehensive showcase of the 12-column grid system with gap support
+            </p>
+        </div>
+
+        <!-- Section 1: Basic Columns -->
+        <section class="mb-3xl">
+            <div class="mb-lg">
+                <h2 class="mb-xs">Basic Columns</h2>
+                <p class="text-secondary">Equal-width columns without gaps</p>
+            </div>
+
+            <WfRow>
+                <WfColumn Span="4">
+                    <ShowcaseBox Title="col-4" Subtitle="33.33%" />
+                </WfColumn>
+                <WfColumn Span="4">
+                    <ShowcaseBox Title="col-4" Subtitle="33.33%" />
+                </WfColumn>
+                <WfColumn Span="4">
+                    <ShowcaseBox Title="col-4" Subtitle="33.33%" />
+                </WfColumn>
+            </WfRow>
+
+            <div class="mt-md">
+                <code class="d-block p-sm bg-secondary border">
+                    &lt;WfRow&gt;<br/>
+                    &nbsp;&nbsp;&lt;WfColumn Span="4"&gt;...&lt;/WfColumn&gt;<br/>
+                    &nbsp;&nbsp;&lt;WfColumn Span="4"&gt;...&lt;/WfColumn&gt;<br/>
+                    &nbsp;&nbsp;&lt;WfColumn Span="4"&gt;...&lt;/WfColumn&gt;<br/>
+                    &lt;/WfRow&gt;
+                </code>
+            </div>
+        </section>
+
+        <!-- Section 2: Gaps -->
+        <section class="mb-3xl">
+            <div class="mb-lg">
+                <h2 class="mb-sm">Gap Sizes</h2>
+                <p class="text-secondary">Columns with spacing</p>
+            </div>
+
+            <h4 class="mb-md text-secondary">Small Gap (8px)</h4>
+            <WfRow Gap="WfRow.GapSize.Small">
+                <WfColumn Span="4">
+                    <ShowcaseBox Title="col-4" Subtitle="Small Gap" Color="blue" />
+                </WfColumn>
+                <WfColumn Span="4">
+                    <ShowcaseBox Title="col-4" Subtitle="Small Gap" Color="blue" />
+                </WfColumn>
+                <WfColumn Span="4">
+                    <ShowcaseBox Title="col-4" Subtitle="Small Gap" Color="blue" />
+                </WfColumn>
+            </WfRow>
+
+            <h4 class="mb-md mt-lg text-secondary">Medium Gap (16px)</h4>
+            <WfRow Gap="WfRow.GapSize.Medium">
+                <WfColumn Span="3">
+                    <ShowcaseBox Title="col-3" Subtitle="Medium Gap" Color="green" />
+                </WfColumn>
+                <WfColumn Span="3">
+                    <ShowcaseBox Title="col-3" Subtitle="Medium Gap" Color="green" />
+                </WfColumn>
+                <WfColumn Span="3">
+                    <ShowcaseBox Title="col-3" Subtitle="Medium Gap" Color="green" />
+                </WfColumn>
+                <WfColumn Span="3">
+                    <ShowcaseBox Title="col-3" Subtitle="Medium Gap" Color="green" />
+                </WfColumn>
+            </WfRow>
+
+            <h4 class="mb-md mt-lg text-secondary">Large Gap (24px)</h4>
+            <WfRow Gap="WfRow.GapSize.Large">
+                <WfColumn Span="6">
+                    <ShowcaseBox Title="col-6" Subtitle="Large Gap" Color="orange" />
+                </WfColumn>
+                <WfColumn Span="6">
+                    <ShowcaseBox Title="col-6" Subtitle="Large Gap" Color="orange" />
+                </WfColumn>
+            </WfRow>
+
+            <h4 class="mb-md mt-lg text-secondary">Extra Large Gap (32px)</h4>
+            <WfRow Gap="WfRow.GapSize.ExtraLarge">
+                <WfColumn Span="12">
+                    <ShowcaseBox Title="col-12" Subtitle="XL Gap" Color="purple" />
+                </WfColumn>
+            </WfRow>
+
+            <div class="mt-md">
+                <code class="d-block p-sm bg-secondary border">
+                    &lt;WfRow Gap="WfRow.GapSize.Medium"&gt;<br/>
+                    &nbsp;&nbsp;&lt;WfColumn Span="4"&gt;...&lt;/WfColumn&gt;<br/>
+                    &nbsp;&nbsp;&lt;WfColumn Span="4"&gt;...&lt;/WfColumn&gt;<br/>
+                    &nbsp;&nbsp;&lt;WfColumn Span="4"&gt;...&lt;/WfColumn&gt;<br/>
+                    &lt;/WfRow&gt;
+                </code>
+            </div>
+        </section>
+
+        <!-- Section 3: Responsive Columns -->
+        <section class="mb-3xl">
+            <div class="mb-lg">
+                <h2 class="mb-md">Responsive Columns</h2>
+                <p class="text-secondary">Adapts to screen size - resize your browser!</p>
+            </div>
+
+            <WfRow Gap="WfRow.GapSize.Medium">
+                <WfColumn Xs="12" Md="6" Lg="4">
+                    <ShowcaseBox 
+                        Title="Responsive" 
+                        Subtitle="Full → Half → Third"
+                        Details="xs:12 md:6 lg:4"
+                        Color="blue" />
+                </WfColumn>
+                <WfColumn Xs="12" Md="6" Lg="4">
+                    <ShowcaseBox 
+                        Title="Responsive" 
+                        Subtitle="Full → Half → Third"
+                        Details="xs:12 md:6 lg:4"
+                        Color="blue" />
+                </WfColumn>
+                <WfColumn Xs="12" Md="6" Lg="4">
+                    <ShowcaseBox 
+                        Title="Responsive" 
+                        Subtitle="Full → Half → Third"
+                        Details="xs:12 md:6 lg:4"
+                        Color="blue" />
+                </WfColumn>
+            </WfRow>
+
+            <div class="mt-md">
+                <code class="d-block p-sm bg-secondary border">
+                    &lt;WfRow Gap="WfRow.GapSize.Medium"&gt;<br/>
+                    &nbsp;&nbsp;&lt;WfColumn Xs="12" Md="6" Lg="4"&gt;...&lt;/WfColumn&gt;<br/>
+                    &nbsp;&nbsp;&lt;WfColumn Xs="12" Md="6" Lg="4"&gt;...&lt;/WfColumn&gt;<br/>
+                    &nbsp;&nbsp;&lt;WfColumn Xs="12" Md="6" Lg="4"&gt;...&lt;/WfColumn&gt;<br/>
+                    &lt;/WfRow&gt;
+                </code>
+            </div>
+
+            <div class="bg-tertiary p-md border mt-lg">
+                <h5 class="mb-md">Breakpoints:</h5>
+                <ul class="text-sm text-secondary mb-0">
+                    <li><strong>xs:</strong> &lt; 576px (mobile)</li>
+                    <li><strong>sm:</strong> ≥ 576px (small tablet)</li>
+                    <li><strong>md:</strong> ≥ 768px (tablet)</li>
+                    <li><strong>lg:</strong> ≥ 992px (desktop)</li>
+                    <li><strong>xl:</strong> ≥ 1200px (large desktop)</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Section 4: Mixed Column Sizes -->
+        <section class="mb-3xl">
+            <div class="mb-lg">
+                <h2 class="mb-md">Mixed Column Sizes</h2>
+                <p class="text-secondary">Different widths in the same row</p>
+            </div>
+
+            <WfRow Gap="WfRow.GapSize.Medium">
+                <WfColumn Span="8">
+                    <ShowcaseBox 
+                        Title="col-8" 
+                        Subtitle="Main Content"
+                        Details="66.67% width"
+                        Height="120px" />
+                </WfColumn>
+                <WfColumn Span="4">
+                    <ShowcaseBox 
+                        Title="col-4" 
+                        Subtitle="Sidebar"
+                        Details="33.33% width"
+                        Height="120px"
+                        Color="green" />
+                </WfColumn>
+            </WfRow>
+
+            <WfRow Gap="WfRow.GapSize.Medium" class="mt-md">
+                <WfColumn Span="6">
+                    <ShowcaseBox Title="col-6" Subtitle="50%" Color="orange" />
+                </WfColumn>
+                <WfColumn Span="3">
+                    <ShowcaseBox Title="col-3" Subtitle="25%" Color="purple" />
+                </WfColumn>
+                <WfColumn Span="3">
+                    <ShowcaseBox Title="col-3" Subtitle="25%" Color="purple" />
+                </WfColumn>
+            </WfRow>
+
+            <WfRow Gap="WfRow.GapSize.Medium" class="mt-md">
+                <WfColumn Span="2">
+                    <ShowcaseBox Title="col-2" Color="blue" />
+                </WfColumn>
+                <WfColumn Span="2">
+                    <ShowcaseBox Title="col-2" Color="blue" />
+                </WfColumn>
+                <WfColumn Span="2">
+                    <ShowcaseBox Title="col-2" Color="blue" />
+                </WfColumn>
+                <WfColumn Span="2">
+                    <ShowcaseBox Title="col-2" Color="blue" />
+                </WfColumn>
+                <WfColumn Span="2">
+                    <ShowcaseBox Title="col-2" Color="blue" />
+                </WfColumn>
+                <WfColumn Span="2">
+                    <ShowcaseBox Title="col-2" Color="blue" />
+                </WfColumn>
+            </WfRow>
+        </section>
+
+
+        <!-- Section 7: Nested Rows -->
+        <section class="mb-3xl">
+            <div class="mb-lg">
+                <h2 class="mb-md">Nested Rows</h2>
+                <p class="text-secondary">Rows within columns for complex layouts</p>
+            </div>
+
+            <WfRow Gap="WfRow.GapSize.Large">
+                <WfColumn Span="8">
+                    <div class="border p-md bg-secondary">
+                        <h4 class="mb-md">Main Content Area</h4>
+                        
+                        <WfRow Gap="WfRow.GapSize.Small">
+                            <WfColumn Span="6">
+                                <ShowcaseBox Title="Nested" Subtitle="col-6" Height="100px" Color="blue" />
+                            </WfColumn>
+                            <WfColumn Span="6">
+                                <ShowcaseBox Title="Nested" Subtitle="col-6" Height="100px" Color="blue" />
+                            </WfColumn>
+                        </WfRow>
+
+                        <WfRow Gap="WfRow.GapSize.Small" class="mt-sm">
+                            <WfColumn Span="4">
+                                <ShowcaseBox Title="Nested" Subtitle="col-4" Height="80px" Color="green" />
+                            </WfColumn>
+                            <WfColumn Span="4">
+                                <ShowcaseBox Title="Nested" Subtitle="col-4" Height="80px" Color="green" />
+                            </WfColumn>
+                            <WfColumn Span="4">
+                                <ShowcaseBox Title="Nested" Subtitle="col-4" Height="80px" Color="green" />
+                            </WfColumn>
+                        </WfRow>
+                    </div>
+                </WfColumn>
+
+                <WfColumn Span="4">
+                    <ShowcaseBox 
+                        Title="Sidebar" 
+                        Subtitle="col-4"
+                        Height="234px"
+                        Color="purple" />
+                </WfColumn>
+            </WfRow>
+        </section>
+
+        <!-- Section 8: Mobile-Specific Columns -->
+        <section class="mb-3xl">
+            <div class="mb-lg">
+                <h2 class="mb-md">Mobile-Specific Columns</h2>
+                <p class="text-secondary">Custom column behavior on mobile devices</p>
+            </div>
+
+            <WfRow Gap="WfRow.GapSize.Small">
+                <WfColumn MobileSpan="6" Md="4">
+                    <ShowcaseBox 
+                        Title="Mobile: Half" 
+                        Subtitle="Desktop: Third"
+                        Details="mobile-6 md-4" />
+                </WfColumn>
+                <WfColumn MobileSpan="6" Md="4">
+                    <ShowcaseBox 
+                        Title="Mobile: Half" 
+                        Subtitle="Desktop: Third"
+                        Details="mobile-6 md-4" />
+                </WfColumn>
+                <WfColumn MobileSpan="6" Md="4">
+                    <ShowcaseBox 
+                        Title="Mobile: Half" 
+                        Subtitle="Desktop: Third"
+                        Details="mobile-6 md-4" />
+                </WfColumn>
+                <WfColumn MobileSpan="6" Md="4">
+                    <ShowcaseBox 
+                        Title="Mobile: Half" 
+                        Subtitle="Desktop: Third"
+                        Details="mobile-6 md-4" />
+                </WfColumn>
+            </WfRow>
+
+            <div class="bg-tertiary p-md border mt-lg">
+                <p class="text-sm text-secondary mb-0">
+                    <strong>Note:</strong> On screens &lt; 575px, these columns will appear in a 2-column grid. 
+                    On larger screens, they'll display in a 3-column grid.
+                </p>
+            </div>
+        </section>
+
+        <!-- Section 9: Fluid Container -->
+        <section class="mb-3xl">
+            <div class="mb-lg">
+                <h2 class="mb-md">Container Types</h2>
+                <p class="text-secondary">Standard vs Fluid containers</p>
+            </div>
+
+            <div class="border p-md mb-md bg-secondary">
+                <h4 class="mb-sm">Standard Container (Current)</h4>
+                <p class="text-sm text-secondary mb-0">
+                    Max-width: 1200px, centered with padding
+                </p>
+            </div>
+        </section>
+
+    </WfContainer>
+
+    <!-- Fluid Container Example -->
+    <WfContainer Fluid="true">
+        <div class="border p-md mb-3xl bg-secondary">
+            <h4 class="mb-md">Fluid Container</h4>
+            <p class="text-sm text-secondary mb-md">
+                Full width with responsive padding - extends to viewport edges
+            </p>
+            
+            <WfRow Gap="WfRow.GapSize.Medium">
+                <WfColumn Span="2">
+                    <ShowcaseBox Title="col-2" Color="blue" />
+                </WfColumn>
+                <WfColumn Span="2">
+                    <ShowcaseBox Title="col-2" Color="blue" />
+                </WfColumn>
+                <WfColumn Span="2">
+                    <ShowcaseBox Title="col-2" Color="blue" />
+                </WfColumn>
+                <WfColumn Span="2">
+                    <ShowcaseBox Title="col-2" Color="blue" />
+                </WfColumn>
+                <WfColumn Span="2">
+                    <ShowcaseBox Title="col-2" Color="blue" />
+                </WfColumn>
+                <WfColumn Span="2">
+                    <ShowcaseBox Title="col-2" Color="blue" />
+                </WfColumn>
+            </WfRow>
+        </div>
+    </WfContainer>
+
+    <WfContainer>
+        <!-- Footer -->
+        <footer class="mt-3xl pt-xl border-top text-center">
+            <p class="text-secondary mb-lg">
+                The grid system uses CSS Grid for gap rows and Flexbox for standard rows,
+                ensuring consistent, predictable layouts across all screen sizes.
+            </p>
+            <div class="text-sm text-secondary">
+                <p>Wireframe UI Framework - Layout System Showcase</p>
+                <p>Resize your browser to see responsive behavior in action</p>
+            </div>
+        </footer>
+    </WfContainer>
+</div>

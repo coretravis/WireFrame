@@ -1,0 +1,189 @@
+/**
+ * Wireframe UI Framework
+ * Post-Apocalyptic Terminal Theme
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+/** 1. ANIMATION DEFINITIONS **/
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes glitch { 2%, 64% { transform: translate(1px, 0); } 4%, 60% { transform: translate(-1px, 0); } }
+
+/** 2. CORE VARIABLE OVERRIDES **/
+:root {
+    /* Typography: Pixelated Monospace */
+    --font-family-sans: 'VT323', monospace;
+    --font-family-body: 'VT323', monospace;
+    --font-family-mono: 'VT323', monospace;
+
+    /* Color Palette: Green Phosphor on Black */
+    --color-bg-primary: #000000;
+    --color-bg-secondary: #0A1A0A;
+    --color-bg-tertiary: #142814;
+    --color-terminal-green: #39FF14;
+
+    --color-text-primary: var(--color-terminal-green);
+    --color-text-secondary: rgba(57, 255, 20, 0.7);
+    --color-text-tertiary: rgba(57, 255, 20, 0.5);
+    --color-text-inverse: #000000;
+
+    /* Accents: All unified to Terminal Green */
+    --color-accent-blue: var(--color-terminal-green);
+    --color-accent-green: var(--color-terminal-green);
+    --color-accent-red: var(--color-terminal-green);
+    --color-accent-yellow: var(--color-terminal-green);
+    --color-accent-orange: var(--color-terminal-green);
+    --color-accent-purple: var(--color-terminal-green);
+
+    /* Borders: Glitched Green Lines */
+    --color-border-primary: rgba(57, 255, 20, 0.5);
+    --color-border-secondary: rgba(57, 255, 20, 0.3);
+    --color-border-active: var(--color-terminal-green);
+
+    /* Geometry: Hard Angles */
+    --border-radius-sm: 0; --border-radius-md: 0; --border-radius-lg: 0;
+    --border-width-medium: 1px; --border-width-thick: 2px;
+    
+    /* NO TRANSITIONS */
+    --transition-fast: none !important; --transition-normal: none !important; --transition-slow: none !important;
+}
+
+/** 3. GLOBAL STYLES & CRT EFFECT **/
+
+body {
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    font-family: var(--font-family-mono);
+    font-size: 18px; /* Pixel fonts look better slightly larger */
+    text-shadow: 0 0 5px var(--color-terminal-green);
+}
+
+/* CRT Scanline Overlay */
+body::after {
+    content: ' ';
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,0.3) 0, rgba(0,0,0,0.3) 1px, transparent 1px, transparent 3px);
+    pointer-events: none;
+    z-index: 9999;
+}
+h1, h2, h3, h4, h5, h6 { text-transform: uppercase; }
+
+/** 4. COMPONENT-SPECIFIC STYLING **/
+
+/* Containers: Glitched Borders */
+.card, .modal-content, .dialog, .accordion, .panel, .toast, .dropdown-menu, .chart, .richtext-container, .navbar {
+    border: 1px solid var(--color-border-primary);
+    box-shadow: 1px 1px 0 var(--color-border-secondary), -1px -1px 0 var(--color-border-secondary);
+    background: transparent;
+}
+.card-header, .panel-header, .modal-header, .dialog-header, .toast-header {
+    border-bottom: 1px solid var(--color-border-primary);
+    background-color: var(--color-bg-secondary);
+}
+
+/* Buttons: Command-Line Style */
+.btn {
+    border: none;
+    background: transparent;
+    color: var(--color-text-primary);
+    text-transform: uppercase;
+}
+.btn::before {
+    content: '[ ';
+}
+.btn::after {
+    content: ' ]';
+}
+.btn:hover::after {
+    content: ' ]_';
+    animation: blink 1s step-end infinite;
+}
+.btn:active {
+    background: var(--color-terminal-green);
+    color: #000;
+    text-shadow: none;
+}
+
+/* Forms */
+.form-input, .form-textarea, .form-select {
+    border: 1px solid var(--color-border-primary);
+    background: transparent;
+}
+.form-input:focus, .form-textarea:focus {
+    outline: none;
+    border-color: var(--color-border-active);
+    animation: blink 1s step-end infinite reverse;
+    caret-color: var(--color-terminal-green);
+}
+.form-checkbox label::before {
+    content: '[ ] ';
+}
+.form-checkbox input[type="checkbox"] { display: none; }
+.form-checkbox input[type="checkbox"]:checked + label::before {
+    content: '[X] ';
+}
+
+/* Badges & Tags */
+.badge { text-transform: uppercase; border-color: currentColor; }
+.badge-filled { background-color: var(--color-terminal-green); color: #000; text-shadow: none; }
+
+/* Accordions & Navigation */
+.accordion-button::after { content: ' +'; }
+.accordion-button:not(.collapsed)::after { content: ' -'; }
+.accordion-button:not(.collapsed) { background: var(--color-bg-secondary); }
+.nav-link.active { background: var(--color-terminal-green); color: #000; text-shadow: none; }
+.pager-link, .page-link { border: 1px solid var(--color-border-primary); }
+.page-item.active .page-link { background: var(--color-terminal-green); color: #000; text-shadow: none; }
+
+/* Tables */
+.table, .table > :not(caption) > * > * { border: 1px solid var(--color-border-primary); }
+.table > thead > tr > th {
+    border-bottom: 2px solid var(--color-border-active);
+    background: var(--color-bg-secondary);
+}
+
+/* Progress & Spinners */
+.progress { border: 1px solid var(--color-border-primary); padding: 2px; background: transparent; }
+.progress-bar {
+    background-color: var(--color-terminal-green);
+    image-rendering: pixelated;
+}
+.spinner {
+    border: none;
+    width: auto;
+    height: auto;
+    font-size: 1.5em;
+    animation: none;
+}
+.spinner::after {
+    content: '|';
+    animation: spinner-rotate 1.2s linear infinite, blink 1.2s steps(2, start) infinite;
+}
+@keyframes spinner-rotate {
+    0% { content: '|'; }
+    25% { content: '/'; }
+    50% { content: '-'; }
+    75% { content: '\\'; }
+}
+
+/* Media: Carousel & Thumbnails */
+.carousel, .thumbnail {
+    border: 1px solid var(--color-border-primary);
+    background: var(--color-bg-secondary);
+}
+.carousel-control, .carousel-indicator { background: transparent; border: 1px solid var(--color-border-primary); }
+.carousel-indicator.active { background: var(--color-terminal-green); }
+
+/* Alerts, Toasts & Modals */
+.alert { border: 1px solid var(--color-border-primary); }
+.alert-error {
+    color: var(--color-terminal-green);
+    animation: glitch 0.5s infinite;
+}
+.toast-header { background: var(--color-bg-secondary); }
+.modal-backdrop, .dialog-overlay { background: rgba(0,0,0,0.5); }

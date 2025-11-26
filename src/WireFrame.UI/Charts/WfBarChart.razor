@@ -1,0 +1,138 @@
+@inherits BaseComponent
+
+<div class="@CssClass" @attributes="FilteredAttributes">
+    @if (!string.IsNullOrEmpty(Title))
+    {
+        <div class="chart-header">
+            <h3 class="chart-title">@Title</h3>
+            @if (!string.IsNullOrEmpty(Subtitle))
+            {
+                <p class="chart-subtitle">@Subtitle</p>
+            }
+        </div>
+    }
+
+    <div class="chart-container">
+        <div class="bar-chart">
+            @if (Horizontal)
+            {
+                <!-- Horizontal bar chart -->
+                @foreach (var item in Data)
+                {
+                    var maxValue = Data.Max(d => d.Value);
+                    var percentage = (item.Value / maxValue) * 100;
+                    var color = GetColor(Data.IndexOf(item));
+
+                    <div class="bar-chart-row">
+                        <div class="bar-chart-label">@item.Label</div>
+                        <div class="bar-chart-bar-container">
+                            <div class="bar-chart-bar" 
+                                 style="width: @percentage%; background-color: @color;">
+                                @if (ShowValues)
+                                {
+                                    <span class="bar-chart-value">@item.Value.ToString("F2")</span>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <!-- Vertical bar chart -->
+                <div class="bar-chart-vertical">
+                    @foreach (var item in Data)
+                    {
+                        var maxValue = Data.Max(d => d.Value);
+                        var percentage = (item.Value / maxValue) * 100;
+                        var color = GetColor(Data.IndexOf(item));
+
+                        <div class="bar-chart-column" style="height: @percentage%;">
+                            <div class="bar-chart-bar-wrapper">
+                                <div class="bar-chart-bar-vertical" 
+                                     style="height: @percentage%; background-color: @color;">
+                                    @if (ShowValues)
+                                    {
+                                        <span class="bar-chart-value-vertical">@item.Value.ToString("F2")</span>
+                                    }
+                                </div>
+                            </div>
+                            <div class="bar-chart-label-vertical">@item.Label</div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+
+        @if (ShowLegend)
+        {
+            <div class="chart-legend">
+                @for (int i = 0; i < Data.Count; i++)
+                {
+                    var item = Data[i];
+                    var color = GetColor(i);
+
+                    <div class="chart-legend-item">
+                        <span class="chart-legend-color" style="background-color: @color;"></span>
+                        <span class="chart-legend-label">@item.Label</span>
+                        <span class="chart-legend-value">@item.Value.ToString("F2")</span>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter] public string? Title { get; set; }
+    [Parameter] public string? Subtitle { get; set; }
+    [Parameter] public List<ChartDataPoint> Data { get; set; } = new();
+    [Parameter] public ChartSize Size { get; set; } = ChartSize.Medium;
+    [Parameter] public bool ShowLegend { get; set; }
+    [Parameter] public bool ShowValues { get; set; } = true;
+    [Parameter] public bool Horizontal { get; set; }
+    
+
+    private string[] Colors = new[]
+    {
+        "#4a9eff", // blue
+        "#4ade80", // green
+        "#fb923c", // orange
+        "#f87171", // red
+        "#a78bfa", // purple
+        "#fbbf24", // yellow
+        "#3b82f6", // blue variant
+        "#10b981"  // green variant
+    };
+
+    protected override string GetCssClass()
+    {
+        var classes = new List<string> { "chart", "bar-chart-container" };
+
+        classes.Add(Size switch
+        {
+            ChartSize.Small => "chart-sm",
+            ChartSize.Large => "chart-lg",
+            ChartSize.ExtraLarge => "chart-xl",
+            _ => "chart-md"
+        });
+
+        if (Horizontal) classes.Add("bar-chart-horizontal");
+
+        return string.Join(" ", classes);
+    }
+
+    private string GetColor(int index)
+    {
+        return Colors[index % Colors.Length];
+    }
+
+    public class ChartDataPoint
+    {
+        public string Label { get; set; } = "";
+        public double Value { get; set; }
+        public string Color { get; set; } = "";
+    }
+
+    public enum ChartSize { Small, Medium, Large, ExtraLarge }
+}

@@ -1,0 +1,152 @@
+/**
+ * Wireframe UI Framework
+ * Mobile Skeleton - Responsive loading placeholders
+ */
+
+@media (max-width: 768px) {
+
+    /*   SKELETON CIRCLE SIZES   */
+    .skeleton-circle {
+        width: 2.5rem;
+        height: 2.5rem;
+    }
+
+        .skeleton-circle.skeleton-sm {
+            width: 1.75rem;
+            height: 1.75rem;
+        }
+
+        .skeleton-circle.skeleton-lg {
+            width: 3.5rem;
+            height: 3.5rem;
+        }
+
+        .skeleton-circle.skeleton-xl {
+            width: 5rem;
+            height: 5rem;
+        }
+
+    /*   SKELETON RECTANGLE SIZES   */
+    .skeleton-rectangle {
+        height: 6rem;
+    }
+
+        .skeleton-rectangle.skeleton-sm {
+            height: 3rem;
+        }
+
+        .skeleton-rectangle.skeleton-lg {
+            height: 10rem;
+        }
+
+        .skeleton-rectangle.skeleton-xl {
+            height: 14rem;
+        }
+
+    /*   SKELETON TEXT SIZES   */
+    .skeleton-text-line {
+        height: 0.875rem;
+    }
+
+    .skeleton-text-container.skeleton-sm .skeleton-text-line {
+        height: 0.625rem;
+    }
+
+    .skeleton-text-container.skeleton-lg .skeleton-text-line {
+        height: 1rem;
+    }
+
+    .skeleton-text-container.skeleton-xl .skeleton-text-line {
+        height: 1.25rem;
+    }
+
+    /*   SKELETON GROUPS   */
+    .skeleton-group {
+        gap: var(--spacing-sm);
+    }
+
+    .skeleton-card {
+        padding: var(--spacing-md);
+    }
+
+    .skeleton-card-header {
+        gap: var(--spacing-sm);
+        margin-bottom: var(--spacing-md);
+    }
+}
+
+/*   SMALL MOBILE (max-width: 480px)   */
+@media (max-width: 480px) {
+
+    .skeleton-circle {
+        width: 2rem;
+        height: 2rem;
+    }
+
+        .skeleton-circle.skeleton-sm {
+            width: 1.5rem;
+            height: 1.5rem;
+        }
+
+        .skeleton-circle.skeleton-lg {
+            width: 3rem;
+            height: 3rem;
+        }
+
+        .skeleton-circle.skeleton-xl {
+            width: 4rem;
+            height: 4rem;
+        }
+
+    .skeleton-rectangle {
+        height: 5rem;
+    }
+
+        .skeleton-rectangle.skeleton-sm {
+            height: 2.5rem;
+        }
+
+        .skeleton-rectangle.skeleton-lg {
+            height: 8rem;
+        }
+
+        .skeleton-rectangle.skeleton-xl {
+            height: 12rem;
+        }
+
+    .skeleton-text-line {
+        height: 0.75rem;
+    }
+
+    .skeleton-card {
+        padding: var(--spacing-sm);
+    }
+}
+
+/*   LANDSCAPE MODE   */
+@media (max-height: 500px) and (orientation: landscape) {
+
+    .skeleton-rectangle {
+        height: 4rem;
+    }
+
+        .skeleton-rectangle.skeleton-lg {
+            height: 6rem;
+        }
+
+        .skeleton-rectangle.skeleton-xl {
+            height: 8rem;
+        }
+}
+
+/*   REDUCED MOTION   */
+@media (prefers-reduced-motion: reduce) {
+
+    .skeleton-wave::after {
+        animation: none;
+    }
+
+    .skeleton-pulse {
+        animation: none;
+    }
+}

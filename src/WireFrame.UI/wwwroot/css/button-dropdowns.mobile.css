@@ -1,0 +1,182 @@
+/**
+ * Wireframe UI Framework
+ * Mobile Button Dropdowns - Touch-friendly sizing and mobile optimizations
+ */
+
+@media (max-width: 768px) {
+  
+  /*   BUTTON DROPDOWN   */
+  .btn-dropdown .btn {
+    min-height: 44px; /* iOS recommended minimum */
+  }
+
+  /*   DROPDOWN CARET   */
+  .btn-dropdown .dropdown-toggle::after {
+    border-top-width: 5px;
+    border-right-width: 5px;
+    border-left-width: 5px;
+  }
+
+  /*   SPLIT BUTTON DROPDOWN   */
+  .btn-group-dropdown {
+    display: flex;
+    width: 100%;
+  }
+
+  .btn-group-dropdown > .btn:first-child {
+    flex: 1;
+  }
+
+  .btn-group-dropdown .dropdown-toggle-split {
+    padding-right: var(--spacing-md);
+    padding-left: var(--spacing-md);
+    min-width: 44px;
+  }
+
+  /*   BUTTON DROPDOWN MENU   */
+  .btn-dropdown .dropdown-menu {
+    min-width: 100%;
+    max-width: 100vw;
+  }
+
+  /*   FULL WIDTH BUTTON DROPDOWN   */
+  .btn-dropdown-mobile-full {
+    display: block;
+    width: 100%;
+  }
+
+  .btn-dropdown-mobile-full .btn {
+    width: 100%;
+  }
+
+  .btn-dropdown-mobile-full .dropdown-menu {
+    left: 0;
+    right: 0;
+    width: auto;
+  }
+
+  /*   STACK SPLIT BUTTONS   */
+  .btn-group-dropdown-mobile-stack {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .btn-group-dropdown-mobile-stack > .btn {
+    width: 100%;
+    border-right: var(--border-width-medium) solid;
+    border-bottom: none;
+  }
+
+  .btn-group-dropdown-mobile-stack > .btn:not(:last-child) {
+    border-radius: 0;
+  }
+
+  .btn-group-dropdown-mobile-stack > .btn:first-child {
+    border-top-left-radius: var(--border-radius-md);
+    border-top-right-radius: var(--border-radius-md);
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  .btn-group-dropdown-mobile-stack > .btn:last-child {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    border-bottom-left-radius: var(--border-radius-md);
+    border-bottom-right-radius: var(--border-radius-md);
+    margin-left: 0;
+    margin-top: calc(var(--border-width-medium) * -1);
+  }
+
+  .btn-group-dropdown-mobile-stack .dropdown-toggle-split {
+    border-left: none;
+    border-top: var(--border-width-thin) solid var(--color-border-primary);
+  }
+
+  /*   BOTTOM SHEET STYLE   */
+  .btn-dropdown-mobile-sheet .dropdown-menu {
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    max-height: 70vh;
+    margin: 0;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+    overflow-y: auto;
+    animation: slide-up var(--transition-normal);
+  }
+
+  @keyframes slide-up {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  /*   BUTTON GROUP WITH MULTIPLE DROPDOWNS   */
+  .btn-group-multi-dropdown {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    width: 100%;
+  }
+
+  .btn-group-multi-dropdown .btn-dropdown {
+    width: 100%;
+  }
+
+  .btn-group-multi-dropdown .btn {
+    width: 100%;
+  }
+
+  /*   DROPDOWN MENU IMPROVEMENTS   */
+  .btn-dropdown .dropdown-item {
+    min-height: 44px;
+    padding: var(--spacing-md);
+    display: flex;
+    align-items: center;
+  }
+
+  /*   DROPUP, DROPEND, DROPSTART ON MOBILE   */
+  .btn-dropup .dropdown-menu,
+  .btn-dropend .dropdown-menu,
+  .btn-dropstart .dropdown-menu {
+    /* Convert to bottom sheet on mobile */
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    margin: 0;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+  }
+
+  /*   SAFE AREA SUPPORT   */
+  .btn-dropdown .dropdown-menu {
+    padding-bottom: max(var(--spacing-xs), env(safe-area-inset-bottom));
+  }
+
+  .btn-dropdown-mobile-sheet .dropdown-menu {
+    padding-bottom: max(var(--spacing-lg), env(safe-area-inset-bottom));
+  }
+
+  /*   TOUCH OPTIMIZATIONS   */
+  .btn-dropdown .btn:active {
+    transform: none;
+    background-color: var(--color-bg-secondary);
+  }
+
+  /*   DISABLE HOVER EFFECTS   */
+  @media (hover: none) {
+    .btn-dropdown .btn:hover {
+      transform: none;
+    }
+  }
+}

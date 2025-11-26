@@ -1,0 +1,54 @@
+/**
+ * Wireframe UI Framework
+ * Date Range Picker Component - Mobile
+ */
+
+@media (max-width: 768px) {
+  /*   DATE RANGE PICKER PANEL   */
+  .date-range-picker-panel {
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    min-width: auto;
+    max-width: none;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    animation: slide-up var(--transition-normal);
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  /*   DATE RANGE PICKER CALENDARS   */
+  .date-range-picker-calendars {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+  }
+
+  /*   DATE RANGE PICKER HEADER   */
+  .date-range-picker-header-text {
+    flex-direction: column;
+  }
+
+  /*   DATE RANGE PICKER FOOTER   */
+  .date-range-picker-footer {
+    flex-wrap: wrap;
+  }
+
+  .date-range-picker-footer .btn {
+    flex: 1;
+    min-width: calc(50% - var(--spacing-xs));
+  }
+
+  /*   ANIMATIONS   */
+  @keyframes slide-up {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+}

@@ -1,0 +1,39 @@
+@inherits BaseComponent
+
+<a href="@Href" 
+   class="@CssClass" 
+   target="@Target"
+   @attributes="FilteredAttributes">
+    @ChildContent
+</a>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public string Href { get; set; } = "#";
+    [Parameter] public string? Target { get; set; }
+    [Parameter] public LinkVariant Variant { get; set; } = LinkVariant.Default;
+    [Parameter] public bool Underline { get; set; }
+    [Parameter] public bool NoUnderline { get; set; }
+    
+    protected override string GetCssClass()
+    {
+        var classes = new List<string>();
+
+        classes.Add(Variant switch
+        {
+            LinkVariant.Primary => "link-primary",
+            LinkVariant.Secondary => "link-secondary",
+            LinkVariant.Success => "link-success",
+            LinkVariant.Warning => "link-warning",
+            LinkVariant.Error => "link-error",
+            _ => ""
+        });
+
+        if (Underline) classes.Add("link-underline");
+        if (NoUnderline) classes.Add("link-no-underline");
+
+        return string.Join(" ", classes.Where(c => !string.IsNullOrEmpty(c)));
+    }
+
+    public enum LinkVariant { Default, Primary, Secondary, Success, Warning, Error }
+}

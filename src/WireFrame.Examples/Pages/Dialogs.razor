@@ -1,0 +1,523 @@
+@page "/components/dialogs"
+@inject WfDialogService DialogService
+
+<PageTitle>Dialogs - WireFrameUI</PageTitle>
+
+<h1>Dialogs</h1>
+<p>Display modal dialogs for confirmations, alerts, and user prompts with a service-based approach.</p>
+
+<WfDivider />
+
+<WfContainer>
+    <div class="mb-xl">
+        <h2>Alert Dialog</h2>
+        <p>Simple alert dialogs for displaying messages to users.</p>
+        <div class="example-box">
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <WfButton Variant="WfButton.ButtonVariant.Primary" OnClick="ShowSuccessAlert">
+                    Success Alert
+                </WfButton>
+                <WfButton Variant="WfButton.ButtonVariant.Error" OnClick="ShowErrorAlert">
+                    Error Alert
+                </WfButton>
+                <WfButton Variant="WfButton.ButtonVariant.Warning" OnClick="ShowWarningAlert">
+                    Warning Alert
+                </WfButton>
+                <WfButton OnClick="ShowInfoAlert">
+                    Info Alert
+                </WfButton>
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfButton OnClick="ShowAlert"&gt;Show Alert&lt;/WfButton&gt;
+
+@@code {
+    private void ShowAlert()
+    {
+        DialogService.ShowAlert(
+            "Success!",
+            "Your changes have been saved successfully.",
+            DialogVariant.Success
+        );
+    }
+}</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Confirmation Dialog</h2>
+        <p>Ask users to confirm actions before proceeding.</p>
+        <div class="example-box">
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <WfButton Variant="WfButton.ButtonVariant.Error" OnClick="DeleteItem">
+                    Delete Item
+                </WfButton>
+                <WfButton Variant="WfButton.ButtonVariant.Warning" OnClick="DiscardChanges">
+                    Discard Changes
+                </WfButton>
+                <WfButton Variant="WfButton.ButtonVariant.Primary" OnClick="PublishContent">
+                    Publish Content
+                </WfButton>
+            </div>
+            <p class="mt-md">Last action: @lastAction</p>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfButton OnClick="DeleteItem"&gt;Delete Item&lt;/WfButton&gt;
+
+            @@code {
+                private void DeleteItem()
+                {
+                    DialogService.ShowConfirmation(
+                        "Confirm Delete",
+                        "Are you sure you want to delete this item? This action cannot be undone.",
+                        onConfirm: () =>
+                        {
+                            // Perform delete action
+                            Console.WriteLine("Item deleted");
+                        },
+                        onCancel: () =>
+                        {
+                            // Handle cancellation
+                            Console.WriteLine("Deletion cancelled");
+                        }
+                    );
+                }
+            }</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Prompt Dialog</h2>
+        <p>Collect user input through a dialog prompt.</p>
+        <div class="example-box">
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <WfButton Variant="WfButton.ButtonVariant.Primary" OnClick="ShowNamePrompt">
+                    Enter Name
+                </WfButton>
+                <WfButton Variant="WfButton.ButtonVariant.Primary" OnClick="ShowEmailPrompt">
+                    Enter Email
+                </WfButton>
+                <WfButton Variant="WfButton.ButtonVariant.Primary" OnClick="ShowFolderPrompt">
+                    Create Folder
+                </WfButton>
+            </div>
+            @if (!string.IsNullOrEmpty(promptResult))
+            {
+                <p class="mt-md">You entered: @promptResult</p>
+            }
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfButton OnClick="ShowPrompt"&gt;Enter Name&lt;/WfButton&gt;
+
+@@code {
+    private string promptResult = "";
+    
+    private void ShowPrompt()
+    {
+        DialogService.ShowPrompt(
+            "Enter Your Name",
+            "Please provide your full name:",
+            onConfirm: (value) =>
+            {
+                promptResult = value;
+                Console.WriteLine($"Name entered: {value}");
+            },
+            defaultValue: "John Doe"
+        );
+    }
+}</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Custom Dialog Variants</h2>
+        <p>Dialogs support different visual variants for various contexts.</p>
+        <div class="example-box">
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <WfButton Variant="WfButton.ButtonVariant.Default" OnClick="@(() => ShowAlertVariant(DialogVariant.Default))">
+                    Default
+                </WfButton>
+                <WfButton Variant="WfButton.ButtonVariant.Primary" OnClick="@(() => ShowAlertVariant(DialogVariant.Primary))">
+                    Primary
+                </WfButton>
+                <WfButton Variant="WfButton.ButtonVariant.Success" OnClick="@(() => ShowAlertVariant(DialogVariant.Success))">
+                    Success
+                </WfButton>
+                <WfButton Variant="WfButton.ButtonVariant.Warning" OnClick="@(() => ShowAlertVariant(DialogVariant.Warning))">
+                    Warning
+                </WfButton>
+                <WfButton Variant="WfButton.ButtonVariant.Error" OnClick="@(() => ShowAlertVariant(DialogVariant.Error))">
+                    Error
+                </WfButton>
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>DialogService.ShowAlert(
+    "Title",
+    "Message content",
+    DialogVariant.Success  // or Primary, Warning, Error, Default
+);</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Complex Confirmation</h2>
+        <p>Confirmations with detailed information and custom button text.</p>
+        <div class="example-box">
+            <WfButton Variant="WfButton.ButtonVariant.Error" Filled="true" OnClick="DeleteAccount">
+                Delete Account
+            </WfButton>
+            @if (accountDeleted)
+            {
+                <p class="mt-md" style="color: var(--color-accent-green);">Account deletion confirmed!</p>
+            }
+        </div>
+        <WfCard>
+            <pre><code>private void DeleteAccount()
+{
+    DialogService.ShowConfirmation(
+        "Delete Account",
+        "This will permanently delete your account and all associated data. " +
+        "This action cannot be undone and you will lose access to all services.",
+        onConfirm: () =>
+        {
+            accountDeleted = true;
+            // Perform account deletion
+        },
+        confirmText: "Yes, Delete My Account",
+        cancelText: "Cancel",
+        variant: DialogVariant.Error
+    );
+}</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Form Submission Dialog</h2>
+        <p>Use prompts to collect data before submitting forms.</p>
+        <div class="example-box">
+            <WfButton Variant="WfButton.ButtonVariant.Primary" Filled="true" OnClick="AddComment">
+                Add Comment
+            </WfButton>
+            @if (comments.Any())
+            {
+                <div class="mt-md">
+                    <h4>Comments:</h4>
+                    <ul>
+                        @foreach (var comment in comments)
+                        {
+                            <li>@comment</li>
+                        }
+                    </ul>
+                </div>
+            }
+        </div>
+        <WfCard>
+            <pre><code>private List&lt;string&gt; comments = new();
+
+private void AddComment()
+{
+    DialogService.ShowPrompt(
+        "Add Comment",
+        "Enter your comment:",
+        onConfirm: (value) =>
+        {
+            if (!string.IsNullOrWhiteSpace(value))
+            {
+                comments.Add(value);
+            }
+        },
+        placeholder: "Type your comment here..."
+    );
+}</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Batch Operations</h2>
+        <p>Confirm operations on multiple items.</p>
+        <div class="example-box">
+            <WfCard>
+                <div style="margin-bottom: var(--spacing-md);">
+                    <WfCheckbox @bind-Checked="item1Selected">Item 1</WfCheckbox>
+                    <WfCheckbox @bind-Checked="item2Selected">Item 2</WfCheckbox>
+                    <WfCheckbox @bind-Checked="item3Selected">Item 3</WfCheckbox>
+                </div>
+                <WfButton Variant="WfButton.ButtonVariant.Error" 
+                          Disabled="@(!HasSelection())"
+                          OnClick="DeleteSelected">
+                    Delete Selected (@GetSelectionCount())
+                </WfButton>
+            </WfCard>
+        </div>
+        <WfCard>
+            <pre><code>private void DeleteSelected()
+{
+    var count = GetSelectionCount();
+    DialogService.ShowConfirmation(
+        "Delete Multiple Items",
+        $"Are you sure you want to delete {count} selected item(s)?",
+        onConfirm: () =>
+        {
+            // Delete selected items
+            item1Selected = false;
+            item2Selected = false;
+            item3Selected = false;
+        }
+    );
+}</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Service Methods</h2>
+        
+        <WfCard Title="WfDialogService">
+            <h4>ShowAlert</h4>
+            <ul>
+                <li><code>title</code> (string) - Dialog title</li>
+                <li><code>message</code> (string) - Alert message</li>
+                <li><code>variant</code> (DialogVariant) - Visual style (default: Default)</li>
+                <li><code>buttonText</code> (string) - OK button text (default: "OK")</li>
+            </ul>
+
+            <h4 class="mt-md">ShowConfirmation</h4>
+            <ul>
+                <li><code>title</code> (string) - Dialog title</li>
+                <li><code>message</code> (string) - Confirmation message</li>
+                <li><code>onConfirm</code> (Action) - Callback when confirmed</li>
+                <li><code>onCancel</code> (Action?) - Optional callback when cancelled</li>
+                <li><code>confirmText</code> (string) - Confirm button text (default: "Confirm")</li>
+                <li><code>cancelText</code> (string) - Cancel button text (default: "Cancel")</li>
+                <li><code>variant</code> (DialogVariant) - Visual style (default: Default)</li>
+            </ul>
+
+            <h4 class="mt-md">ShowPrompt</h4>
+            <ul>
+                <li><code>title</code> (string) - Dialog title</li>
+                <li><code>message</code> (string) - Prompt message</li>
+                <li><code>onConfirm</code> (Action&lt;string&gt;) - Callback with entered value</li>
+                <li><code>onCancel</code> (Action?) - Optional callback when cancelled</li>
+                <li><code>defaultValue</code> (string) - Pre-filled input value (default: "")</li>
+                <li><code>placeholder</code> (string) - Input placeholder (default: "")</li>
+                <li><code>confirmText</code> (string) - Confirm button text (default: "OK")</li>
+                <li><code>cancelText</code> (string) - Cancel button text (default: "Cancel")</li>
+            </ul>
+
+            <p class="mt-md"><strong>DialogVariant values:</strong> Default, Primary, Success, Warning, Error</p>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Best Practices</h2>
+        <WfCard>
+            <ul>
+                <li>Use alerts for informational messages that don't require action</li>
+                <li>Use confirmations for destructive or irreversible actions</li>
+                <li>Use prompts for quick data collection without full forms</li>
+                <li>Keep dialog messages clear and concise</li>
+                <li>Use appropriate variants to match the action's severity</li>
+                <li>Provide clear button labels that describe the action</li>
+                <li>Always handle both confirm and cancel callbacks</li>
+                <li>Don't overuse dialogs - they interrupt user flow</li>
+                <li>Make destructive actions explicit (e.g., "Yes, Delete" vs "OK")</li>
+            </ul>
+        </WfCard>
+    </div>
+</WfContainer>
+
+@code {
+    private string lastAction = "None";
+    private string promptResult = "";
+    private bool accountDeleted = false;
+    private List<string> comments = new();
+    
+    private bool item1Selected = false;
+    private bool item2Selected = false;
+    private bool item3Selected = false;
+
+    private void ShowSuccessAlert()
+    {
+        DialogService.ShowAlert(
+            "Success!",
+            "Operation completed successfully.",
+            DialogVariant.Success
+        );
+    }
+
+    private void ShowErrorAlert()
+    {
+        DialogService.ShowAlert(
+            "Error",
+            "An error occurred while processing your request.",
+            DialogVariant.Error
+        );
+    }
+
+    private void ShowWarningAlert()
+    {
+        DialogService.ShowAlert(
+            "Warning",
+            "Please review the information before proceeding.",
+            DialogVariant.Warning
+        );
+    }
+
+    private void ShowInfoAlert()
+    {
+        DialogService.ShowAlert(
+            "Information",
+            "This is an informational message.",
+            DialogVariant.Default
+        );
+    }
+
+    private void DeleteItem()
+    {
+        DialogService.ShowConfirmation(
+            "Confirm Delete",
+            "Are you sure you want to delete this item? This action cannot be undone.",
+            onConfirm: () =>
+            {
+                lastAction = "Item deleted";
+            },
+            onCancel: () =>
+            {
+                lastAction = "Deletion cancelled";
+            }
+        );
+    }
+
+    private void DiscardChanges()
+    {
+        DialogService.ShowConfirmation(
+            "Discard Changes",
+            "You have unsaved changes. Are you sure you want to discard them?",
+            onConfirm: () =>
+            {
+                lastAction = "Changes discarded";
+            },
+            onCancel: () =>
+            {
+                lastAction = "Kept changes";
+            }
+        );
+    }
+
+    private void PublishContent()
+    {
+        DialogService.ShowConfirmation(
+            "Publish Content",
+            "Are you ready to publish this content? It will be visible to all users.",
+            onConfirm: () =>
+            {
+                lastAction = "Content published";
+            },
+            onCancel: () =>
+            {
+                lastAction = "Publishing cancelled";
+            }
+        );
+    }
+
+    private void ShowNamePrompt()
+    {
+        DialogService.ShowPrompt(
+            "Enter Your Name",
+            "Please provide your full name:",
+            onConfirm: (value) =>
+            {
+                promptResult = $"Name: {value}";
+            },
+            defaultValue: "John Doe"
+        );
+    }
+
+    private void ShowEmailPrompt()
+    {
+        DialogService.ShowPrompt(
+            "Enter Email",
+            "Please provide your email address:",
+            onConfirm: (value) =>
+            {
+                promptResult = $"Email: {value}";
+            },
+            defaultValue: "name@example.com"
+        );
+    }
+
+    private void ShowFolderPrompt()
+    {
+        DialogService.ShowPrompt(
+            "Create Folder",
+            "Enter folder name:",
+            onConfirm: (value) =>
+            {
+                promptResult = $"Created folder: {value}";
+            },
+            defaultValue: "New Folder"
+        );
+    }
+
+    private void ShowAlertVariant(DialogVariant variant)
+    {
+        DialogService.ShowAlert(
+            $"{variant} Dialog",
+            $"This is a {variant.ToString().ToLower()} dialog message.",
+            variant
+        );
+    }
+
+    private void DeleteAccount()
+    {
+        DialogService.ShowConfirmation(
+            "Delete Account",
+            "This will permanently delete your account and all associated data. This action cannot be undone.",
+            onConfirm: () =>
+            {
+                accountDeleted = true;
+            }
+        );
+    }
+
+    private void AddComment()
+    {
+        DialogService.ShowPrompt(
+            "Add Comment",
+            "Enter your comment:",
+            onConfirm: (value) =>
+            {
+                if (!string.IsNullOrWhiteSpace(value))
+                {
+                    comments.Add(value);
+                }
+            },
+            defaultValue: "Type your comment here..."
+        );
+    }
+
+    private bool HasSelection()
+    {
+        return item1Selected || item2Selected || item3Selected;
+    }
+
+    private int GetSelectionCount()
+    {
+        return (item1Selected ? 1 : 0) + (item2Selected ? 1 : 0) + (item3Selected ? 1 : 0);
+    }
+
+    private void DeleteSelected()
+    {
+        var count = GetSelectionCount();
+        DialogService.ShowConfirmation(
+            "Delete Multiple Items",
+            $"Are you sure you want to delete {count} selected item(s)?",
+            onConfirm: () =>
+            {
+                item1Selected = false;
+                item2Selected = false;
+                item3Selected = false;
+            }
+        );
+    }
+}

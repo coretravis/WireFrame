@@ -1,0 +1,9 @@
+@inherits BaseComponent
+
+<div class="thumbnail-list" @attributes="FilteredAttributes">
+    @ChildContent
+</div>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }    
+}

@@ -1,0 +1,414 @@
+@page "/components/spinner"
+
+<PageTitle>Spinner - WireFrameUI</PageTitle>
+
+<h1>Spinner</h1>
+<p>Loading indicators for async operations and processing states.</p>
+
+<WfDivider />
+
+<WfContainer>
+    <div class="mb-xl">
+        <h2>Spinner Variants</h2>
+        <div class="example-box">
+            <div style="display: flex; gap: 2rem; align-items: center; flex-wrap: wrap;">
+                <div class="text-center">
+                    <WfSpinner />
+                    <p class="mt-sm">Default</p>
+                </div>
+                <div class="text-center">
+                    <WfSpinner Variant="WfSpinner.SpinnerVariant.Primary" />
+                    <p class="mt-sm">Primary</p>
+                </div>
+                <div class="text-center">
+                    <WfSpinner Variant="WfSpinner.SpinnerVariant.Success" />
+                    <p class="mt-sm">Success</p>
+                </div>
+                <div class="text-center">
+                    <WfSpinner Variant="WfSpinner.SpinnerVariant.Warning" />
+                    <p class="mt-sm">Warning</p>
+                </div>
+                <div class="text-center">
+                    <WfSpinner Variant="WfSpinner.SpinnerVariant.Error" />
+                    <p class="mt-sm">Error</p>
+                </div>
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfSpinner /&gt;
+&lt;WfSpinner Variant="WfSpinner.SpinnerVariant.Primary" /&gt;
+&lt;WfSpinner Variant="WfSpinner.SpinnerVariant.Success" /&gt;
+&lt;WfSpinner Variant="WfSpinner.SpinnerVariant.Warning" /&gt;
+&lt;WfSpinner Variant="WfSpinner.SpinnerVariant.Error" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Spinner Sizes</h2>
+        <div class="example-box">
+            <div style="display: flex; gap: 2rem; align-items: center; flex-wrap: wrap;">
+                <div class="text-center">
+                    <WfSpinner Size="WfSpinner.SpinnerSize.Small" Variant="WfSpinner.SpinnerVariant.Primary" />
+                    <p class="mt-sm">Small</p>
+                </div>
+                <div class="text-center">
+                    <WfSpinner Size="WfSpinner.SpinnerSize.Medium" Variant="WfSpinner.SpinnerVariant.Primary" />
+                    <p class="mt-sm">Medium</p>
+                </div>
+                <div class="text-center">
+                    <WfSpinner Size="WfSpinner.SpinnerSize.Large" Variant="WfSpinner.SpinnerVariant.Primary" />
+                    <p class="mt-sm">Large</p>
+                </div>
+                <div class="text-center">
+                    <WfSpinner Size="WfSpinner.SpinnerSize.ExtraLarge" Variant="WfSpinner.SpinnerVariant.Primary" />
+                    <p class="mt-sm">Extra Large</p>
+                </div>
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfSpinner Size="WfSpinner.SpinnerSize.Small" /&gt;
+&lt;WfSpinner Size="WfSpinner.SpinnerSize.Medium" /&gt;
+&lt;WfSpinner Size="WfSpinner.SpinnerSize.Large" /&gt;
+&lt;WfSpinner Size="WfSpinner.SpinnerSize.ExtraLarge" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>With Label</h2>
+        <div class="example-box">
+            <div style="display: flex; flex-direction: column; gap: 2rem;">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <WfSpinner Variant="WfSpinner.SpinnerVariant.Primary" />
+                    <span>Loading data...</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <WfSpinner Variant="WfSpinner.SpinnerVariant.Success" Size="WfSpinner.SpinnerSize.Small" />
+                    <span>Saving changes...</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <WfSpinner Variant="WfSpinner.SpinnerVariant.Warning" />
+                    <span>Processing request...</span>
+                </div>
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>&lt;div style="display: flex; align-items: center; gap: 1rem;"&gt;
+    &lt;WfSpinner Variant="WfSpinner.SpinnerVariant.Primary" /&gt;
+    &lt;span&gt;Loading data...&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Centered Spinner</h2>
+        <div class="example-box">
+            <div style="display: flex; justify-content: center; align-items: center; min-height: 200px;">
+                <div class="text-center">
+                    <WfSpinner Size="WfSpinner.SpinnerSize.Large" Variant="WfSpinner.SpinnerVariant.Primary" />
+                    <p class="mt-md">Loading content...</p>
+                </div>
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>&lt;div style="display: flex; justify-content: center; min-height: 200px;"&gt;
+    &lt;div class="text-center"&gt;
+        &lt;WfSpinner Size="WfSpinner.SpinnerSize.Large" /&gt;
+        &lt;p&gt;Loading content...&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Button Loading State</h2>
+        <div class="example-box">
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <WfButton Variant="WfButton.ButtonVariant.Primary" 
+                          Disabled="@isLoading1"
+                          OnClick="SimulateLoading1">
+                    @if (isLoading1)
+                    {
+                        <span style="display: flex; align-items: center; gap: 0.5rem;">
+                            <WfSpinner Size="WfSpinner.SpinnerSize.Small" />
+                            Loading...
+                        </span>
+                    }
+                    else
+                    {
+                        <span>Submit Form</span>
+                    }
+                </WfButton>
+
+                <WfButton Variant="WfButton.ButtonVariant.Success" 
+                          Disabled="@isLoading2"
+                          OnClick="SimulateLoading2">
+                    @if (isLoading2)
+                    {
+                        <span style="display: flex; align-items: center; gap: 0.5rem;">
+                            <WfSpinner Size="WfSpinner.SpinnerSize.Small" Variant="WfSpinner.SpinnerVariant.Success" />
+                            Saving...
+                        </span>
+                    }
+                    else
+                    {
+                        <span>Save Changes</span>
+                    }
+                </WfButton>
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfButton Disabled="@@isLoading" OnClick="HandleSubmit"&gt;
+    @@if (isLoading)
+    {
+        &lt;span style="display: flex; align-items: center; gap: 0.5rem;"&gt;
+            &lt;WfSpinner Size="WfSpinner.SpinnerSize.Small" /&gt;
+            Loading...
+        &lt;/span&gt;
+    }
+    else
+    {
+        &lt;span&gt;Submit&lt;/span&gt;
+    }
+&lt;/WfButton&gt;
+
+@@code {
+    private bool isLoading = false;
+    
+    private async Task HandleSubmit()
+    {
+        isLoading = true;
+        await Task.Delay(2000); // Simulate API call
+        isLoading = false;
+    }
+}</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Card Loading State</h2>
+        <div class="example-box">
+            <WfCard Title="User Profile">
+                @if (isLoadingCard)
+                {
+                    <div style="display: flex; justify-content: center; padding: 3rem 0;">
+                        <div class="text-center">
+                            <WfSpinner Variant="WfSpinner.SpinnerVariant.Primary" />
+                            <p class="mt-md">Loading profile...</p>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <p>Name: John Doe</p>
+                    <p>Email: john@example.com</p>
+                    <p>Role: Administrator</p>
+                }
+                <div class="mt-md">
+                    <WfButton Size="WfButton.ButtonSize.Small" OnClick="ToggleCardLoading">
+                        Toggle Loading
+                    </WfButton>
+                </div>
+            </WfCard>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfCard Title="Content"&gt;
+    @@if (isLoading)
+    {
+        &lt;div style="text-align: center; padding: 3rem;"&gt;
+            &lt;WfSpinner /&gt;
+            &lt;p&gt;Loading...&lt;/p&gt;
+        &lt;/div&gt;
+    }
+    else
+    {
+        &lt;!-- Card content --&gt;
+    }
+&lt;/WfCard&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Full Page Loading</h2>
+        <div class="example-box">
+            <WfButton Variant="WfButton.ButtonVariant.Primary" OnClick="ShowFullPageLoading">
+                Show Full Page Loading
+            </WfButton>
+            
+            @if (isFullPageLoading)
+            {
+                <div style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(26, 26, 26, 0.9); display: flex; justify-content: center; align-items: center; z-index: 9999;">
+                    <div class="text-center">
+                        <WfSpinner Size="WfSpinner.SpinnerSize.ExtraLarge" Variant="WfSpinner.SpinnerVariant.Primary" />
+                        <p class="mt-lg" style="font-size: 1.2rem;">Loading application...</p>
+                    </div>
+                </div>
+            }
+        </div>
+        <WfCard>
+            <pre><code>@@if (isLoading)
+{
+    &lt;div style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; 
+                background: rgba(26, 26, 26, 0.9); display: flex; 
+                justify-content: center; align-items: center; z-index: 9999;"&gt;
+        &lt;div class="text-center"&gt;
+            &lt;WfSpinner Size="WfSpinner.SpinnerSize.ExtraLarge" /&gt;
+            &lt;p&gt;Loading...&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+}</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Inline Spinner</h2>
+        <div class="example-box">
+            <p>
+                Processing your request 
+                <WfSpinner Size="WfSpinner.SpinnerSize.Small" Variant="WfSpinner.SpinnerVariant.Primary" 
+                           style="display: inline-block; vertical-align: middle; margin: 0 0.5rem;" />
+                please wait...
+            </p>
+        </div>
+        <WfCard>
+            <pre><code>&lt;p&gt;
+    Processing your request 
+    &lt;WfSpinner Size="WfSpinner.SpinnerSize.Small" 
+               style="display: inline-block; vertical-align: middle;" /&gt;
+    please wait...
+&lt;/p&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Table Loading</h2>
+        <div class="example-box">
+            <WfTable>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (isLoadingTable)
+                    {
+                        <tr>
+                            <td colspan="3" style="text-align: center; padding: 2rem;">
+                                <WfSpinner Variant="WfSpinner.SpinnerVariant.Primary" />
+                                <p class="mt-sm">Loading data...</p>
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        <tr>
+                            <td>1</td>
+                            <td>John Doe</td>
+                            <td><WfBadge Variant="WfBadge.BadgeVariant.Success">Active</WfBadge></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Jane Smith</td>
+                            <td><WfBadge Variant="WfBadge.BadgeVariant.Success">Active</WfBadge></td>
+                        </tr>
+                    }
+                </tbody>
+            </WfTable>
+            <div class="mt-md">
+                <WfButton Size="WfButton.ButtonSize.Small" OnClick="ToggleTableLoading">
+                    Toggle Loading
+                </WfButton>
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfTable&gt;
+    &lt;tbody&gt;
+        @@if (isLoading)
+        {
+            &lt;tr&gt;
+                &lt;td colspan="3" class="text-center"&gt;
+                    &lt;WfSpinner /&gt;
+                    &lt;p&gt;Loading...&lt;/p&gt;
+                &lt;/td&gt;
+            &lt;/tr&gt;
+        }
+        else
+        {
+            &lt;!-- Table rows --&gt;
+        }
+    &lt;/tbody&gt;
+&lt;/WfTable&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Parameters</h2>
+        <WfCard Title="WfSpinner">
+            <ul>
+                <li><code>Type</code> (SpinnerType enum) - Visual style of loading indicator (default: Spinner)</li>
+                <li><code>Size</code> (SpinnerSize enum) - Spinner size (default: Medium)</li>
+                <li><code>Variant</code> (SpinnerVariant enum) - Color variant (default: Primary)</li>
+                <li><code>AdditionalAttributes</code> - Pass-through attributes</li>
+            </ul>
+            <p class="mt-sm"><strong>SpinnerType values:</strong> Spinner, LoadingDots, LoadingBars</p>
+            <p class="mt-sm"><strong>SpinnerSize values:</strong> Small, Medium, Large, ExtraLarge</p>
+            <p class="mt-sm"><strong>SpinnerVariant values:</strong> Primary, Success, Warning, Error</p>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Best Practices</h2>
+        <WfCard>
+            <ul>
+                <li>Always provide context with loading text or labels</li>
+                <li>Use appropriate sizes relative to the container</li>
+                <li>Match spinner variant to the action (success for saves, error for failures)</li>
+                <li>Center spinners in their containers for better visual balance</li>
+                <li>Disable buttons during loading to prevent duplicate actions</li>
+                <li>Provide estimated time or progress for long operations</li>
+                <li>Use skeleton loaders for better perceived performance</li>
+                <li>Consider accessibility - provide aria-labels for screen readers</li>
+            </ul>
+        </WfCard>
+    </div>
+</WfContainer>
+
+@code {
+    private bool isLoading1 = false;
+    private bool isLoading2 = false;
+    private bool isLoadingCard = false;
+    private bool isFullPageLoading = false;
+    private bool isLoadingTable = false;
+
+    private async Task SimulateLoading1()
+    {
+        isLoading1 = true;
+        await Task.Delay(2000);
+        isLoading1 = false;
+    }
+
+    private async Task SimulateLoading2()
+    {
+        isLoading2 = true;
+        await Task.Delay(2000);
+        isLoading2 = false;
+    }
+
+    private void ToggleCardLoading()
+    {
+        isLoadingCard = !isLoadingCard;
+    }
+
+    private async Task ShowFullPageLoading()
+    {
+        isFullPageLoading = true;
+        await Task.Delay(3000);
+        isFullPageLoading = false;
+    }
+
+    private void ToggleTableLoading()
+    {
+        isLoadingTable = !isLoadingTable;
+    }
+}

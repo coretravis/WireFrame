@@ -1,0 +1,150 @@
+/**
+ * Wireframe UI Framework
+ * Botanical Sanctuary Theme
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&display=swap');
+
+/** 1. CORE VARIABLE OVERRIDES **/
+:root {
+    /* Typography: Warm & Organic Serif */
+    --font-family-sans: 'Lora', serif;
+    --font-family-body: 'Lora', serif;
+    --font-family-mono: 'Courier New', monospace;
+
+    /* Color Palette: Earthy & Natural Tones */
+    --color-bg-primary: #F5F5DC;      /* Recycled Paper Beige */
+    --color-bg-secondary: #EAE6D5;    /* Slightly darker beige */
+    --color-bg-tertiary: #DAD4C3;
+
+    --color-text-primary: #2F4F4F;     /* Deep Forest Green (Dark Slate Gray) */
+    --color-text-secondary: #5E7A7A;
+    --color-text-tertiary: #8C9F9F;
+    --color-text-inverse: #F5F5DC;
+
+    /* Accents: Leaf Green & Terracotta */
+    --color-accent-blue: #55A630;      /* Leaf Green */
+    --color-accent-green: #55A630;
+    --color-accent-red: #E07A5F;       /* Terracotta */
+    --color-accent-yellow: #DAA520;    /* Goldenrod */
+
+    /* Borders: Soft & Muted */
+    --color-border-primary: #D3CBB8;
+    --color-border-secondary: #C3BBA8;
+    --color-border-active: var(--color-accent-green);
+
+    /* Geometry: Soft & Rounded */
+    --border-radius-sm: 4px;
+    --border-radius-md: 8px;
+    --border-radius-lg: 12px;
+    --border-width-medium: 1px;
+    --border-width-thick: 2px;
+    
+    /* Transitions: Gentle & Slow */
+    --transition-fast: 200ms ease-in-out;
+    --transition-normal: 300ms ease-in-out;
+    --transition-slow: 500ms ease-in-out;
+}
+
+/** 2. GLOBAL STYLES & TEXTURE **/
+
+body {
+    background-color: var(--color-bg-primary);
+    /* Subtle fibrous paper texture */
+    background-image: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="4" height="4" viewBox="0 0 4 4"%3E%3Cpath fill="%239C92AC" fill-opacity="0.05" d="M1 3h1v1H1V3zm2-2h1v1H3V1z"%3E%3C/path%3E%3C/svg%3E');
+    font-family: var(--font-family-body);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+}
+
+/* Soft, natural shadows for depth */
+.card, .modal-content, .dialog, .accordion, .panel, .toast, .dropdown-menu, .navbar, .btn {
+    box-shadow: 0 4px 15px rgba(47, 79, 79, 0.1);
+    border: 1px solid var(--color-border-primary);
+}
+.card:hover, .panel:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(47, 79, 79, 0.12);
+}
+
+/** 3. COMPONENT-SPECIFIC STYLING **/
+
+/* Containers */
+.card-header, .panel-header, .modal-header, .dialog-header {
+    background-color: transparent;
+    border-bottom: 1px solid var(--color-border-primary);
+}
+
+/* Buttons */
+.btn {
+    font-weight: 700;
+}
+.btn:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 8px rgba(47, 79, 79, 0.1);
+}
+.btn.btn-primary {
+    background-color: var(--color-accent-green);
+    border-color: var(--color-accent-green);
+    color: var(--color-text-inverse);
+}
+.btn.btn-primary:hover {
+    background-color: #4A912A; /* Darker green */
+    border-color: #4A912A;
+}
+
+/* Forms */
+.form-input, .form-textarea, .form-select {
+    background-color: var(--color-bg-primary);
+    border-color: var(--color-border-primary);
+}
+.form-input:focus, .form-textarea:focus, .form-select:focus {
+    box-shadow: 0 0 0 3px rgba(85, 166, 48, 0.2);
+    border-color: var(--color-accent-green);
+}
+.form-select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%232F4F4F' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+}
+.form-checkbox input[type="checkbox"]:checked {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='%23ffffff' stroke-width='2' d='M2 6l2.5 2.5L10 3'/%3E%3C/svg%3E");
+}
+
+/* Navigation */
+.navbar {
+    background-color: rgba(245, 245, 220, 0.8); /* Semi-transparent beige */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--color-border-primary);
+}
+.nav-underline .nav-link.active, .nav-tabs .nav-link.active {
+    border-bottom-color: var(--color-accent-green);
+    color: var(--color-accent-green);
+}
+.nav-pills .nav-link.active {
+    background-color: var(--color-accent-green);
+}
+
+/* Alerts & Tables */
+.alert-success {
+    background-color: #eaf6e4; /* Light green */
+    border-color: var(--color-accent-green);
+    color: #1a381c;
+}
+.table-striped > tbody > tr:nth-of-type(odd) {
+    background-color: var(--color-bg-secondary);
+}
+.table > thead > tr > th {
+    background-color: transparent;
+    border-bottom: 2px solid var(--color-text-primary);
+}
+
+/* Progress & Spinners */
+.progress {
+    background-color: var(--color-bg-secondary);
+}
+.spinner {
+    border-color: var(--color-border-primary);
+    border-top-color: var(--color-accent-green);
+}

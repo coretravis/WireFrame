@@ -1,0 +1,165 @@
+/**
+ * Wireframe UI Framework
+ * Mobile Badges - Responsive badges, tags, and status indicators
+ */
+
+@media (max-width: 768px) {
+  
+  /*   BASE BADGE   */
+  .badge {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: 11px;
+  }
+
+  /*   BADGE SIZES   */
+  .badge-sm {
+    padding: 2px var(--spacing-xs);
+    font-size: 10px;
+  }
+
+  .badge-lg {
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: var(--font-size-sm);
+  }
+
+  /*   TAGS   */
+  .tag {
+    padding: var(--spacing-sm);
+    font-size: var(--font-size-sm);
+    gap: var(--spacing-xs);
+  }
+
+  /*   TAG REMOVABLE   */
+  .tag-removable {
+    padding-right: calc(var(--spacing-sm) + 1.5rem);
+  }
+
+  .tag-remove {
+    width: 1.25rem;
+    height: 1.25rem;
+    right: var(--spacing-xs);
+    min-width: 32px;
+    min-height: 32px;
+  }
+
+  /*   TAG GROUP   */
+  .tag-group {
+    gap: var(--spacing-xs);
+    flex-wrap: wrap;
+  }
+
+  /*   STATUS INDICATORS   */
+  .status {
+    font-size: var(--font-size-sm);
+    gap: var(--spacing-sm);
+  }
+
+  .status-dot {
+    width: 10px;
+    height: 10px;
+  }
+
+  /*   LABEL   */
+  .label {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: 10px;
+  }
+
+  /*   CHIP   */
+  .chip {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: var(--font-size-sm);
+    gap: var(--spacing-xs);
+  }
+
+  .chip-avatar {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .chip-icon {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+
+  /*   COUNTER   */
+  .counter {
+    min-width: 1.25rem;
+    height: 1.25rem;
+    padding: 0 var(--spacing-xs);
+    font-size: 10px;
+  }
+
+  /*   BADGE IN BUTTONS   */
+  .btn .badge {
+    margin-left: var(--spacing-xs);
+  }
+
+  /*   MOBILE TOUCH OPTIMIZATION   */
+  /* Make removable tags easier to tap */
+  .tag-removable {
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /*   BADGE STACKING   */
+  /* Better wrapping for badge groups */
+  .badge-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+  }
+
+  /*   NOTIFICATION POSITIONING   */
+  .notification-dot {
+    top: -3px;
+    right: -3px;
+  }
+
+  .notification-count {
+    top: -6px;
+    right: -6px;
+  }
+}
+
+/*   SMALL MOBILE (max-width: 480px)   */
+@media (max-width: 480px) {
+  .badge {
+    font-size: 10px;
+    padding: 2px var(--spacing-xs);
+  }
+
+  .badge-lg {
+    font-size: 12px;
+    padding: var(--spacing-xs) var(--spacing-sm);
+  }
+
+  .tag {
+    font-size: 12px;
+    padding: var(--spacing-xs);
+  }
+
+  .status {
+    font-size: 12px;
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+  }
+
+  .chip {
+    font-size: 12px;
+    padding: var(--spacing-xs);
+  }
+
+  .chip-avatar {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .label {
+    font-size: 9px;
+  }
+}

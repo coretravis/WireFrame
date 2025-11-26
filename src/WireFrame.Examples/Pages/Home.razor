@@ -1,0 +1,220 @@
+@page "/"
+
+
+<PageTitle>WireFrameUI - Blazor Component Library</PageTitle>
+
+<WfContainer>
+    <WfRow>
+        <WfColumn Span="12" class="text-center p-md">
+            <h1>WireFrameUI</h1>
+            <p class="mb-md">
+                A Straight-forward .NET Blazor component library
+            </p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <WfButton Variant="WfButton.ButtonVariant.Primary"
+                          Filled="true"
+                          Size="WfButton.ButtonSize.Large"
+                          OnClick="@(() => NavigationManager.NavigateTo("/installation"))">
+                    Get Started
+                </WfButton>
+                <WfButton Variant="WfButton.ButtonVariant.Secondary"
+                          Size="WfButton.ButtonSize.Large"
+                          OnClick="@(() => NavigationManager.NavigateTo("/components/buttons"))">
+                    View Components
+                </WfButton>
+            </div>
+        </WfColumn>
+    </WfRow>
+
+    <WfDivider />
+
+    <WfContainer>
+        <WfRow Gap="WfRow.GapSize.Large">
+            <WfColumn Md="4">
+                <WfCard Accent="true">
+                    <div class="text-center">
+                        <div class="mb-2">
+                            <WfIcon Category="WfIcon.IconCategory.Interface" Size="48" Name="GridView" />
+                        </div>
+                        <h3>Flat Design</h3>
+                        <p>Clean, minimalist aesthetic with stroke-based graphics and no shadows or gradients.</p>
+                    </div>
+                </WfCard>
+            </WfColumn>
+            <WfColumn Md="4">
+                <WfCard Accent="true">
+                    <div class="text-center">
+                        <div class="mb-2">
+                            <WfIcon Category="WfIcon.IconCategory.Development" Size="48" Name="Code" />
+                        </div>
+                        <h3>Zero JavaScript</h3>
+                        <p>Pure CSS-driven components with no JavaScript dependencies for optimal performance.</p>
+                    </div>
+                </WfCard>
+            </WfColumn>
+            <WfColumn Md="4">
+                <WfCard Accent="true">
+                    <div class="text-center">
+                        <WfIcon Category="WfIcon.IconCategory.Devices" Size="48" Name="Phone" />
+                        <h3>Mobile First</h3>
+                        <p>Responsive with touch-friendly with mobile specific component style and designs.</p>
+                    </div>
+                </WfCard>
+            </WfColumn>
+            <WfColumn Md="4">
+                <WfCard Accent="true">
+                    <div class="text-center">
+                        <WfIcon Category="WfIcon.IconCategory.Development" Size="48" Name="Schema" />
+                        <h3>Strongly Typed</h3>
+                        <p>Enum support for variants, sizes, and states with compile-time safety.</p>
+                    </div>
+                </WfCard>
+            </WfColumn>
+            <WfColumn Md="4">
+                <WfCard Accent="true">
+                    <div class="text-center">
+                        <WfIcon Category="WfIcon.IconCategory.Development" Size="48" Name="Merge" />
+                        <h3>Two-Way Binding</h3>
+                        <p>Full @@bind support for seamless state management in your Blazor apps.</p>
+                    </div>
+                </WfCard>
+            </WfColumn>
+            <WfColumn Md="4">
+                <WfCard Accent="true">
+                    <div class="text-center">
+                        <WfIcon Category="WfIcon.IconCategory.Data" Size="48" Name="Dashboard" />
+                        <h3>Over 50 Components</h3>
+                        <p>Comprehensive library covering layout, forms, navigation, and visualization.</p>
+                    </div>
+                </WfCard>
+            </WfColumn>
+        </WfRow>
+
+    </WfContainer>
+
+    <WfDivider class="my-xl" />
+
+    <div class="mb-xl">
+        <h2 class="text-center mb-md">Component Categories</h2>
+        <WfRow Gap="WfRow.GapSize.Medium">
+            <WfColumn Md="6" Lg="4">
+                <WfCard Title="Layout Components">
+                    <ul>
+                        <li><WfLink Href="/components/grid">Grid System</WfLink></li>
+                        <li><WfLink Href="/components/container">Container</WfLink></li>                        
+                    </ul>
+                </WfCard>
+            </WfColumn>
+            <WfColumn Md="6" Lg="4">
+                <WfCard Title="Form Components">
+                    <ul>
+                        <li><WfLink Href="/components/forms">Input & Textarea</WfLink></li>
+                        <li><WfLink Href="/components/forms">Select & Checkbox</WfLink></li>
+                        <li><WfLink Href="/components/forms">Radio & Switch</WfLink></li>
+                    </ul>
+                </WfCard>
+            </WfColumn>
+            <WfColumn Md="6" Lg="4">
+                <WfCard Title="Navigation">
+                    <ul>
+                        <li><WfLink Href="/components/navbar">Navbar</WfLink></li>
+                        <li><WfLink Href="/components/breadcrumb">Breadcrumb</WfLink></li>
+                        <li><WfLink Href="/components/tabs">Tabs</WfLink></li>
+                    </ul>
+                </WfCard>
+            </WfColumn>
+            <WfColumn Md="6" Lg="4">
+                <WfCard Title="Display Components">
+                    <ul>
+                        <li><WfLink Href="/components/cards">Cards</WfLink></li>
+                        <li><WfLink Href="/components/alerts">Alerts</WfLink></li>
+                        <li><WfLink Href="/components/badges">Badges</WfLink></li>
+                        <li><WfLink Href="/components/tables">Tables</WfLink></li>
+                    </ul>
+                </WfCard>
+            </WfColumn>
+            <WfColumn Md="6" Lg="4">
+                <WfCard Title="Interactive">
+                    <ul>
+                        <li><WfLink Href="/components/buttons">Buttons</WfLink></li>
+                        <li><WfLink Href="/components/dropdown">Dropdown</WfLink></li>
+                        <li><WfLink Href="/components/modals">Modals</WfLink></li>
+                        <li><WfLink Href="/components/dialogs">Dialogs</WfLink></li>
+                    </ul>
+                </WfCard>
+            </WfColumn>
+            <WfColumn Md="6" Lg="4">
+                <WfCard Title="Data Visualization">
+                    <ul>
+                        <li><WfLink Href="/components/charts">Pie Chart</WfLink></li>
+                        <li><WfLink Href="/components/charts">Bar Chart</WfLink></li>
+                        <li><WfLink Href="/components/charts">Doughnut Chart</WfLink></li>
+                    </ul>
+                </WfCard>
+            </WfColumn>
+            <WfColumn Md="6" Lg="4">
+                <WfCard Title="Pickers">
+                    <ul>
+                        <li><WfLink Href="/components/colorpicker">Color Picker</WfLink></li>
+                        <li><WfLink Href="/components/datepicker">Date Picker</WfLink></li>
+                        <li><WfLink Href="/components/timepicker">Time Picker</WfLink></li>
+                        <li><WfLink Href="/components/daterangepicker">Date Range Picker</WfLink></li>
+                    </ul>
+                </WfCard>
+            </WfColumn>
+        </WfRow>
+    </div>
+
+    <WfDivider class="my-xl" />
+
+    <div class="mb-xl text-center">
+        <h2 class="mb-md">Quick Start</h2>
+        <WfCard style="max-width: 800px; margin: 0 auto; text-align: left;">
+            <h3>1. Install the NuGet package</h3>
+            <pre><code>dotnet add package WireFrame.UI</code></pre>
+
+            <h3>2. Add CSS references</h3>
+            <pre><code>&lt;link href="_content/WireFrame.UI/css/wireframe/bundle.css" rel="stylesheet" /&gt;</code></pre>
+
+            <h3>3. Start building</h3>
+            <pre><code>&lt;WfButton Variant="WfButton.ButtonVariant.Primary" Filled="true"&gt;
+    Click Me
+&lt;/WfButton&gt;</code></pre>
+
+            <div class="text-center">
+                <WfButton Variant="WfButton.ButtonVariant.Primary"
+                          Filled="true"
+                          OnClick="@(() => NavigationManager.NavigateTo("/installation"))">
+                    View Full Installation Guide
+                </WfButton>
+            </div>
+        </WfCard>
+    </div>
+
+    <WfDivider class="my-xl" />
+
+    <div style="text-align: center; padding: 2rem 0;">
+        <h2 style="margin-bottom: 1rem;">Ready to get started?</h2>
+        <p style="font-size: 1.2rem; color: var(--color-text-secondary); margin-bottom: 2rem;">
+            Explore the documentation and start building fast.
+        </p>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <WfButton Variant="WfButton.ButtonVariant.Primary"
+                      Filled="true"
+                      Size="WfButton.ButtonSize.Large"
+                      OnClick="@(() => NavigationManager.NavigateTo("/installation"))">
+                Get Started
+            </WfButton>
+            <WfButton Variant="WfButton.ButtonVariant.Secondary"
+                      Size="WfButton.ButtonSize.Large"
+                      OnClick="@(() => NavigationManager.NavigateTo("/components/buttons"))">
+                Browse Components
+            </WfButton>
+        </div>
+    </div>
+</WfContainer>
+
+@code {
+    [Inject]
+    private NavigationManager NavigationManager { get; set; } = default!;
+}

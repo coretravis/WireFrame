@@ -1,0 +1,23 @@
+<div class="showcase-box showcase-box-@Color" style="@HeightStyle">
+    <div class="showcase-content">
+        <div class="showcase-title">@Title</div>
+        @if (!string.IsNullOrEmpty(Subtitle))
+        {
+            <div class="showcase-subtitle">@Subtitle</div>
+        }
+        @if (!string.IsNullOrEmpty(Details))
+        {
+            <div class="showcase-details">@Details</div>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter] public string Title { get; set; } = "Column";
+    [Parameter] public string Subtitle { get; set; } = "";
+    [Parameter] public string Details { get; set; } = "";
+    [Parameter] public string Color { get; set; } = "blue";
+    [Parameter] public string Height { get; set; } = "";
+
+    private string HeightStyle => !string.IsNullOrEmpty(Height) ? $"height: {Height};" : "";
+}

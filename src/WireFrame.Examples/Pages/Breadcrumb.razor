@@ -1,0 +1,265 @@
+@page "/components/breadcrumb"
+
+<PageTitle>Breadcrumb - WireFrameUI</PageTitle>
+
+<h1>Breadcrumb</h1>
+<p>Navigation breadcrumb trail showing current location in the site hierarchy.</p>
+
+<WfDivider />
+
+<WfContainer>
+    <div class="mb-xl">
+        <h2>Basic Breadcrumb</h2>
+        <div class="example-box">
+            <WfBreadcrumb>
+                <WfBreadcrumbItem Href="/">Home</WfBreadcrumbItem>
+                <WfBreadcrumbItem Href="/docs">Documentation</WfBreadcrumbItem>
+                <WfBreadcrumbItem Active="true">Components</WfBreadcrumbItem>
+            </WfBreadcrumb>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfBreadcrumb&gt;
+    &lt;WfBreadcrumbItem Href="/"&gt;Home&lt;/WfBreadcrumbItem&gt;
+    &lt;WfBreadcrumbItem Href="/docs"&gt;Documentation&lt;/WfBreadcrumbItem&gt;
+    &lt;WfBreadcrumbItem Active="true"&gt;Components&lt;/WfBreadcrumbItem&gt;
+&lt;/WfBreadcrumb&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Two-Level Navigation</h2>
+        <div class="example-box">
+            <WfBreadcrumb>
+                <WfBreadcrumbItem Href="/">Home</WfBreadcrumbItem>
+                <WfBreadcrumbItem Active="true">Dashboard</WfBreadcrumbItem>
+            </WfBreadcrumb>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfBreadcrumb&gt;
+    &lt;WfBreadcrumbItem Href="/"&gt;Home&lt;/WfBreadcrumbItem&gt;
+    &lt;WfBreadcrumbItem Active="true"&gt;Dashboard&lt;/WfBreadcrumbItem&gt;
+&lt;/WfBreadcrumb&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Deep Navigation</h2>
+        <div class="example-box">
+            <WfBreadcrumb>
+                <WfBreadcrumbItem Href="/">Home</WfBreadcrumbItem>
+                <WfBreadcrumbItem Href="/products">Products</WfBreadcrumbItem>
+                <WfBreadcrumbItem Href="/products/electronics">Electronics</WfBreadcrumbItem>
+                <WfBreadcrumbItem Href="/products/electronics/computers">Computers</WfBreadcrumbItem>
+                <WfBreadcrumbItem Active="true">Laptops</WfBreadcrumbItem>
+            </WfBreadcrumb>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfBreadcrumb&gt;
+    &lt;WfBreadcrumbItem Href="/"&gt;Home&lt;/WfBreadcrumbItem&gt;
+    &lt;WfBreadcrumbItem Href="/products"&gt;Products&lt;/WfBreadcrumbItem&gt;
+    &lt;WfBreadcrumbItem Href="/products/electronics"&gt;
+        Electronics
+    &lt;/WfBreadcrumbItem&gt;
+    &lt;WfBreadcrumbItem Href="/products/electronics/computers"&gt;
+        Computers
+    &lt;/WfBreadcrumbItem&gt;
+    &lt;WfBreadcrumbItem Active="true"&gt;Laptops&lt;/WfBreadcrumbItem&gt;
+&lt;/WfBreadcrumb&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>With Icons</h2>
+        <div class="example-box">
+            <WfBreadcrumb>
+                <WfBreadcrumbItem Href="/"><WfIcon Category="WfIcon.IconCategory.Interface" Name="Home" Size="16" /> Home</WfBreadcrumbItem>
+                <WfBreadcrumbItem Href="/settings"><WfIcon Category="WfIcon.IconCategory.Admin" Size="16" Name="Cog" /> Settings</WfBreadcrumbItem>
+                <WfBreadcrumbItem Active="true"><WfIcon class="mr-sm" Category="WfIcon.IconCategory.Users" Size="16" Name="User" /> Profile</WfBreadcrumbItem>
+            </WfBreadcrumb>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfBreadcrumb&gt;
+    &lt;WfBreadcrumbItem Href="/"&gt; Home&lt;/WfBreadcrumbItem&gt;
+    &lt;WfBreadcrumbItem Href="/settings"&gt; Settings&lt;/WfBreadcrumbItem&gt;
+    &lt;WfBreadcrumbItem Active="true"&gt; Profile&lt;/WfBreadcrumbItem&gt;
+&lt;/WfBreadcrumb&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Admin Panel Example</h2>
+        <div class="example-box">
+            <WfBreadcrumb>
+                <WfBreadcrumbItem Href="/admin">Admin</WfBreadcrumbItem>
+                <WfBreadcrumbItem Href="/admin/users">Users</WfBreadcrumbItem>
+                <WfBreadcrumbItem Href="/admin/users/john-doe">John Doe</WfBreadcrumbItem>
+                <WfBreadcrumbItem Active="true">Edit Profile</WfBreadcrumbItem>
+            </WfBreadcrumb>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfBreadcrumb&gt;
+    &lt;WfBreadcrumbItem Href="/admin"&gt;Admin&lt;/WfBreadcrumbItem&gt;
+    &lt;WfBreadcrumbItem Href="/admin/users"&gt;Users&lt;/WfBreadcrumbItem&gt;
+    &lt;WfBreadcrumbItem Href="/admin/users/john-doe"&gt;
+        John Doe
+    &lt;/WfBreadcrumbItem&gt;
+    &lt;WfBreadcrumbItem Active="true"&gt;Edit Profile&lt;/WfBreadcrumbItem&gt;
+&lt;/WfBreadcrumb&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>E-commerce Example</h2>
+        <div class="example-box">
+            <WfBreadcrumb>
+                <WfBreadcrumbItem Href="/">Store</WfBreadcrumbItem>
+                <WfBreadcrumbItem Href="/cart">Shopping Cart</WfBreadcrumbItem>
+                <WfBreadcrumbItem Active="true">Checkout</WfBreadcrumbItem>
+            </WfBreadcrumb>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfBreadcrumb&gt;
+    &lt;WfBreadcrumbItem Href="/"&gt;Store&lt;/WfBreadcrumbItem&gt;
+    &lt;WfBreadcrumbItem Href="/cart"&gt;Shopping Cart&lt;/WfBreadcrumbItem&gt;
+    &lt;WfBreadcrumbItem Active="true"&gt;Checkout&lt;/WfBreadcrumbItem&gt;
+&lt;/WfBreadcrumb&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Documentation Navigation</h2>
+        <div class="example-box">
+            <WfBreadcrumb>
+                <WfBreadcrumbItem Href="/">Docs</WfBreadcrumbItem>
+                <WfBreadcrumbItem Href="/components">Components</WfBreadcrumbItem>
+                <WfBreadcrumbItem Href="/components/navigation">Navigation</WfBreadcrumbItem>
+                <WfBreadcrumbItem Active="true">Breadcrumb</WfBreadcrumbItem>
+            </WfBreadcrumb>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfBreadcrumb&gt;
+    &lt;WfBreadcrumbItem Href="/"&gt;Docs&lt;/WfBreadcrumbItem&gt;
+    &lt;WfBreadcrumbItem Href="/components"&gt;Components&lt;/WfBreadcrumbItem&gt;
+    &lt;WfBreadcrumbItem Href="/components/navigation"&gt;
+        Navigation
+    &lt;/WfBreadcrumbItem&gt;
+    &lt;WfBreadcrumbItem Active="true"&gt;Breadcrumb&lt;/WfBreadcrumbItem&gt;
+&lt;/WfBreadcrumb&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Dynamic Breadcrumb</h2>
+        <div class="example-box">
+            <WfBreadcrumb>
+                @foreach (var item in breadcrumbItems)
+                {
+                    <WfBreadcrumbItem Href="@item.Url" Active="@item.IsActive">
+                        @item.Label
+                    </WfBreadcrumbItem>
+                }
+            </WfBreadcrumb>
+            <div class="mt-md">
+                <WfButton Size="WfButton.ButtonSize.Small" 
+                          Variant="WfButton.ButtonVariant.Primary" 
+                          OnClick="AddLevel">
+                    Add Level
+                </WfButton>
+                <WfButton Size="WfButton.ButtonSize.Small" 
+                          Variant="WfButton.ButtonVariant.Error" 
+                          OnClick="RemoveLevel"
+                          Disabled="@(breadcrumbItems.Count <= 1)">
+                    Remove Level
+                </WfButton>
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfBreadcrumb&gt;
+    @@foreach (var item in breadcrumbItems)
+    {
+        &lt;WfBreadcrumbItem Href="@@item.Url" 
+                          Active="@@item.IsActive"&gt;
+            @@item.Label
+        &lt;/WfBreadcrumbItem&gt;
+    }
+&lt;/WfBreadcrumb&gt;
+
+@@code {
+    private List&lt;BreadcrumbModel&gt; breadcrumbItems = new()
+    {
+        new("Home", "/", false),
+        new("Products", "/products", false),
+        new("Current", "", true)
+    };
+    
+    public record BreadcrumbModel(string Label, string Url, bool IsActive);
+}</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Parameters</h2>
+        
+        <WfCard Title="WfBreadcrumb">
+            <ul>
+                <li><code>Separator</code> (string) - Custom separator character (default: "/")</li>
+                <li><code>ChildContent</code> (RenderFragment) - Breadcrumb items</li>
+                <li><code>AdditionalAttributes</code> - Pass-through attributes</li>
+            </ul>
+        </WfCard>
+
+        <WfCard Title="WfBreadcrumbItem" class="mt-md">
+            <ul>
+                <li><code>Href</code> (string?) - Link URL (null for active/current item)</li>
+                <li><code>Active</code> (bool) - Mark as current page (default: false)</li>
+                <li><code>ChildContent</code> (RenderFragment) - Item content/text</li>
+                <li><code>AdditionalAttributes</code> - Pass-through attributes</li>
+            </ul>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Best Practices</h2>
+        <WfCard>
+            <ul>
+                <li>Always mark the current page with <code>Active="true"</code></li>
+                <li>Don't add an <code>Href</code> to the active item</li>
+                <li>Keep breadcrumb labels concise and descriptive</li>
+                <li>Use breadcrumbs for hierarchical navigation, not sequential steps</li>
+                <li>Place breadcrumbs near the top of the page, below the header</li>
+                <li>For mobile, consider showing only the parent item to save space</li>
+            </ul>
+        </WfCard>
+    </div>
+</WfContainer>
+
+@code {
+    private List<BreadcrumbModel> breadcrumbItems = new()
+    {
+        new("Home", "/", false),
+        new("Products", "/products", false),
+        new("Current", "", true)
+    };
+
+    private void AddLevel()
+    {
+        var lastActive = breadcrumbItems.FirstOrDefault(x => x.IsActive);
+        if (lastActive != null)
+        {
+            breadcrumbItems[breadcrumbItems.IndexOf(lastActive)] = 
+                lastActive with { IsActive = false, Url = $"/level{breadcrumbItems.Count}" };
+        }
+        breadcrumbItems.Add(new($"Level {breadcrumbItems.Count + 1}", "", true));
+    }
+
+    private void RemoveLevel()
+    {
+        if (breadcrumbItems.Count > 1)
+        {
+            breadcrumbItems.RemoveAt(breadcrumbItems.Count - 1);
+            breadcrumbItems[^1] = breadcrumbItems[^1] with { IsActive = true, Url = "" };
+        }
+    }
+
+    public record BreadcrumbModel(string Label, string Url, bool IsActive);
+}

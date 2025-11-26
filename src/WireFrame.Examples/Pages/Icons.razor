@@ -1,0 +1,392 @@
+﻿@page "/components/icons"
+@using WireFrame.UI.Icons
+
+<WfContainer Fluid="true">
+    <WfRow Gap="WfRow.GapSize.Large">
+        <WfColumn Span="12">
+            <WfCard Title="Icon Library" Accent="true">
+                <p style="color: var(--color-text-secondary); margin-bottom: 1.5rem;">
+                    Comprehensive collection of @TotalIconCount+ SVG icons organized into @categories.Count categories. 
+                    All icons support customizable size and color parameters.
+                </p>
+                
+                <WfRow Gap="WfRow.GapSize.Medium">
+                    <WfColumn Md="8">
+                        <WfInput 
+                            @bind-Value="searchQuery" 
+                            Placeholder="Search icons..." />
+                    </WfColumn>
+                    <WfColumn Md="4">
+                        <WfSelect @bind-Value="selectedSize">
+                            <option value="16">Small (16px)</option>
+                            <option value="24">Medium (24px)</option>
+                            <option value="32">Large (32px)</option>
+                            <option value="48">Extra Large (48px)</option>
+                        </WfSelect>
+                    </WfColumn>
+                </WfRow>
+            </WfCard>
+        </WfColumn>
+    </WfRow>
+
+    <WfRow Gap="WfRow.GapSize.Small">
+        <WfColumn Span="12">
+            <WfTabs>
+                @foreach (var category in filteredCategories)
+                {
+                    <WfTabItem  Title="@category.Name" Active="@(category.Name == activeCategory)">
+                        <div style="padding: 1.5rem 0;">
+                            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+                                @foreach (var icon in category.Icons)
+                                {
+                                    <div class="icon-card" @onclick="() => CopyIconName(category.Class, icon)">
+                                        <div class="icon-display">
+                                            @((MarkupString)GetIconSvg(category.Class, icon))
+                                        </div>
+                                        <div class="icon-name">@icon</div>
+                                    </div>
+                                }
+                            </div>
+                            
+                            @if (category.Icons.Count == 0 && !string.IsNullOrWhiteSpace(searchQuery))
+                            {
+                                <div style="text-align: center; padding: 3rem; color: var(--color-text-secondary);">
+                                    <p>No icons found matching "@searchQuery"</p>
+                                </div>
+                            }
+                        </div>
+                    </WfTabItem>
+                }
+            </WfTabs>
+        </WfColumn>
+    </WfRow>
+
+    @if (!string.IsNullOrWhiteSpace(copiedIcon))
+    {
+        <div class="copy-toast">
+            <span style="color: var(--color-accent-green);">✓</span> Copied: @copiedIcon
+        </div>
+    }
+</WfContainer>
+
+<style>
+    .icon-card {
+        background: var(--color-bg-secondary);
+        border: 2px solid var(--color-border-primary);
+        border-radius: 4px;
+        padding: 1.25rem 0.75rem;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .icon-card:hover {
+        border-color: var(--color-accent-blue);
+        background: var(--color-bg-tertiary);
+        transform: translateY(-2px);
+    }
+
+    .icon-display {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        color: var(--color-text-primary);
+    }
+
+    .icon-name {
+        font-size: 0.75rem;
+        color: var(--color-text-secondary);
+        word-break: break-word;
+        font-family: 'Courier New', monospace;
+    }
+
+    .icon-card:hover .icon-name {
+        color: var(--color-accent-blue);
+    }
+
+    .copy-toast {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        background: var(--color-bg-tertiary);
+        border: 2px solid var(--color-accent-green);
+        padding: 1rem 1.5rem;
+        border-radius: 4px;
+        color: var(--color-text-primary);
+        font-size: 0.875rem;
+        animation: slideIn 0.3s ease, slideOut 0.3s ease 2.7s;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    @@keyframes slideIn {
+        from {
+            transform: translateX(400px);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+
+    @@keyframes slideOut {
+        from {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        to {
+            transform: translateX(400px);
+            opacity: 0;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .icon-card {
+            padding: 1rem 0.5rem;
+        }
+
+        .copy-toast {
+            bottom: 1rem;
+            right: 1rem;
+            left: 1rem;
+            text-align: center;
+        }
+    }
+</style>
+
+@code {
+    private string searchQuery = "";
+    private string selectedSize = "24";
+    private string activeCategory = "Interface";
+    private string copiedIcon = "";
+    private System.Threading.Timer? toastTimer;
+
+    private class IconCategory
+    {
+        public string Name { get; set; } = "";
+        public string Class { get; set; } = "";
+        public List<string> Icons { get; set; } = new();
+    }
+
+    private List<IconCategory> categories = new();
+    private List<IconCategory> filteredCategories => GetFilteredCategories();
+    
+    private int TotalIconCount => categories.Sum(c => c.Icons.Count);
+
+    protected override void OnInitialized()
+    {
+        categories = new List<IconCategory>
+        {
+            new() { Name = "Interface", Class = "Interface", Icons = new List<string> {
+                "Home", "Menu", "Sidebar", "Back", "Forward", "Up", "Down", "Close", "MoreVertical", 
+                "MoreHorizontal", "Breadcrumb", "Refresh", "Expand", "Collapse", "CaretDown", "CaretUp", 
+                "CaretLeft", "CaretRight", "NavigationArrow", "HomeOutline", "Dashboard", "GridView", 
+                "ListView", "MenuHamburger"
+            }},
+            new() { Name = "Actions", Class = "Actions", Icons = new List<string> {
+                "Add", "PlusCircle", "Remove", "MinusCircle", "Edit", "Pencil", "Trash", "DeleteForever", 
+                "Save", "Download", "Upload", "Copy", "Paste", "Cut", "Duplicate", "Rename", "Archive", 
+                "Import", "Export", "Move", "Pin", "Unpin", "Favorite", "StarOutline"
+            }},
+            new() { Name = "Content", Class = "Content", Icons = new List<string> {
+                "Bold", "Italic", "Underline", "Strikethrough", "AlignLeft", "AlignCenter", "AlignRight", 
+                "AlignJustify", "OrderedList", "UnorderedList", "IndentIncrease", "IndentDecrease", 
+                "CodeBlock", "Blockquote", "Link", "Unlink", "Image", "Video", "Table", "Formula", 
+                "Spellcheck", "Translate"
+            }},
+            new() { Name = "Communication", Class = "Communication", Icons = new List<string> {
+                "Chat", "ChatBubble", "Comment", "CommentAdd", "Message", "Send", "Inbox", "Outbox", 
+                "Mail", "MailOpen", "MailRead", "Phone", "Call", "VideoCall", "Megaphone", "Announcement", 
+                "Mention", "Reply", "ReplyAll", "Forward", "Share", "Broadcast", "Rss"
+            }},
+            new() { Name = "Media", Class = "Media", Icons = new List<string> {
+                "Play", "Pause", "Stop", "Record", "Rewind", "FastForward", "Previous", "Next", "VolumeOff", 
+                "VolumeLow", "VolumeHigh", "Mute", "Speaker", "Playlist", "Shuffle", "Loop", "Picture", 
+                "Image", "Gallery", "Camera", "Video", "Subtitles", "Streaming", "Podcast"
+            }},
+            new() { Name = "System", Class = "System", Icons = new List<string> {
+                "Info", "InfoCircle", "Success", "CheckCircle", "Error", "XCircle", "Warning", "Alert", 
+                "Bell", "BellOff", "NotificationDot", "Badge", "Toast", "ToastClose", "Unread", "Read"
+            }},
+            new() { Name = "Security", Class = "Security", Icons = new List<string> {
+                "Lock", "Unlock", "Key", "Shield", "ShieldCheck", "ShieldAlert", "Fingerprint", "FaceId", 
+                "Eye", "EyeOff", "ShieldLock", "SecurePayment", "Certificate", "Ssl", "TwoFactor", "Token"
+            }},
+            new() { Name = "Users", Class = "Users", Icons = new List<string> {
+                "User", "UserCircle", "UserOutline", "UserAdd", "UserRemove", "Users", "Group", "Team", 
+                "Avatar", "Profile", "IdBadge", "UserCheck", "UserTimes", "UserShield", "PresenceOnline", 
+                "PresenceOffline"
+            }},
+            new() { Name = "Commerce", Class = "Commerce", Icons = new List<string> {
+                "Cart", "CartPlus", "CartMinus", "Bag", "Store", "Storefront", "Tag", "Sale", "PriceTag", 
+                "Wallet", "CreditCard", "Bank", "Coin", "MoneyBill", "Invoice", "Receipt", "Transaction", 
+                "Refund", "Gift", "Coupon"
+            }},
+            new() { Name = "Time", Class = "Time", Icons = new List<string> {
+                "Calendar", "CalendarCheck", "CalendarAdd", "DateRange", "Event", "Clock", "Alarm", "Timer", 
+                "Stopwatch", "Hourglass", "Recurring", "Schedule", "Deadline", "Reminder"
+            }},
+            new() { Name = "Files", Class = "Files", Icons = new List<string> {
+                "File", "FileOutline", "FileAdd", "FileRemove", "FileDownload", "FileUpload", "FileZip", 
+                "FileText", "FileCode", "Folder", "FolderOpen", "FolderAdd", "FolderLock", "FolderShared", 
+                "DriveCloud", "RecentFiles", "TrashFile", "FilePdf", "FileDoc", "FileXls", "FileCsv", 
+                "FileImage", "FileVideo", "FileAudio"
+            }},
+            new() { Name = "Data", Class = "Data", Icons = new List<string> {
+                "ChartLine", "ChartArea", "ChartBar", "ChartPie", "ChartDonut", "ScatterPlot", "Histogram", 
+                "TrendUp", "TrendDown", "Aggregate", "Table", "Pivot", "Dashboard", "Metrics", "Datapoint", 
+                "Heatmap", "Funnel", "Query", "Database", "Dataset", "ConnectData", "ExportData", "ImportData"
+            }},
+            new() { Name = "Devices", Class = "Devices", Icons = new List<string> {
+                "Computer", "Laptop", "Monitor", "Tablet", "Phone", "Smartwatch", "Headphone", "Keyboard", 
+                "Mouse", "Printer", "Server", "Router", "Cloud", "CloudUpload", "CloudDownload", "Network", 
+                "Wifi", "Bluetooth", "Usb", "Lan", "Hotspot"
+            }},
+            new() { Name = "Development", Class = "Development", Icons = new List<string> {
+                "Code", "CodeBranch", "Terminal", "CommandLine", "Bug", "BugFixed", "Commit", "GitBranch", 
+                "Merge", "PullRequest", "Deploy", "Package", "Build", "Pipeline", "Api", "Endpoint", 
+                "Webhook", "Container", "Docker", "Kubernetes", "Serverless", "Schema"
+            }},
+            new() { Name = "Admin", Class = "Admin", Icons = new List<string> {
+                "Settings", "Cog", "SettingsAdvanced", "Admin", "Sudo", "Logs", "Monitor", "EyeMonitor", 
+                "Audit", "Backup", "Restore", "Snapshot", "ScheduleBackup", "Escalate", "Root", "Permissions", 
+                "Roles"
+            }},
+            new() { Name = "Weather", Class = "Weather", Icons = new List<string> {
+                "Sun", "Moon", "Cloud", "CloudSun", "CloudMoon", "Rain", "Thunderstorm", "Snowflake", 
+                "Wind", "Fog", "Drizzle", "Tornado", "Umbrella", "Humidity", "Temperature", "Leaf", "Tree", 
+                "Fire", "WaterDrop", "Mountain"
+            }},
+            new() { Name = "Travel", Class = "Travel", Icons = new List<string> {
+                "Map", "MapPin", "MapMarker", "Location", "LocationOutline", "Directions", "Compass", 
+                "Navigation", "Route", "Car", "Taxi", "Bus", "Train", "Subway", "Bike", "Scooter", "Plane", 
+                "Ship", "Ferry", "Parking", "GasStation", "TrafficLight"
+            }},
+            new() { Name = "Health", Class = "Health", Icons = new List<string> {
+                "Heart", "HeartPulse", "HeartBroken", "Hospital", "Clinic", "Cross", "Ambulance", "Doctor", 
+                "Nurse", "Pill", "Capsule", "Syringe", "Bandage", "Stethoscope", "Dna", "TestTube", "Lab", 
+                "FirstAid", "HealthRecord"
+            }},
+            new() { Name = "Food", Class = "Food", Icons = new List<string> {
+                "Restaurant", "ForkKnife", "CupCoffee", "Mug", "Beer", "Wine", "Bottle", "Pizza", "Burger", 
+                "IceCream", "Cake", "Apple", "GroceryBag", "Menu", "ChefHat", "Takeaway", "Delivery"
+            }},
+            new() { Name = "Sports", Class = "Sports", Icons = new List<string> {
+                "Trophy", "Medal", "Dumbbell", "Running", "Cycling", "Football", "Basketball", "Tennis", 
+                "Boxing", "Whistle", "Scoreboard", "Yoga", "Fitness", "RouteRun", "StopwatchSport"
+            }},
+            new() { Name = "Education", Class = "Education", Icons = new List<string> {
+                "Book", "Books", "GraduationCap", "School", "Chalkboard", "Teacher", "Microscope", "Flask", 
+                "Atom", "Telescope", "Research", "Thesis", "Certificate", "Library", "Lecture"
+            }},
+            new() { Name = "Legal", Class = "Legal", Icons = new List<string> {
+                "Document", "Contract", "Signature", "Stamp", "Gavel", "Scales", "Legal", "Notary", 
+                "Clipboard", "Checklist", "Policy", "Terms", "PrivacyPolicy", "Compliance", "License", 
+                "Certificate", "Nda"
+            }},
+            new() { Name = "Brands", Class = "Brands", Icons = new List<string> {
+                "BrandApple", "BrandGoogle", "BrandMicrosoft", "BrandGithub", "BrandGitlab", "BrandBitbucket", 
+                "BrandAmazon", "BrandAws", "BrandAzure", "BrandFacebook", "BrandInstagram", "BrandX", 
+                "BrandTwitter", "BrandLinkedin", "BrandYoutube", "BrandDiscord", "BrandSlack", "BrandTiktok", 
+                "BrandReddit", "BrandNpm", "BrandDocker"
+            }}
+        };
+
+        activeCategory = categories.FirstOrDefault()?.Name ?? "Interface";
+    }
+
+    private List<IconCategory> GetFilteredCategories()
+    {
+        if (string.IsNullOrWhiteSpace(searchQuery))
+            return categories;
+
+        var query = searchQuery.ToLower();
+        return categories
+            .Select(cat => new IconCategory
+            {
+                Name = cat.Name,
+                Class = cat.Class,
+                Icons = cat.Icons.Where(i => i.ToLower().Contains(query)).ToList()
+            })
+            .Where(cat => cat.Icons.Any())
+            .ToList();
+    }
+
+    private string GetIconSvg(string category, string iconName)
+    {
+        var size = int.Parse(selectedSize);
+        
+        try
+        {
+            return category switch
+            {
+                "Interface" => typeof(WfIcons.Interface).GetMethod(iconName)?.Invoke(null, new object[] { null, size }) as string ?? "",
+                "Actions" => typeof(WfIcons.Actions).GetMethod(iconName)?.Invoke(null, new object[] { null, size }) as string ?? "",
+                "Content" => typeof(WfIcons.Content).GetMethod(iconName)?.Invoke(null, new object[] { null, size }) as string ?? "",
+                "Communication" => typeof(WfIcons.Communication).GetMethod(iconName)?.Invoke(null, new object[] { null, size }) as string ?? "",
+                "Media" => typeof(WfIcons.Media).GetMethod(iconName)?.Invoke(null, new object[] { null, size }) as string ?? "",
+                "System" => typeof(WfIcons.System).GetMethod(iconName)?.Invoke(null, new object[] { null, size }) as string ?? "",
+                "Security" => typeof(WfIcons.Security).GetMethod(iconName)?.Invoke(null, new object[] { null, size }) as string ?? "",
+                "Users" => typeof(WfIcons.Users).GetMethod(iconName)?.Invoke(null, new object[] { null, size }) as string ?? "",
+                "Commerce" => typeof(WfIcons.Commerce).GetMethod(iconName)?.Invoke(null, new object[] { null, size }) as string ?? "",
+                "Time" => typeof(WfIcons.Time).GetMethod(iconName)?.Invoke(null, new object[] { null, size }) as string ?? "",
+                "Files" => typeof(WfIcons.Files).GetMethod(iconName)?.Invoke(null, new object[] { null, size }) as string ?? "",
+                "Data" => typeof(WfIcons.Data).GetMethod(iconName)?.Invoke(null, new object[] { null, size }) as string ?? "",
+                "Devices" => typeof(WfIcons.Devices).GetMethod(iconName)?.Invoke(null, new object[] { null, size }) as string ?? "",
+                "Development" => typeof(WfIcons.Development).GetMethod(iconName)?.Invoke(null, new object[] { null, size }) as string ?? "",
+                "Admin" => typeof(WfIcons.Admin).GetMethod(iconName)?.Invoke(null, new object[] { null, size }) as string ?? "",
+                "Weather" => typeof(WfIcons.Weather).GetMethod(iconName)?.Invoke(null, new object[] { null, size }) as string ?? "",
+                "Travel" => typeof(WfIcons.Travel).GetMethod(iconName)?.Invoke(null, new object[] { null, size }) as string ?? "",
+                "Health" => typeof(WfIcons.Health).GetMethod(iconName)?.Invoke(null, new object[] { null, size }) as string ?? "",
+                "Food" => typeof(WfIcons.Food).GetMethod(iconName)?.Invoke(null, new object[] { null, size }) as string ?? "",
+                "Sports" => typeof(WfIcons.Sports).GetMethod(iconName)?.Invoke(null, new object[] { null, size }) as string ?? "",
+                "Education" => typeof(WfIcons.Education).GetMethod(iconName)?.Invoke(null, new object[] { null, size }) as string ?? "",
+                "Legal" => typeof(WfIcons.Legal).GetMethod(iconName)?.Invoke(null, new object[] { null, size }) as string ?? "",
+                "Brands" => typeof(WfIcons.Brands).GetMethod(iconName)?.Invoke(null, new object[] { null, size }) as string ?? "",
+                _ => ""
+            };
+        }
+        catch
+        {
+            return "";
+        }
+    }
+
+    private void OnSearchChanged(string value)
+    {
+        searchQuery = value;
+        StateHasChanged();
+    }
+
+    private void OnSizeChanged(string value)
+    {
+        selectedSize = value;
+        StateHasChanged();
+    }
+
+    private void CopyIconName(string category, string iconName)
+    {
+        copiedIcon = $"WfIcons.{category}.{iconName}()";
+        StateHasChanged();
+
+        toastTimer?.Dispose();
+        toastTimer = new System.Threading.Timer(_ =>
+        {
+            copiedIcon = "";
+            InvokeAsync(StateHasChanged);
+        }, null, 3000, System.Threading.Timeout.Infinite);
+    }
+
+    public void Dispose()
+    {
+        toastTimer?.Dispose();
+    }
+}

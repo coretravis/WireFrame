@@ -1,0 +1,108 @@
+@inherits BaseComponent
+
+<div class="@CssClass" @attributes="FilteredAttributes">
+    @if (HeaderContent != null || !string.IsNullOrEmpty(Title))
+    {
+        <div class="card-header @GetHeaderClass()">
+            @if (HeaderContent != null)
+            {
+                @HeaderContent
+            }
+            else if (!string.IsNullOrEmpty(Title))
+            {
+                <h3 class="card-title">@Title</h3>
+                @if (!string.IsNullOrEmpty(Subtitle))
+                {
+                    <div class="card-subtitle">@Subtitle</div>
+                }
+            }
+        </div>
+    }
+
+    @if (Icon != null)
+    {
+        <div class="card-body">
+            <div class="@GetIconClass()">
+                <span>@Icon</span>
+            </div>
+            @ChildContent
+        </div>
+    }
+    else
+    {
+        <div class="card-body">
+            @ChildContent
+        </div>
+    }
+
+    @if (FooterContent != null)
+    {
+        <div class="card-footer">
+            @FooterContent
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public RenderFragment? HeaderContent { get; set; }
+    [Parameter] public RenderFragment? FooterContent { get; set; }
+    [Parameter] public string? Title { get; set; }
+    [Parameter] public string? Subtitle { get; set; }
+    [Parameter] public string? Icon { get; set; }
+    [Parameter] public CardVariant Variant { get; set; } = CardVariant.Default;
+    [Parameter] public bool Accent { get; set; }
+    [Parameter] public AccentColor AccentColorType { get; set; } = AccentColor.Primary;
+    [Parameter] public bool Clickable { get; set; }
+    [Parameter] public bool Horizontal { get; set; }
+    
+    protected override string GetCssClass()
+    {
+        var classes = new List<string> { "card" };
+
+        if (Accent)
+        {
+            classes.Add(AccentColorType switch
+            {
+                AccentColor.Primary => "card-accent",
+                AccentColor.Success => "card-accent-green",
+                AccentColor.Warning => "card-accent-orange",
+                AccentColor.Error => "card-accent-red",
+                _ => "card-accent"
+            });
+        }
+
+        if (Clickable) classes.Add("card-clickable");
+        if (Horizontal) classes.Add("card-horizontal");
+
+        return string.Join(" ", classes);
+    }
+
+    private string GetHeaderClass()
+    {
+        return Variant switch
+        {
+            CardVariant.Primary => "card-header-primary",
+            CardVariant.Success => "card-header-success",
+            CardVariant.Warning => "card-header-warning",
+            CardVariant.Error => "card-header-error",
+            _ => ""
+        };
+    }
+
+    private string GetIconClass()
+    {
+        var baseClass = "card-icon";
+        return Variant switch
+        {
+            CardVariant.Primary => $"{baseClass} card-icon-primary",
+            CardVariant.Success => $"{baseClass} card-icon-success",
+            CardVariant.Warning => $"{baseClass} card-icon-warning",
+            CardVariant.Error => $"{baseClass} card-icon-error",
+            _ => baseClass
+        };
+    }
+
+    public enum CardVariant { Default, Primary, Success, Warning, Error }
+    public enum AccentColor { Primary, Success, Warning, Error }
+}

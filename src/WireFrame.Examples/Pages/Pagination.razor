@@ -1,0 +1,320 @@
+@page "/components/pagination"
+
+<PageTitle>Pagination - WireFrameUI</PageTitle>
+
+<h1>Pagination</h1>
+<p>Page navigation component for paginated content with customizable display options.</p>
+
+<WfDivider />
+
+<WfContainer>
+    <div class="mb-xl">
+        <h2>Basic Pagination</h2>
+        <div class="example-box">
+            <WfPagination CurrentPage="currentPage1" 
+                          TotalPages="10" 
+                          OnPageChanged="@((page) => currentPage1 = page)" />
+            <p class="mt-md">Current Page: @currentPage1 of 10</p>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfPagination CurrentPage="currentPage" 
+              TotalPages="10" 
+              OnPageChange="HandlePageChange" /&gt;
+
+@@code {
+    private int currentPage = 1;
+    
+    private void HandlePageChange(int page)
+    {
+        currentPage = page;
+    }
+}</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Large Dataset</h2>
+        <div class="example-box">
+            <WfPagination CurrentPage="currentPage2" 
+                          TotalPages="100" 
+                          OnPageChanged="@((page) => currentPage2 = page)" />
+            <p class="mt-md">Current Page: @currentPage2 of 100</p>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfPagination CurrentPage="currentPage" 
+              TotalPages="100" 
+              OnPageChange="HandlePageChange" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Small Dataset</h2>
+        <div class="example-box">
+            <WfPagination CurrentPage="currentPage3" 
+                          TotalPages="5" 
+                          OnPageChanged="@((page) => currentPage3 = page)" />
+            <p class="mt-md">Current Page: @currentPage3 of 5</p>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfPagination CurrentPage="currentPage" 
+              TotalPages="5" 
+              OnPageChange="HandlePageChange" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>With Page Size Selector</h2>
+        <div class="example-box">
+            <div style="display: flex; align-items: center; gap: var(--spacing-md); flex-wrap: wrap;">
+                <WfPagination CurrentPage="currentPage4" 
+                              TotalPages="@totalPages" 
+                              OnPageChanged="@((page) => currentPage4 = page)" />
+                <div style="display: flex; align-items: center; gap: var(--spacing-sm);">
+                    <label>Items per page:</label>
+                    <WfSelect @bind-Value="pageSize" OnChange="HandlePageSizeChange">
+                        <option value="10">10</option>
+                        <option value="25">25</option>
+                        <option value="50">50</option>
+                        <option value="100">100</option>
+                    </WfSelect>
+                </div>
+            </div>
+            <p class="mt-md">
+                Showing @((currentPage4 - 1) * int.Parse(pageSize) + 1) - 
+                @Math.Min(currentPage4 * int.Parse(pageSize), totalItems) of @totalItems items
+            </p>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfPagination CurrentPage="currentPage" 
+              TotalPages="@@totalPages" 
+              OnPageChange="HandlePageChange" /&gt;
+
+&lt;WfSelect @@bind-Value="pageSize" OnChange="HandlePageSizeChange"&gt;
+    &lt;option value="10"&gt;10&lt;/option&gt;
+    &lt;option value="25"&gt;25&lt;/option&gt;
+    &lt;option value="50"&gt;50&lt;/option&gt;
+&lt;/WfSelect&gt;
+
+@@code {
+    private int currentPage = 1;
+    private string pageSize = "25";
+    private int totalItems = 500;
+    private int totalPages => (int)Math.Ceiling(totalItems / (double)int.Parse(pageSize));
+    
+    private void HandlePageSizeChange()
+    {
+        currentPage = 1;
+    }
+}</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>With Item Count Display</h2>
+        <div class="example-box">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--spacing-md);">
+                <div>
+                    <p>Showing items @((currentPage5 - 1) * 20 + 1) - @(Math.Min(currentPage5 * 20, 234)) of 234</p>
+                </div>
+                <WfPagination CurrentPage="currentPage5" 
+                              TotalPages="12" 
+                              OnPageChanged="@((page) => currentPage5 = page)" />
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>&lt;div style="display: flex; justify-content: space-between;"&gt;
+    &lt;p&gt;Showing items 1-20 of 234&lt;/p&gt;
+    &lt;WfPagination CurrentPage="currentPage" 
+                  TotalPages="12" 
+                  OnPageChange="HandlePageChange" /&gt;
+&lt;/div&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Table Pagination</h2>
+        <div class="example-box">
+            <WfTable>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var user in GetCurrentPageUsers())
+                    {
+                        <tr>
+                            <td>@user.Id</td>
+                            <td>@user.Name</td>
+                            <td>@user.Email</td>
+                            <td><WfBadge Variant="WfBadge.BadgeVariant.Success">@user.Status</WfBadge></td>
+                        </tr>
+                    }
+                </tbody>
+            </WfTable>
+            <div class="mt-md" style="display: flex; justify-content: center;">
+                <WfPagination CurrentPage="currentPage6" 
+                              TotalPages="@((int)Math.Ceiling(users.Count / 5.0))" 
+                              OnPageChanged="@((page) => currentPage6 = page)" />
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfTable&gt;
+    &lt;!-- Table content --&gt;
+&lt;/WfTable&gt;
+
+&lt;WfPagination CurrentPage="currentPage" 
+              TotalPages="@@totalPages" 
+              OnPageChange="HandlePageChange" /&gt;
+
+@@code {
+    private List&lt;User&gt; GetCurrentPageUsers()
+    {
+        return users
+            .Skip((currentPage - 1) * pageSize)
+            .Take(pageSize)
+            .ToList();
+    }
+}</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>First and Last Page Navigation</h2>
+        <div class="example-box">
+            <div style="display: flex; gap: var(--spacing-sm); align-items: center; flex-wrap: wrap;">
+                <WfButton Size="WfButton.ButtonSize.Small" 
+                          Disabled="@(currentPage7 == 1)"
+                          OnClick="@(() => currentPage7 = 1)">
+                    First
+                </WfButton>
+                <WfPagination CurrentPage="currentPage7" 
+                              TotalPages="20" 
+                              OnPageChanged="@((page) => currentPage7 = page)" />
+                <WfButton Size="WfButton.ButtonSize.Small" 
+                          Disabled="@(currentPage7 == 20)"
+                          OnClick="@(() => currentPage7 = 20)">
+                    Last
+                </WfButton>
+            </div>
+            <p class="mt-md">Current Page: @currentPage7 of 20</p>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfButton Disabled="@@(currentPage == 1)"
+          OnClick="@@(() =&gt; currentPage = 1)"&gt;
+    First
+&lt;/WfButton&gt;
+
+&lt;WfPagination CurrentPage="currentPage" 
+              TotalPages="20" 
+              OnPageChange="HandlePageChange" /&gt;
+
+&lt;WfButton Disabled="@@(currentPage == 20)"
+          OnClick="@@(() =&gt; currentPage = 20)"&gt;
+    Last
+&lt;/WfButton&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Search Results Pagination</h2>
+        <div class="example-box">
+            <WfCard>
+                <div style="margin-bottom: var(--spacing-md);">
+                    <WfInput Placeholder="Search..." Icon="🔍" />
+                </div>
+                <p>Found 247 results</p>
+                <div style="margin-top: var(--spacing-md);">
+                    <WfPagination CurrentPage="currentPage8" 
+                                  TotalPages="25" 
+                                  OnPageChanged="@((page) => currentPage8 = page)" />
+                </div>
+            </WfCard>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfCard&gt;
+    &lt;WfInput Placeholder="Search..." /&gt;
+    &lt;p&gt;Found 247 results&lt;/p&gt;
+    &lt;WfPagination CurrentPage="currentPage" 
+                  TotalPages="25" 
+                  OnPageChange="HandlePageChange" /&gt;
+&lt;/WfCard&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Parameters</h2>
+        
+        <WfCard Title="WfPagination">
+            <ul>
+                <li><code>CurrentPage</code> (int) - Current active page (1-based)</li>
+                <li><code>TotalPages</code> (int) - Total number of pages</li>
+                <li><code>MaxDisplayedPages</code> (int) - Maximum page buttons to display (default: 7)</li>
+                <li><code>ShowFirstLast</code> (bool) - Show first/last page buttons (default: false)</li>
+                <li><code>ShowPreviousNext</code> (bool) - Show previous/next buttons (default: true)</li>
+                <li><code>OnPageChange</code> (EventCallback&lt;int&gt;) - Event fired when page changes</li>
+                <li><code>AdditionalAttributes</code> - Pass-through attributes</li>
+            </ul>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Best Practices</h2>
+        <WfCard>
+            <ul>
+                <li>Always display total items or page range for context</li>
+                <li>Place pagination at the bottom of content</li>
+                <li>For long lists, consider adding pagination at both top and bottom</li>
+                <li>Provide page size options for user control</li>
+                <li>Disable navigation buttons at boundaries (first/last page)</li>
+                <li>Consider infinite scroll or "Load More" for mobile experiences</li>
+                <li>Maintain user's position when navigating back</li>
+                <li>Show loading state when fetching new page data</li>
+            </ul>
+        </WfCard>
+    </div>
+</WfContainer>
+
+@code {
+    private int currentPage1 = 1;
+    private int currentPage2 = 50;
+    private int currentPage3 = 3;
+    private int currentPage4 = 1;
+    private int currentPage5 = 1;
+    private int currentPage6 = 1;
+    private int currentPage7 = 10;
+    private int currentPage8 = 1;
+
+    private string pageSize = "25";
+    private int totalItems = 500;
+    private int totalPages => (int)Math.Ceiling(totalItems / (double)int.Parse(pageSize));
+
+    private void HandlePageSizeChange()
+    {
+        currentPage4 = 1;
+    }
+
+    private List<UserModel> users = new()
+    {
+        new(1, "John Doe", "john@example.com", "Active"),
+        new(2, "Jane Smith", "jane@example.com", "Active"),
+        new(3, "Bob Johnson", "bob@example.com", "Active"),
+        new(4, "Alice Brown", "alice@example.com", "Active"),
+        new(5, "Charlie Davis", "charlie@example.com", "Active"),
+        new(6, "Eva Wilson", "eva@example.com", "Active"),
+        new(7, "Frank Miller", "frank@example.com", "Active"),
+        new(8, "Grace Lee", "grace@example.com", "Active"),
+        new(9, "Henry Taylor", "henry@example.com", "Active"),
+        new(10, "Iris Anderson", "iris@example.com", "Active"),
+    };
+
+    private List<UserModel> GetCurrentPageUsers()
+    {
+        return users.Skip((currentPage6 - 1) * 5).Take(5).ToList();
+    }
+
+    public record UserModel(int Id, string Name, string Email, string Status);
+}

@@ -1,0 +1,293 @@
+@page "/components/forms"
+@using static WireFrame.UI.Forms.WfSelect<string>
+
+
+<PageTitle>Forms - WireFrameUI</PageTitle>
+
+<h1>Form Components</h1>
+<p>Form controls with two-way binding support.</p>
+
+<WfDivider />
+
+<WfContainer>
+    <div class="mb-xl">
+        <h2>Input</h2>
+        <div class="example-box">
+            <WfRow Gap="WfRow.GapSize.Medium">
+                <WfColumn Md="6">
+                    <WfInput Label="Full Name" Placeholder="Enter your name" @bind-Value="formData.Name" Required="true" />
+                </WfColumn>
+                <WfColumn Md="6">
+                    <WfInput Label="Email" Type="email" Placeholder="you@example.com" @bind-Value="formData.Email" />
+                </WfColumn>
+            </WfRow>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfInput Label="Full Name" 
+         Placeholder="Enter your name" 
+         @@bind-Value="formData.Name" 
+         Required="true" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Input Sizes & States</h2>
+        <div class="example-box">
+            <WfRow Gap="WfRow.GapSize.Small">
+                <WfColumn Span="12">
+                    <WfInput Label="Small Input" Size="WfInput.InputSize.Small" Placeholder="Small size" />
+                </WfColumn>
+                <WfColumn Span="12">
+                    <WfInput Label="Medium Input" Size="WfInput.InputSize.Medium" Placeholder="Medium size (default)" />
+                </WfColumn>
+                <WfColumn Span="12">
+                    <WfInput Label="Large Input" Size="WfInput.InputSize.Large" Placeholder="Large size" />
+                </WfColumn>
+                <WfColumn Span="12">
+                    <WfInput Label="Valid Input" State="WfInput.ValidationState.Valid" Value="valid@example.com" HelpText="Looks good!" />
+                </WfColumn>
+                <WfColumn Span="12">
+                    <WfInput Label="Invalid Input" State="WfInput.ValidationState.Invalid" Value="invalid" ErrorMessage="Please enter a valid email" />
+                </WfColumn>
+            </WfRow>
+        </div>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Textarea</h2>
+        <div class="example-box">
+            <WfTextarea Label="Message" Placeholder="Enter your message..." @bind-Value="formData.Message" Rows="4" />
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfTextarea Label="Message" 
+            Placeholder="Enter your message..." 
+            @@bind-Value="formData.Message" 
+            Rows="4" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Select</h2>
+        <div class="example-box">
+            <WfRow Gap="WfRow.GapSize.Medium">
+                <WfColumn Md="6">
+                    <WfSelect Label="Country" @bind-Value="formData.Country">
+                        <option value="">Select a country</option>
+                        <option value="us">United States</option>
+                        <option value="uk">United Kingdom</option>
+                        <option value="ca">Canada</option>
+                        <option value="au">Australia</option>
+                    </WfSelect>
+                </WfColumn>
+                <WfColumn Md="6">
+                    <WfSelect Label="Category" Size="SelectSize.Large">
+                        <option>Technology</option>
+                        <option>Business</option>
+                        <option>Design</option>
+                    </WfSelect>
+                </WfColumn>
+            </WfRow>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfSelect Label="Country" @@bind-Value="formData.Country"&gt;
+    &lt;option value=""&gt;Select a country&lt;/option&gt;
+    &lt;option value="us"&gt;United States&lt;/option&gt;
+    &lt;option value="uk"&gt;United Kingdom&lt;/option&gt;
+&lt;/WfSelect&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Checkbox</h2>
+        <div class="example-box">
+            <WfCheckbox Label="I agree to the terms and conditions" @bind-Checked="formData.AgreeToTerms" />
+            <WfCheckbox Label="Subscribe to newsletter" @bind-Checked="formData.Subscribe" />
+            <WfCheckbox Label="Disabled checkbox" Disabled="true" />
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfCheckbox Label="I agree to terms" 
+            @@bind-Checked="formData.AgreeToTerms" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Radio</h2>
+        <div class="example-box">
+            <WfRadio Label="Option 1" Name="options" Value="1" @bind-SelectedValue="formData.RadioValue" />
+            <WfRadio Label="Option 2" Name="options" Value="2" @bind-SelectedValue="formData.RadioValue" />
+            <WfRadio Label="Option 3" Name="options" Value="3" @bind-SelectedValue="formData.RadioValue" />
+            <p class="mt-md">Selected: @formData.RadioValue</p>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfRadio Label="Option 1" Name="options" Value="1" 
+         @@bind-SelectedValue="selectedValue" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Switch</h2>
+        <div class="example-box">
+            <WfSwitch Label="Enable notifications" @bind-Checked="formData.NotificationsEnabled" />
+            <WfSwitch Label="Dark mode" @bind-Checked="formData.DarkMode" Size="WfSwitch.SwitchSize.Large" />
+            <p class="mt-md">Notifications: @(formData.NotificationsEnabled ? "On" : "Off")</p>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfSwitch Label="Enable notifications" 
+          @@bind-Checked="isEnabled" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Range</h2>
+        <div class="example-box">
+            <WfRange Label="Volume" @bind-Value="formData.Volume" Min="0" Max="100" />
+            <p>Current value: @formData.Volume</p>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfRange Label="Volume" 
+         @@bind-Value="volume" 
+         Min="0" 
+         Max="100" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Input Group</h2>
+        <div class="example-box">
+            <WfInputGroup Prepend="$">
+                <WfInput Placeholder="Amount" />
+            </WfInputGroup>
+            <div class="mt-md">
+                <WfInputGroup Append=".00">
+                    <WfInput Placeholder="Price" />
+                </WfInputGroup>
+            </div>
+            <div class="mt-md">
+                <WfInputGroup Prepend="https://" Append=".com">
+                    <WfInput Placeholder="website" />
+                </WfInputGroup>
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfInputGroup Prepend="$"&gt;
+    &lt;WfInput Placeholder="Amount" /&gt;
+&lt;/WfInputGroup&gt;
+
+&lt;WfInputGroup Prepend="https://" Append=".com"&gt;
+    &lt;WfInput Placeholder="website" /&gt;
+&lt;/WfInputGroup&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Complete Form Example</h2>
+        <WfCard Title="Registration Form" Accent="true">
+            <WfRow Gap="WfRow.GapSize.Medium">
+                <WfColumn Span="12">
+                    <WfInput Label="Full Name" @bind-Value="formData.Name" Required="true" />
+                </WfColumn>
+                <WfColumn Md="6">
+                    <WfInput Label="Email" Type="email" @bind-Value="formData.Email" />
+                </WfColumn>
+                <WfColumn Md="6">
+                    <WfInput Label="Phone" Type="tel" Placeholder="+1 (555) 000-0000" />
+                </WfColumn>
+                <WfColumn Span="12">
+                    <WfSelect Label="Country" @bind-Value="formData.Country">
+                        <option value="">Select a country</option>
+                        <option value="us">United States</option>
+                        <option value="uk">United Kingdom</option>
+                        <option value="ca">Canada</option>
+                    </WfSelect>
+                </WfColumn>
+                <WfColumn Span="12">
+                    <WfTextarea Label="Bio" Placeholder="Tell us about yourself..." @bind-Value="formData.Message" Rows="4" />
+                </WfColumn>
+                <WfColumn Span="12">
+                    <WfCheckbox Label="I agree to the terms and conditions" @bind-Checked="formData.AgreeToTerms" />
+                </WfColumn>
+                <WfColumn Span="12">
+                    <WfButton Variant="WfButton.ButtonVariant.Primary" Filled="true" Type="submit">
+                        Submit
+                    </WfButton>
+                </WfColumn>
+            </WfRow>
+        </WfCard>
+
+        <!-- Section: Rich Text Editor -->
+        <WfCard Title="Rich Text Editor" Subtitle="Full-featured text editing with toolbar" style="margin-bottom: 2rem;">
+            <WfRichTextEditor @bind-Content="editorContent"
+                              Height="WfRichTextEditor.EditorHeight.Medium"
+                              ShowToolbar="true"
+                              ShowCharCount="true"
+                              Placeholder="Start typing your content here..." />
+
+            <div style="margin-top: 1rem; padding: 1rem; background: var(--color-bg-secondary); border: 1px solid var(--color-border-primary);">
+                <strong>Preview:</strong>
+                <div>@((MarkupString)editorContent)</div>
+            </div>
+        </WfCard>
+
+
+        <WfCard Title="Form Layout with Grid" Subtitle="Using the grid system for form controls" Accent="true" style="margin-bottom: 2rem;">
+            <WfRow Gap="WfRow.GapSize.None">
+                <WfColumn Xs="12" Md="6">
+                    <WfInput Label="First Name" Placeholder="Enter first name" />
+                </WfColumn>
+                <WfColumn Xs="12" Md="6">
+                    <WfInput Label="Last Name" Placeholder="Enter last name" />
+                </WfColumn>
+            </WfRow>
+
+            <WfRow Gap="WfRow.GapSize.Medium">
+                <WfColumn Span="12">
+                    <WfInput Label="Email Address" Placeholder="Enter email" Type="email" />
+                </WfColumn>
+            </WfRow>
+
+            <WfRow Gap="WfRow.GapSize.Medium">
+                <WfColumn Xs="12" Md="6">
+
+                </WfColumn>
+                <WfColumn Xs="12" Md="6">
+                    <WfInput Label="Phone Number" Placeholder="Enter phone" Type="tel" />
+                </WfColumn>
+            </WfRow>
+
+            <WfRow Gap="WfRow.GapSize.Medium">
+                <WfColumn Span="12">
+                    <WfTextarea Label="Message" Placeholder="Enter your message" Rows="4" />
+                </WfColumn>
+            </WfRow>
+
+            <WfRow Gap="WfRow.GapSize.Medium">
+                <WfColumn Span="12">
+                    <div style="display: flex; gap: 1rem;">
+                        <WfButton Variant="WfButton.ButtonVariant.Primary" Filled="true">Submit</WfButton>
+                        <WfButton Variant="WfButton.ButtonVariant.Default">Cancel</WfButton>
+                    </div>
+                </WfColumn>
+            </WfRow>
+        </WfCard>
+
+    </div>
+</WfContainer>
+
+@code {
+    private FormData formData = new();
+    private string editorContent = "<p>Welcome to the <strong>Rich Text Editor</strong>!</p><p>You can format text, create lists, and more.</p>";
+
+    private class FormData
+    {
+        public string Name { get; set; } = "";
+        public string Email { get; set; } = "";
+        public string Message { get; set; } = "";
+        public string Country { get; set; } = "";
+        public bool AgreeToTerms { get; set; }
+        public bool Subscribe { get; set; }
+        public string RadioValue { get; set; } = "1";
+        public bool NotificationsEnabled { get; set; } = true;
+        public bool DarkMode { get; set; }
+        public int Volume { get; set; } = 50;
+    }
+}

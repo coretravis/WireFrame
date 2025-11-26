@@ -1,0 +1,23 @@
+@inherits BaseComponent
+<div class="@CssClass" @attributes="FilteredAttributes">
+    @ChildContent
+</div>
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public GridSize Size { get; set; } = GridSize.Medium;
+    [Parameter] public string? CustomGap { get; set; }
+
+    protected override string GetCssClass()
+    {
+        var classes = new List<string> { "thumbnail-grid" };
+
+        if (Size == GridSize.Small)
+            classes.Add("thumbnail-grid-sm");
+        else if (Size == GridSize.Large)
+            classes.Add("thumbnail-grid-lg");
+
+        return string.Join(" ", classes);
+    }
+
+    public enum GridSize { Small, Medium, Large }
+}

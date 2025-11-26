@@ -1,0 +1,328 @@
+@page "/components/tabs"
+<PageTitle>Tabs - WireFrameUI</PageTitle>
+<h1>Tabs</h1>
+<p>Tabbed navigation for content organization with responsive mobile support.</p>
+<WfDivider />
+
+<WfContainer>
+    <WfRow Gap="WfRow.GapSize.Large">
+        <WfColumn Span="12">
+            <WfCard Title="Tabs Component" Accent="true">
+                <p style="color: var(--color-text-secondary); margin-bottom: 1.5rem;">
+                    Demonstrating WfTabs component with WireFrame design patterns: flat design, 2px borders, selective accent colors, clean transitions, and mobile-optimized horizontal scrolling.
+                </p>
+            </WfCard>
+        </WfColumn>
+    </WfRow>
+
+    <WfRow Gap="WfRow.GapSize.Large">
+        <WfColumn Span="12">
+            <WfCard Title="Standard Tabs" Accent="true">
+                <WfTabs>
+                    <WfTabItem Title="Dashboard">
+                        <div class="pt-lg">
+                            <h4 style="margin-bottom: var(--spacing-md);">Dashboard Overview</h4>
+                            <WfRow Gap="WfRow.GapSize.Medium">
+                                <WfColumn Md="4">
+                                    <WfCard>
+                                        <h3 style="color: var(--color-accent-blue); margin-bottom: var(--spacing-sm);">1,234</h3>
+                                        <p style="color: var(--color-text-secondary); margin: 0;">Total Users</p>
+                                    </WfCard>
+                                </WfColumn>
+                                <WfColumn Md="4">
+                                    <WfCard>
+                                        <h3 style="color: var(--color-accent-green); margin-bottom: var(--spacing-sm);">$45.2K</h3>
+                                        <p style="color: var(--color-text-secondary); margin: 0;">Revenue</p>
+                                    </WfCard>
+                                </WfColumn>
+                                <WfColumn Md="4">
+                                    <WfCard>
+                                        <h3 style="color: var(--color-accent-orange); margin-bottom: var(--spacing-sm);">+23%</h3>
+                                        <p style="color: var(--color-text-secondary); margin: 0;">Growth</p>
+                                    </WfCard>
+                                </WfColumn>
+                            </WfRow>
+                        </div>
+                    </WfTabItem>
+                    
+                    <WfTabItem Title="Settings">
+                        <div class="pt-lg">
+                            <h4 style="margin-bottom: var(--spacing-md);">Account Settings</h4>
+                            <WfRow Gap="WfRow.GapSize.Medium">
+                                <WfColumn Span="12">
+                                    <WfInput Label="Username" Placeholder="Enter username" />
+                                </WfColumn>
+                                <WfColumn Span="12">
+                                    <WfInput Label="Email" Placeholder="Enter email" />
+                                </WfColumn>
+                                <WfColumn Span="12">
+                                    <WfButton Variant="WfButton.ButtonVariant.Primary" Filled="true">
+                                        Save Changes
+                                    </WfButton>
+                                </WfColumn>
+                            </WfRow>
+                        </div>
+                    </WfTabItem>
+                    
+                    <WfTabItem Title="Analytics">
+                        <div class="pt-lg">
+                            <h4 style="margin-bottom: var(--spacing-md);">Analytics Data</h4>
+                            <WfAlert Variant="WfAlert.AlertVariant.Info">
+                                Track your application metrics and performance indicators.
+                            </WfAlert>
+                            <p style="color: var(--color-text-secondary);">
+                                View detailed analytics charts and reports to understand your application's performance.
+                            </p>
+                        </div>
+                    </WfTabItem>
+                    
+                    <WfTabItem Title="Disabled" Disabled="true">
+                        <div class="pt-lg">
+                            <p>This tab is disabled and cannot be accessed.</p>
+                        </div>
+                    </WfTabItem>
+                </WfTabs>
+            </WfCard>
+        </WfColumn>
+    </WfRow>
+
+    <WfRow Gap="WfRow.GapSize.Large">
+        <WfColumn Span="12">
+            <WfCard Title="Mobile Horizontal Scrolling Tabs" Accent="true">
+                <WfAlert Variant="WfAlert.AlertVariant.Info">
+                    On mobile devices, tabs with many items will scroll horizontally. Try resizing your browser to see this behavior.
+                </WfAlert>
+                <WfTabs>
+                    <WfTabItem Title="Tab One">
+                        <div class="pt-lg">
+                            <p style="color: var(--color-text-secondary);">Content for tab one. On mobile, you can swipe left/right to see all tabs.</p>
+                        </div>
+                    </WfTabItem>
+                    <WfTabItem Title="Tab Two">
+                        <div class="pt-lg">
+                            <p style="color: var(--color-text-secondary);">Content for tab two.</p>
+                        </div>
+                    </WfTabItem>
+                    <WfTabItem Title="Tab Three">
+                        <div class="pt-lg">
+                            <p style="color: var(--color-text-secondary);">Content for tab three.</p>
+                        </div>
+                    </WfTabItem>
+                    <WfTabItem Title="Tab Four">
+                        <div class="pt-lg">
+                            <p style="color: var(--color-text-secondary);">Content for tab four.</p>
+                        </div>
+                    </WfTabItem>
+                    <WfTabItem Title="Tab Five">
+                        <div class="pt-lg">
+                            <p style="color: var(--color-text-secondary);">Content for tab five.</p>
+                        </div>
+                    </WfTabItem>
+                    <WfTabItem Title="Tab Six">
+                        <div class="pt-lg">
+                            <p style="color: var(--color-text-secondary);">Content for tab six.</p>
+                        </div>
+                    </WfTabItem>
+                    <WfTabItem Title="Tab Seven">
+                        <div class="pt-lg">
+                            <p style="color: var(--color-text-secondary);">Content for tab seven. All tabs remain horizontal on mobile!</p>
+                        </div>
+                    </WfTabItem>
+                </WfTabs>
+            </WfCard>
+        </WfColumn>
+    </WfRow>
+
+    <WfRow Gap="WfRow.GapSize.Large">
+        <WfColumn Span="12">
+            <WfCard Title="Pills Style" Accent="true">
+                <WfTabs Style="WfTabs.TabStyle.Pills">
+                    <WfTabItem Title="Profile">
+                        <div class="pt-lg">
+                            <h4 style="margin-bottom: var(--spacing-md);">User Profile</h4>
+                            <p style="color: var(--color-text-secondary);">
+                                Manage your profile information and preferences. Pills use filled backgrounds for active state.
+                            </p>
+                            <WfRow Gap="WfRow.GapSize.Medium">
+                                <WfColumn Md="6">
+                                    <WfInput Label="First Name" Placeholder="John" />
+                                </WfColumn>
+                                <WfColumn Md="6">
+                                    <WfInput Label="Last Name" Placeholder="Doe" />
+                                </WfColumn>
+                            </WfRow>
+                        </div>
+                    </WfTabItem>
+                    
+                    <WfTabItem Title="Security">
+                        <div class="pt-lg">
+                            <h4 style="margin-bottom: var(--spacing-md);">Security Settings</h4>
+                            <WfAlert Variant="WfAlert.AlertVariant.Warning">
+                                Enable two-factor authentication to secure your account.
+                            </WfAlert>
+                            <WfCheckbox Label="Enable two-factor authentication" />
+                            <WfCheckbox Label="Require password change every 90 days" />
+                        </div>
+                    </WfTabItem>
+                    
+                    <WfTabItem Title="Notifications">
+                        <div class="pt-lg">
+                            <h4 style="margin-bottom: var(--spacing-md);">Notification Preferences</h4>
+                            <WfCheckbox Label="Email notifications" />
+                            <WfCheckbox Label="Push notifications" />
+                            <WfCheckbox Label="SMS notifications" />
+                        </div>
+                    </WfTabItem>
+                </WfTabs>
+            </WfCard>
+        </WfColumn>
+    </WfRow>
+
+    <WfRow Gap="WfRow.GapSize.Large">
+        <WfColumn Span="12">
+            <WfCard Title="Controlled Tabs (Programmatic)" Accent="true">
+                <WfAlert Variant="WfAlert.AlertVariant.Info">
+                    Current Tab Index: @activeTabIndex - Use buttons to control tab navigation programmatically.
+                </WfAlert>
+                
+                <WfTabs @bind-ActiveIndex="activeTabIndex">
+                    <WfTabItem Title="Step 1">
+                        <div class="pt-lg">
+                            <h4 style="margin-bottom: var(--spacing-md);">Step 1: Basic Information</h4>
+                            <p style="color: var(--color-text-secondary); margin-bottom: var(--spacing-md);">
+                                Fill in your basic information to get started.
+                            </p>
+                            <WfInput Label="Company Name" Placeholder="Enter company name" />
+                            <div style="margin-top: var(--spacing-md);">
+                                <WfButton OnClick="() => activeTabIndex = 1" Variant="WfButton.ButtonVariant.Primary" Filled="true">
+                                    Next Step →
+                                </WfButton>
+                            </div>
+                        </div>
+                    </WfTabItem>
+                    
+                    <WfTabItem Title="Step 2">
+                        <div class="pt-lg">
+                            <h4 style="margin-bottom: var(--spacing-md);">Step 2: Configuration</h4>
+                            <p style="color: var(--color-text-secondary); margin-bottom: var(--spacing-md);">
+                                Configure your application settings.
+                            </p>
+                            <WfSelect TValue="string" Label="Region">
+                                <option>North America</option>
+                                <option>Europe</option>
+                                <option>Asia Pacific</option>
+                            </WfSelect>
+                            <div style="margin-top: var(--spacing-md); display: flex; gap: var(--spacing-sm);">
+                                <WfButton OnClick="() => activeTabIndex = 0">
+                                    ← Previous
+                                </WfButton>
+                                <WfButton OnClick="() => activeTabIndex = 2" Variant="WfButton.ButtonVariant.Primary" Filled="true">
+                                    Next Step →
+                                </WfButton>
+                            </div>
+                        </div>
+                    </WfTabItem>
+                    
+                    <WfTabItem Title="Step 3">
+                        <div class="pt-lg">
+                            <h4 style="margin-bottom: var(--spacing-md);">Step 3: Review & Complete</h4>
+                            <WfAlert Variant="WfAlert.AlertVariant.Success">
+                                You're all set! Review your information and complete the setup.
+                            </WfAlert>
+                            <div style="margin-top: var(--spacing-md); display: flex; gap: var(--spacing-sm);">
+                                <WfButton OnClick="() => activeTabIndex = 1">
+                                    ← Previous
+                                </WfButton>
+                                <WfButton Variant="WfButton.ButtonVariant.Success" Filled="true">
+                                    Complete Setup
+                                </WfButton>
+                            </div>
+                        </div>
+                    </WfTabItem>
+                </WfTabs>
+            </WfCard>
+        </WfColumn>
+    </WfRow>
+
+    <WfRow Gap="WfRow.GapSize.Large">
+        <WfColumn Span="12">
+            <WfCard Title="Fill & Justified Tabs" Accent="true">
+                <h5 style="margin-bottom: var(--spacing-md);">Fill (Equal Width)</h5>
+                <WfTabs Fill="true" Style="WfTabs.TabStyle.Pills">
+                    <WfTabItem Title="Overview">
+                        <div class="pt-lg">
+                            <p style="color: var(--color-text-secondary);">Fill makes each tab equal width based on content.</p>
+                        </div>
+                    </WfTabItem>
+                    <WfTabItem Title="Details">
+                        <div class="pt-lg">
+                            <p style="color: var(--color-text-secondary);">All tabs stretch to fill available space proportionally.</p>
+                        </div>
+                    </WfTabItem>
+                    <WfTabItem Title="More">
+                        <div class="pt-lg">
+                            <p style="color: var(--color-text-secondary);">Great for consistent layouts.</p>
+                        </div>
+                    </WfTabItem>
+                </WfTabs>
+
+                <WfDivider />
+
+                <h5 style="margin-bottom: var(--spacing-md);">Justified (Full Width)</h5>
+                <WfTabs Justified="true">
+                    <WfTabItem Title="First">
+                        <div class="pt-lg">
+                            <p style="color: var(--color-text-secondary);">Justified tabs stretch to fill the full width.</p>
+                        </div>
+                    </WfTabItem>
+                    <WfTabItem Title="Second">
+                        <div class="pt-lg">
+                            <p style="color: var(--color-text-secondary);">Each tab takes equal space.</p>
+                        </div>
+                    </WfTabItem>
+                    <WfTabItem Title="Third">
+                        <div class="pt-lg">
+                            <p style="color: var(--color-text-secondary);">Perfect for full-width layouts.</p>
+                        </div>
+                    </WfTabItem>
+                </WfTabs>
+            </WfCard>
+        </WfColumn>
+    </WfRow>
+
+    <WfRow Gap="WfRow.GapSize.Large">
+        <WfColumn Span="12">
+            <WfCard Title="Design Principles" Accent="true">
+                <h4 style="margin-bottom: var(--spacing-md);">WireFrame Tab Design</h4>
+                <ul style="color: var(--color-text-secondary); margin-bottom: var(--spacing-md);">
+                    <li style="margin-bottom: var(--spacing-sm);">
+                        <strong style="color: var(--color-text-primary);">Flat Design:</strong> No shadows or gradients - clean 2px borders
+                    </li>
+                    <li style="margin-bottom: var(--spacing-sm);">
+                        <strong style="color: var(--color-text-primary);">Selective Accents:</strong> Blue (#4a9eff) for active states
+                    </li>
+                    <li style="margin-bottom: var(--spacing-sm);">
+                        <strong style="color: var(--color-text-primary);">Fast Transitions:</strong> 100ms smooth animations
+                    </li>
+                    <li style="margin-bottom: var(--spacing-sm);">
+                        <strong style="color: var(--color-text-primary);">Accessible:</strong> Keyboard navigation and clear focus states
+                    </li>
+                    <li style="margin-bottom: var(--spacing-sm);">
+                        <strong style="color: var(--color-text-primary);">Mobile Optimized:</strong> Horizontal scrolling on mobile devices - tabs stay horizontal and don't stack vertically
+                    </li>
+                    <li style="margin-bottom: var(--spacing-sm);">
+                        <strong style="color: var(--color-text-primary);">Touch Friendly:</strong> Minimum 44px touch targets on mobile
+                    </li>
+                </ul>
+                
+                <WfAlert Variant="WfAlert.AlertVariant.Info">
+                    Add both tabs.css and tabs_mobile.css stylesheets to your project for proper styling on all devices.
+                </WfAlert>
+            </WfCard>
+        </WfColumn>
+    </WfRow>
+</WfContainer>
+
+@code {
+    private int activeTabIndex = 0;
+}

@@ -1,0 +1,178 @@
+@page "/components/badges"
+
+<PageTitle>Badges - WireFrameUI</PageTitle>
+
+<h1>Badges</h1>
+<p>Small count and labeling components.</p>
+
+<WfDivider />
+
+<WfContainer>
+    <div class="mb-xl">
+        <h2>Badge Variants</h2>
+        <div class="example-box">
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;">
+                <WfBadge Variant="WfBadge.BadgeVariant.Default">Default</WfBadge>
+                <WfBadge Variant="WfBadge.BadgeVariant.Primary">Primary</WfBadge>
+                <WfBadge Variant="WfBadge.BadgeVariant.Success">Success</WfBadge>
+                <WfBadge Variant="WfBadge.BadgeVariant.Warning">Warning</WfBadge>
+                <WfBadge Variant="WfBadge.BadgeVariant.Error">Error</WfBadge>
+                <WfBadge Variant="WfBadge.BadgeVariant.Info">Info</WfBadge>
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfBadge Variant="WfBadge.BadgeVariant.Default"&gt;Default&lt;/WfBadge&gt;
+&lt;WfBadge Variant="WfBadge.BadgeVariant.Primary"&gt;Primary&lt;/WfBadge&gt;
+&lt;WfBadge Variant="WfBadge.BadgeVariant.Success"&gt;Success&lt;/WfBadge&gt;
+&lt;WfBadge Variant="WfBadge.BadgeVariant.Warning"&gt;Warning&lt;/WfBadge&gt;
+&lt;WfBadge Variant="WfBadge.BadgeVariant.Error"&gt;Error&lt;/WfBadge&gt;
+&lt;WfBadge Variant="WfBadge.BadgeVariant.Info"&gt;Info&lt;/WfBadge&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Badge Sizes</h2>
+        <div class="example-box">
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;">
+                <WfBadge Size="WfBadge.BadgeSize.Small" Variant="WfBadge.BadgeVariant.Primary">Small</WfBadge>
+                <WfBadge Size="WfBadge.BadgeSize.Medium" Variant="WfBadge.BadgeVariant.Primary">Medium</WfBadge>
+                <WfBadge Size="WfBadge.BadgeSize.Large" Variant="WfBadge.BadgeVariant.Primary">Large</WfBadge>
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfBadge Size="WfBadge.BadgeSize.Small" Variant="WfBadge.BadgeVariant.Primary"&gt;Small&lt;/WfBadge&gt;
+&lt;WfBadge Size="WfBadge.BadgeSize.Medium" Variant="WfBadge.BadgeVariant.Primary"&gt;Medium&lt;/WfBadge&gt;
+&lt;WfBadge Size="WfBadge.BadgeSize.Large" Variant="WfBadge.BadgeVariant.Primary"&gt;Large&lt;/WfBadge&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Filled Badges</h2>
+        <div class="example-box">
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;">
+                <WfBadge Variant="WfBadge.BadgeVariant.Primary" Filled="true">Primary</WfBadge>
+                <WfBadge Variant="WfBadge.BadgeVariant.Success" Filled="true">Success</WfBadge>
+                <WfBadge Variant="WfBadge.BadgeVariant.Warning" Filled="true">Warning</WfBadge>
+                <WfBadge Variant="WfBadge.BadgeVariant.Error" Filled="true">Error</WfBadge>
+                <WfBadge Variant="WfBadge.BadgeVariant.Info" Filled="true">Info</WfBadge>
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfBadge Variant="WfBadge.BadgeVariant.Primary" Filled="true"&gt;Primary&lt;/WfBadge&gt;
+&lt;WfBadge Variant="WfBadge.BadgeVariant.Success" Filled="true"&gt;Success&lt;/WfBadge&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Pill Badges</h2>
+        <div class="example-box">
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;">
+                <WfBadge Variant="WfBadge.BadgeVariant.Primary" Pill="true">Pill</WfBadge>
+                <WfBadge Variant="WfBadge.BadgeVariant.Success" Pill="true" Filled="true">Filled Pill</WfBadge>
+                <WfBadge Variant="WfBadge.BadgeVariant.Warning" Pill="true">99+</WfBadge>
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfBadge Variant="WfBadge.BadgeVariant.Primary" Pill="true"&gt;Pill&lt;/WfBadge&gt;
+&lt;WfBadge Variant="WfBadge.BadgeVariant.Success" Pill="true" Filled="true"&gt;Filled Pill&lt;/WfBadge&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Tag Badges</h2>
+        <div class="example-box">
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;">
+                <WfBadge IsTag="true" Variant="WfBadge.BadgeVariant.Primary">Design</WfBadge>
+                <WfBadge IsTag="true" Variant="WfBadge.BadgeVariant.Success">Development</WfBadge>
+                <WfBadge IsTag="true" Variant="WfBadge.BadgeVariant.Warning">Marketing</WfBadge>
+                <WfBadge IsTag="true" Variant="WfBadge.BadgeVariant.Error">Urgent</WfBadge>
+                <WfBadge IsTag="true" Variant="WfBadge.BadgeVariant.Info">Info</WfBadge>
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfBadge IsTag="true" Variant="WfBadge.BadgeVariant.Primary"&gt;Design&lt;/WfBadge&gt;
+&lt;WfBadge IsTag="true" Variant="WfBadge.BadgeVariant.Success"&gt;Development&lt;/WfBadge&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Status Badges</h2>
+        <div class="example-box">
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+                <div class="d-flex">
+                    <WfBadge IsStatus="true" Variant="WfBadge.BadgeVariant.Success">Online</WfBadge>
+                </div>
+                <div class="d-flex">
+                    <WfBadge IsStatus="true" Variant="WfBadge.BadgeVariant.Warning">Away</WfBadge>
+                </div>
+                <div class="d-flex">
+                    <WfBadge IsStatus="true" Variant="WfBadge.BadgeVariant.Error">Offline</WfBadge>
+                </div>
+                <div class="d-flex">
+                    <WfBadge IsStatus="true" Variant="WfBadge.BadgeVariant.Primary">Busy</WfBadge>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                    <WfBadge IsStatus="true" Variant="WfBadge.BadgeVariant.Success" Pulse="true">Online (Pulse)</WfBadge>
+                </div>
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfBadge IsStatus="true" Variant="WfBadge.BadgeVariant.Success"&gt;Online&lt;/WfBadge&gt;
+&lt;WfBadge IsStatus="true" Variant="WfBadge.BadgeVariant.Warning"&gt;Away&lt;/WfBadge&gt;
+&lt;WfBadge IsStatus="true" Variant="WfBadge.BadgeVariant.Error"&gt;Offline&lt;/WfBadge&gt;
+&lt;WfBadge IsStatus="true" Variant="WfBadge.BadgeVariant.Success" Pulse="true"&gt;Online&lt;/WfBadge&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Notification Badges</h2>
+        <div class="example-box">
+            <div style="display: flex; gap: 2rem; align-items: center;">
+                <div style="position: relative; display: inline-block;">
+                    <WfButton>
+                        <WfIcon Category="WfIcon.IconCategory.Communication" Name="Inbox" Size="16" />
+                        Inbox
+                    </WfButton>
+                    <WfBadge Pill="true" Variant="WfBadge.BadgeVariant.Error" Filled="true" style="position: absolute; top: -8px; right: -8px;">5</WfBadge>
+                </div>
+                <div style="position: relative; display: inline-block;">
+                    <WfButton>
+                        <WfIcon Category="WfIcon.IconCategory.Communication" Name="Bell" Size="16" />
+                        Notifications
+                    </WfButton>
+                    <WfBadge Pill="true" Variant="WfBadge.BadgeVariant.Success" Filled="true" style="position: absolute; top: -8px; right: -8px;">12</WfBadge>
+                </div>
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>&lt;div style="position: relative; display: inline-block;"&gt;
+    &lt;WfButton&gt;Inbox&lt;/WfButton&gt;
+    &lt;WfBadge Pill="true" 
+             Variant="WfBadge.BadgeVariant.Error" 
+             Filled="true" 
+             style="position: absolute; top: -8px; right: -8px;"&gt;
+        5
+    &lt;/WfBadge&gt;
+&lt;/div&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Parameters</h2>
+        <WfCard Title="WfBadge">
+            <ul>
+                <li><code>Variant</code> (BadgeVariant enum) - Badge color variant (Default, Primary, Success, Warning, Error, Info)</li>
+                <li><code>Size</code> (BadgeSize enum) - Badge size (Small, Medium, Large)</li>
+                <li><code>Filled</code> (bool) - Solid background style</li>
+                <li><code>Pill</code> (bool) - Rounded pill shape</li>
+                <li><code>IsTag</code> (bool) - Display as a tag style badge</li>
+                <li><code>IsStatus</code> (bool) - Display as a status indicator with dot</li>
+                <li><code>ShowDot</code> (bool) - Show status dot (default: true)</li>
+                <li><code>Pulse</code> (bool) - Animate status dot with pulse effect</li>
+                <li><code>ChildContent</code> (RenderFragment) - Badge content</li>
+                <li><code>AdditionalAttributes</code> - Pass-through attributes</li>
+            </ul>
+        </WfCard>
+    </div>
+</WfContainer>
+

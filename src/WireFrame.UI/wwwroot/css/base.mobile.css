@@ -1,0 +1,425 @@
+/**
+ * Wireframe UI Framework
+ * Mobile Base Styles - Responsive grid, utilities, and mobile optimizations
+ */
+
+/* ===== MOBILE VIEWPORT OPTIMIZATION ===== */
+@media (max-width: 768px) {
+
+    /* ===== BASE TYPOGRAPHY ===== */
+    html {
+        font-size: 14px; /* Slightly smaller base for mobile */
+    }
+
+    body {
+        -webkit-text-size-adjust: 100%;
+        -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+    }
+
+    h1 {
+        font-size: var(--font-size-3xl); /* Reduce from 4xl */
+    }
+
+    h2 {
+        font-size: var(--font-size-2xl); /* Reduce from 3xl */
+    }
+
+    h3 {
+        font-size: var(--font-size-xl); /* Reduce from 2xl */
+    }
+
+    h4 {
+        font-size: var(--font-size-lg); /* Reduce from xl */
+    }
+
+    /* ===== CONTAINER ===== */
+    .container {
+        padding-left: var(--spacing-sm);
+        padding-right: var(--spacing-sm);
+    }
+
+    .container-fluid {
+        padding-left: var(--spacing-sm);
+        padding-right: var(--spacing-sm);
+    }
+
+    /* ===== GRID SYSTEM ===== */
+    .row {
+        margin-left: calc(var(--spacing-sm) * -1);
+        margin-right: calc(var(--spacing-sm) * -1);
+    }
+
+        .row > * {
+            padding-left: var(--spacing-sm);
+            padding-right: var(--spacing-sm);
+        }
+
+    /* Stack all columns on mobile by default */
+    .col-1, .col-2, .col-3, .col-4, .col-5, .col-6,
+    .col-7, .col-8, .col-9, .col-10, .col-11, .col-12 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    /* Gap rows on mobile - ensure grid columns still work */
+    .row-gap-sm > .col-1, .row-gap-sm > .col-2, .row-gap-sm > .col-3,
+    .row-gap-sm > .col-4, .row-gap-sm > .col-5, .row-gap-sm > .col-6,
+    .row-gap-sm > .col-7, .row-gap-sm > .col-8, .row-gap-sm > .col-9,
+    .row-gap-sm > .col-10, .row-gap-sm > .col-11, .row-gap-sm > .col-12,
+    .row-gap-md > .col-1, .row-gap-md > .col-2, .row-gap-md > .col-3,
+    .row-gap-md > .col-4, .row-gap-md > .col-5, .row-gap-md > .col-6,
+    .row-gap-md > .col-7, .row-gap-md > .col-8, .row-gap-md > .col-9,
+    .row-gap-md > .col-10, .row-gap-md > .col-11, .row-gap-md > .col-12,
+    .row-gap-lg > .col-1, .row-gap-lg > .col-2, .row-gap-lg > .col-3,
+    .row-gap-lg > .col-4, .row-gap-lg > .col-5, .row-gap-lg > .col-6,
+    .row-gap-lg > .col-7, .row-gap-lg > .col-8, .row-gap-lg > .col-9,
+    .row-gap-lg > .col-10, .row-gap-lg > .col-11, .row-gap-lg > .col-12,
+    .row-gap-xl > .col-1, .row-gap-xl > .col-2, .row-gap-xl > .col-3,
+    .row-gap-xl > .col-4, .row-gap-xl > .col-5, .row-gap-xl > .col-6,
+    .row-gap-xl > .col-7, .row-gap-xl > .col-8, .row-gap-xl > .col-9,
+    .row-gap-xl > .col-10, .row-gap-xl > .col-11, .row-gap-xl > .col-12 {
+        grid-column: span 12; /* Stack on mobile */
+    }
+
+    /* Mobile-specific column classes */
+    .col-mobile-6 {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+
+    .col-mobile-4 {
+        flex: 0 0 33.333333%;
+        max-width: 33.333333%;
+    }
+
+    .col-mobile-3 {
+        flex: 0 0 25%;
+        max-width: 25%;
+    }
+
+    /* Mobile columns in gap rows - use CSS Grid */
+    .row-gap-sm > .col-mobile-6,
+    .row-gap-md > .col-mobile-6,
+    .row-gap-lg > .col-mobile-6,
+    .row-gap-xl > .col-mobile-6 {
+        grid-column: span 6;
+    }
+
+    .row-gap-sm > .col-mobile-4,
+    .row-gap-md > .col-mobile-4,
+    .row-gap-lg > .col-mobile-4,
+    .row-gap-xl > .col-mobile-4 {
+        grid-column: span 4;
+    }
+
+    .row-gap-sm > .col-mobile-3,
+    .row-gap-md > .col-mobile-3,
+    .row-gap-lg > .col-mobile-3,
+    .row-gap-xl > .col-mobile-3 {
+        grid-column: span 3;
+    }
+
+    /* ===== MOBILE DISPLAY UTILITIES ===== */
+    .d-mobile-none {
+        display: none !important;
+    }
+
+    .d-mobile-block {
+        display: block !important;
+    }
+
+    .d-mobile-flex {
+        display: flex !important;
+    }
+
+    .d-mobile-inline-flex {
+        display: inline-flex !important;
+    }
+
+    /* ===== MOBILE FLEX UTILITIES ===== */
+    .flex-mobile-column {
+        flex-direction: column !important;
+    }
+
+    .flex-mobile-row {
+        flex-direction: row !important;
+    }
+
+    .justify-mobile-start {
+        justify-content: flex-start !important;
+    }
+
+    .justify-mobile-center {
+        justify-content: center !important;
+    }
+
+    .justify-mobile-between {
+        justify-content: space-between !important;
+    }
+
+    .align-mobile-start {
+        align-items: flex-start !important;
+    }
+
+    .align-mobile-center {
+        align-items: center !important;
+    }
+
+    .align-mobile-stretch {
+        align-items: stretch !important;
+    }
+
+    /* ===== MOBILE SPACING ADJUSTMENTS ===== */
+    .m-mobile-0 {
+        margin: 0 !important;
+    }
+
+    .m-mobile-xs {
+        margin: var(--spacing-xs) !important;
+    }
+
+    .m-mobile-sm {
+        margin: var(--spacing-sm) !important;
+    }
+
+    .m-mobile-md {
+        margin: var(--spacing-md) !important;
+    }
+
+    .mt-mobile-0 {
+        margin-top: 0 !important;
+    }
+
+    .mt-mobile-xs {
+        margin-top: var(--spacing-xs) !important;
+    }
+
+    .mt-mobile-sm {
+        margin-top: var(--spacing-sm) !important;
+    }
+
+    .mt-mobile-md {
+        margin-top: var(--spacing-md) !important;
+    }
+
+    .mb-mobile-0 {
+        margin-bottom: 0 !important;
+    }
+
+    .mb-mobile-xs {
+        margin-bottom: var(--spacing-xs) !important;
+    }
+
+    .mb-mobile-sm {
+        margin-bottom: var(--spacing-sm) !important;
+    }
+
+    .mb-mobile-md {
+        margin-bottom: var(--spacing-md) !important;
+    }
+
+    .p-mobile-0 {
+        padding: 0 !important;
+    }
+
+    .p-mobile-xs {
+        padding: var(--spacing-xs) !important;
+    }
+
+    .p-mobile-sm {
+        padding: var(--spacing-sm) !important;
+    }
+
+    .p-mobile-md {
+        padding: var(--spacing-md) !important;
+    }
+
+    .pt-mobile-0 {
+        padding-top: 0 !important;
+    }
+
+    .pt-mobile-xs {
+        padding-top: var(--spacing-xs) !important;
+    }
+
+    .pt-mobile-sm {
+        padding-top: var(--spacing-sm) !important;
+    }
+
+    .pt-mobile-md {
+        padding-top: var(--spacing-md) !important;
+    }
+
+    .pb-mobile-0 {
+        padding-bottom: 0 !important;
+    }
+
+    .pb-mobile-xs {
+        padding-bottom: var(--spacing-xs) !important;
+    }
+
+    .pb-mobile-sm {
+        padding-bottom: var(--spacing-sm) !important;
+    }
+
+    .pb-mobile-md {
+        padding-bottom: var(--spacing-md) !important;
+    }
+
+    /* ===== MOBILE TEXT UTILITIES ===== */
+    .text-mobile-left {
+        text-align: left !important;
+    }
+
+    .text-mobile-center {
+        text-align: center !important;
+    }
+
+    .text-mobile-right {
+        text-align: right !important;
+    }
+
+    .text-mobile-xs {
+        font-size: var(--font-size-xs) !important;
+    }
+
+    .text-mobile-sm {
+        font-size: var(--font-size-sm) !important;
+    }
+
+    .text-mobile-base {
+        font-size: var(--font-size-base) !important;
+    }
+
+    /* ===== MOBILE WIDTH UTILITIES ===== */
+    .w-mobile-100 {
+        width: 100% !important;
+    }
+
+    .w-mobile-auto {
+        width: auto !important;
+    }
+
+    /* ===== MOBILE OVERFLOW ===== */
+    .overflow-mobile-auto {
+        overflow: auto !important;
+    }
+
+    .overflow-mobile-hidden {
+        overflow: hidden !important;
+    }
+
+    .overflow-x-mobile-auto {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* ===== MOBILE TOUCH IMPROVEMENTS ===== */
+    /* Larger tap targets */
+    .touch-target {
+        min-height: 44px;
+        min-width: 44px;
+    }
+
+    /* Smooth scrolling */
+    * {
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Remove tap highlight on webkit */
+    a, button, input, textarea, select {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ===== MOBILE SAFE AREAS (for notched devices) ===== */
+    .safe-area-inset-top {
+        padding-top: env(safe-area-inset-top);
+    }
+
+    .safe-area-inset-bottom {
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .safe-area-inset-left {
+        padding-left: env(safe-area-inset-left);
+    }
+
+    .safe-area-inset-right {
+        padding-right: env(safe-area-inset-right);
+    }
+
+    /* ===== MOBILE SECTION SPACING ===== */
+    section {
+        margin-top: var(--spacing-xl);
+        margin-bottom: var(--spacing-xl);
+    }
+
+    hr {
+        margin: var(--spacing-lg) 0;
+    }
+}
+
+/* ===== SMALL MOBILE (max-width: 480px) ===== */
+@media (max-width: 480px) {
+    html {
+        font-size: 13px;
+    }
+
+    h1 {
+        font-size: var(--font-size-2xl);
+    }
+
+    h2 {
+        font-size: var(--font-size-xl);
+    }
+
+    h3 {
+        font-size: var(--font-size-lg);
+    }
+
+    .container {
+        padding-left: var(--spacing-xs);
+        padding-right: var(--spacing-xs);
+    }
+
+    /* Force single column on very small screens */
+    .col-mobile-6,
+    .col-mobile-4,
+    .col-mobile-3 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    /* Force single column in gap rows on very small screens */
+    .row-gap-sm > .col-mobile-6,
+    .row-gap-sm > .col-mobile-4,
+    .row-gap-sm > .col-mobile-3,
+    .row-gap-md > .col-mobile-6,
+    .row-gap-md > .col-mobile-4,
+    .row-gap-md > .col-mobile-3,
+    .row-gap-lg > .col-mobile-6,
+    .row-gap-lg > .col-mobile-4,
+    .row-gap-lg > .col-mobile-3,
+    .row-gap-xl > .col-mobile-6,
+    .row-gap-xl > .col-mobile-4,
+    .row-gap-xl > .col-mobile-3 {
+        grid-column: span 12;
+    }
+}
+
+/* ===== LANDSCAPE MOBILE (max-height: 500px in landscape) ===== */
+@media (max-height: 500px) and (orientation: landscape) {
+    /* Reduce vertical spacing in landscape */
+    section {
+        margin-top: var(--spacing-md);
+        margin-bottom: var(--spacing-md);
+    }
+
+    .mt-xl, .my-xl {
+        margin-top: var(--spacing-md) !important;
+    }
+
+    .mb-xl, .my-xl {
+        margin-bottom: var(--spacing-md) !important;
+    }
+}

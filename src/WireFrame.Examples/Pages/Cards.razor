@@ -1,0 +1,70 @@
+@page "/components/cards"
+
+<PageTitle>Cards - WireFrameUI</PageTitle>
+
+<h1>Cards</h1>
+<p>Content containers for grouping related information.</p>
+
+<WfDivider />
+
+<WfContainer>
+    <div class="mb-xl">
+        <h2>Basic Card</h2>
+        <div class="example-box">
+            <WfRow Gap="WfRow.GapSize.Medium">
+                <WfColumn Md="4">
+                    <WfCard>
+                        <p>Simple card with just content.</p>
+                    </WfCard>
+                </WfColumn>
+                <WfColumn Md="4">
+                    <WfCard Title="Card Title">
+                        <p>Card with a title header.</p>
+                    </WfCard>
+                </WfColumn>
+                <WfColumn Md="4">
+                    <WfCard Title="Accent Card" Accent="true">
+                        <p>Card with accent border.</p>
+                    </WfCard>
+                </WfColumn>
+            </WfRow>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfCard Title="Card Title" Accent="true"&gt;
+    &lt;p&gt;Card content goes here&lt;/p&gt;
+&lt;/WfCard&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Card with Footer</h2>
+        <div class="example-box">
+            <WfCard Title="Product Information">
+                <p>This is the main content of the card.</p>
+                <WfButton Variant="WfButton.ButtonVariant.Primary" Filled="true">
+                    Learn More
+                </WfButton>
+            </WfCard>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfCard Title="Product Information"&gt;
+    &lt;p&gt;Content&lt;/p&gt;
+    &lt;WfCardFooter&gt;
+        &lt;WfButton&gt;Learn More&lt;/WfButton&gt;
+    &lt;/WfCardFooter&gt;
+&lt;/WfCard&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Parameters</h2>
+        <WfCard Title="WfCard">
+            <ul>
+                <li><code>Title</code> (string) - Card header title</li>
+                <li><code>Accent</code> (bool) - Accent border color</li>
+                <li><code>ChildContent</code> (RenderFragment) - Main content</li>
+                <li><code>AdditionalAttributes</code> - Pass-through attributes</li>
+            </ul>
+        </WfCard>
+    </div>
+</WfContainer>

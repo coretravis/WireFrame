@@ -1,0 +1,61 @@
+/**
+ * Wireframe UI Framework
+ * Time Picker Component - Mobile
+ */
+
+@media (max-width: 768px) {
+  /*   TIME PICKER PANEL   */
+  .time-picker-panel {
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    min-width: auto;
+    max-width: none;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    animation: slide-up var(--transition-normal);
+  }
+
+  /*   TIME PICKER CONTROLS   */
+  .time-picker-controls {
+    flex-wrap: wrap;
+  }
+
+  .time-picker-column {
+    flex: 1;
+    min-width: calc(33.333% - var(--spacing-sm));
+  }
+
+  .time-picker-period {
+    flex-basis: 100%;
+    flex-direction: row;
+    margin-top: var(--spacing-sm);
+  }
+
+  .time-picker-period .btn {
+    flex: 1;
+  }
+
+  /*   TIME PICKER PRESETS   */
+  .time-picker-presets {
+    justify-content: space-between;
+  }
+
+  .time-picker-preset {
+    flex: 1;
+    min-width: calc(50% - var(--spacing-xs));
+  }
+
+  /*   ANIMATIONS   */
+  @keyframes slide-up {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+}

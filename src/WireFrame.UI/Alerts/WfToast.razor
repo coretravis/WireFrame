@@ -1,0 +1,73 @@
+@inherits ComponentBase
+@implements IDisposable
+@inject WfToastService ToastService
+
+<div class="toast-container @GetPositionClass()">
+    @foreach (var toast in ToastService.Toasts)
+    {
+        <div class="@GetToastClass(toast)" role="alert" key="@toast.Id">
+            @if (!string.IsNullOrEmpty(toast.Title))
+            {
+                <div class="toast-header">
+                    <strong class="toast-title">@toast.Title</strong>
+                    @if (toast.Dismissible)
+                    {
+                        <button class="toast-close" type="button" @onclick="() => DismissToast(toast.Id)">&times;</button>
+                    }
+                </div>
+            }
+            <div class="toast-body">
+                @toast.Message
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter] public ToastPosition Position { get; set; } = ToastPosition.TopRight;
+
+    protected override void OnInitialized()
+    {
+        ToastService.OnChange += StateHasChanged;
+    }
+
+    private string GetPositionClass()
+    {
+        return Position switch
+        {
+            ToastPosition.TopLeft => "toast-top-left",
+            ToastPosition.TopCenter => "toast-top-center",
+            ToastPosition.TopRight => "toast-top-right",
+            ToastPosition.BottomLeft => "toast-bottom-left",
+            ToastPosition.BottomCenter => "toast-bottom-center",
+            ToastPosition.BottomRight => "toast-bottom-right",
+            _ => "toast-top-right"
+        };
+    }
+
+    private string GetToastClass(ToastNotification toast)
+    {
+        var classes = new List<string> { "toast" };
+
+        classes.Add(toast.Variant switch
+        {
+            ToastVariant.Success => "toast-success",
+            ToastVariant.Warning => "toast-warning",
+            ToastVariant.Error => "toast-error",
+            ToastVariant.Info => "toast-info",
+            _ => "toast-primary"
+        });
+
+        return string.Join(" ", classes);
+    }
+
+    private void DismissToast(Guid id)
+    {
+        ToastService.RemoveToast(id);
+    }
+
+    public void Dispose()
+    {
+        ToastService.OnChange -= StateHasChanged;
+    }
+}

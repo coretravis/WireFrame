@@ -1,0 +1,222 @@
+/**
+ * Wireframe UI Framework
+ * Tabs Component - Mobile Specific Styles
+ */
+
+@media (max-width: 768px) {
+  
+  /*   HORIZONTAL SCROLLING TABS   */
+  .nav-tabs {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE/Edge */
+    scroll-behavior: smooth;
+  }
+
+  .nav-tabs::-webkit-scrollbar {
+    display: none; /* Chrome/Safari/Edge */
+  }
+
+  /* Ensure items don't shrink */
+  .nav-tabs .nav-item {
+    flex-shrink: 0;
+  }
+
+  .nav-tabs .nav-link {
+    white-space: nowrap;
+    flex-shrink: 0;
+    min-width: fit-content;
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  /* Add scroll indicators (optional) */
+  .nav-tabs::before,
+  .nav-tabs::after {
+    content: '';
+    position: sticky;
+    width: 20px;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .nav-tabs::before {
+    left: 0;
+    background: linear-gradient(to right, var(--color-bg-primary), transparent);
+  }
+
+  .nav-tabs::after {
+    right: 0;
+    background: linear-gradient(to left, var(--color-bg-primary), transparent);
+  }
+
+  /*   UNDERLINE NAV   */
+  .nav-underline {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .nav-underline::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-underline .nav-item {
+    flex-shrink: 0;
+  }
+
+  .nav-underline .nav-link {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /*   PILLS LAYOUT   */
+  .nav-pills {
+    flex-direction: column;
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+
+  .nav-pills .nav-item {
+    flex-shrink: 1;
+    width: 100%;
+  }
+
+  .nav-pills .nav-link {
+    width: 100%;
+    text-align: left;
+    white-space: normal;
+    min-height: 44px;
+  }
+
+  /*   VERTICAL TABS ON MOBILE   */
+  .wf-tabs-vertical {
+    flex-direction: column;
+  }
+
+  .wf-tabs-vertical .nav {
+    flex-direction: row;
+    min-width: auto;
+    width: 100%;
+    border-right: none;
+    border-bottom: var(--border-width-thin) solid var(--color-border-primary);
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .wf-tabs-vertical .nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .wf-tabs-vertical .nav-item {
+    flex-shrink: 0;
+  }
+
+  .wf-tabs-vertical .nav-tabs .nav-link {
+    border-right: none;
+    border-bottom: var(--border-width-medium) solid transparent;
+    margin-right: 0;
+    margin-bottom: calc(var(--border-width-thin) * -1);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .wf-tabs-vertical .nav-tabs .nav-link:hover:not(.disabled) {
+    border-right-color: transparent;
+    border-bottom-color: var(--color-border-primary);
+  }
+
+  .wf-tabs-vertical .nav-tabs .nav-link.active {
+    border-right-color: transparent;
+    border-bottom-color: var(--color-accent-blue);
+  }
+
+  .wf-tabs-vertical .tab-content {
+    padding: var(--spacing-lg) 0;
+  }
+
+  /*   TAB CONTENT   */
+  .tab-content {
+    padding: var(--spacing-md) 0;
+  }
+
+  /*   FILL AND JUSTIFIED ON MOBILE   */
+  .nav-fill .nav-item,
+  .nav-fill .nav-link {
+    flex: 1 1 auto;
+    min-width: 100px;
+  }
+
+  .nav-justified .nav-item,
+  .nav-justified .nav-link {
+    flex: 1 1 0;
+    min-width: 100px;
+  }
+
+  /*   TOUCH TARGETS   */
+  .nav-link {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-tabs .nav-link,
+  .nav-underline .nav-link {
+    min-height: 44px;
+  }
+}
+
+/*   SMALL MOBILE (max-width: 480px)   */
+@media (max-width: 480px) {
+  .nav-tabs .nav-link {
+    padding: var(--spacing-sm);
+    font-size: var(--font-size-sm);
+  }
+
+  .nav-pills .nav-link {
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: var(--font-size-sm);
+  }
+
+  .tab-content {
+    padding: var(--spacing-sm) 0;
+  }
+
+  .nav-fill .nav-item,
+  .nav-fill .nav-link {
+    min-width: 80px;
+  }
+
+  .nav-justified .nav-item,
+  .nav-justified .nav-link {
+    min-width: 80px;
+  }
+}
+
+/*   LANDSCAPE MODE   */
+@media (max-height: 500px) and (orientation: landscape) {
+  .nav-tabs .nav-link {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    min-height: 36px;
+  }
+
+  .nav-pills .nav-link {
+    padding: var(--spacing-xs) var(--spacing-md);
+    min-height: 36px;
+  }
+
+  .tab-content {
+    padding: var(--spacing-sm) 0;
+  }
+}

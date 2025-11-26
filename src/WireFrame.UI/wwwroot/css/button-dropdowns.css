@@ -1,0 +1,290 @@
+/**
+ * Wireframe UI Framework
+ * Button Dropdowns Component - Dropdown buttons and split buttons
+ */
+
+/*   BUTTON DROPDOWN   */
+.btn-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.btn-dropdown .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+/*   DROPDOWN CARET   */
+.btn-dropdown .dropdown-toggle::after,
+.btn.dropdown-toggle::after {
+  content: '';
+  display: inline-block;
+  margin-left: var(--spacing-xs);
+  vertical-align: middle;
+  border-top: 4px solid;
+  border-right: 4px solid transparent;
+  border-bottom: 0;
+  border-left: 4px solid transparent;
+  transition: transform var(--transition-fast);
+}
+
+.btn-dropdown.show .dropdown-toggle::after,
+.btn.dropdown-toggle.show::after {
+  transform: rotate(180deg);
+}
+
+/*   SPLIT BUTTON DROPDOWN   */
+.btn-group-dropdown {
+  position: relative;
+  display: inline-flex;
+}
+
+.btn-group-dropdown > .btn:not(:last-child) {
+  border-right: none;
+}
+
+.btn-group-dropdown > .btn:not(:first-child) {
+  margin-left: calc(var(--border-width-medium) * -1);
+}
+
+.btn-group-dropdown > .btn:first-child {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.btn-group-dropdown > .btn:last-child {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.btn-group-dropdown .dropdown-toggle-split {
+  padding-right: var(--spacing-sm);
+  padding-left: var(--spacing-sm);
+  border-left: var(--border-width-thin) solid var(--color-border-primary);
+}
+
+.btn-group-dropdown .dropdown-toggle-split::after {
+  margin-left: 0;
+}
+
+/*   BUTTON DROPDOWN MENU   */
+.btn-dropdown .dropdown-menu {
+  top: calc(100% + var(--spacing-xs));
+  left: 0;
+  min-width: 100%;
+}
+
+.btn-group-dropdown .dropdown-menu {
+  top: calc(100% + var(--spacing-xs));
+  left: 0;
+}
+
+/*   BUTTON DROPDOWN SIZES   */
+.btn-dropdown .btn-sm::after {
+  border-top-width: 3px;
+  border-right-width: 3px;
+  border-left-width: 3px;
+}
+
+.btn-dropdown .btn-lg::after {
+  border-top-width: 5px;
+  border-right-width: 5px;
+  border-left-width: 5px;
+}
+
+.btn-dropdown .btn-xl::after {
+  border-top-width: 6px;
+  border-right-width: 6px;
+  border-left-width: 6px;
+}
+
+/*   BUTTON DROPDOWN VARIANTS   */
+.btn-dropdown-primary .dropdown-toggle {
+  border-color: var(--color-accent-blue);
+  color: var(--color-accent-blue);
+}
+
+.btn-dropdown-success .dropdown-toggle {
+  border-color: var(--color-accent-green);
+  color: var(--color-accent-green);
+}
+
+.btn-dropdown-warning .dropdown-toggle {
+  border-color: var(--color-accent-yellow);
+  color: var(--color-accent-yellow);
+}
+
+.btn-dropdown-error .dropdown-toggle {
+  border-color: var(--color-accent-red);
+  color: var(--color-accent-red);
+}
+
+/*   DROPUP BUTTON   */
+.btn-dropup .dropdown-menu {
+  top: auto;
+  bottom: calc(100% + var(--spacing-xs));
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.btn-dropup .dropdown-toggle::after {
+  border-top: 0;
+  border-bottom: 4px solid;
+}
+
+/*   DROPEND BUTTON   */
+.btn-dropend .dropdown-menu {
+  top: 0;
+  left: calc(100% + var(--spacing-xs));
+  margin-top: 0;
+  margin-left: 0;
+}
+
+.btn-dropend .dropdown-toggle::after {
+  border-top: 4px solid transparent;
+  border-right: 0;
+  border-bottom: 4px solid transparent;
+  border-left: 4px solid;
+  margin-left: var(--spacing-sm);
+}
+
+/*   DROPSTART BUTTON   */
+.btn-dropstart .dropdown-menu {
+  top: 0;
+  right: calc(100% + var(--spacing-xs));
+  left: auto;
+  margin-top: 0;
+  margin-right: 0;
+}
+
+.btn-dropstart .dropdown-toggle::after {
+  display: none;
+}
+
+.btn-dropstart .dropdown-toggle::before {
+  content: '';
+  display: inline-block;
+  margin-right: var(--spacing-xs);
+  vertical-align: middle;
+  border-top: 4px solid transparent;
+  border-right: 4px solid;
+  border-bottom: 4px solid transparent;
+  border-left: 0;
+}
+
+/*   BUTTON DROPDOWN WITH ICONS   */
+.btn-dropdown-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.btn-dropdown-icon .icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+/*   BUTTON DROPDOWN MENU ALIGNMENT   */
+.btn-dropdown .dropdown-menu-right {
+  right: 0;
+  left: auto;
+}
+
+.btn-dropdown .dropdown-menu-center {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/*   BUTTON DROPDOWN WITH SEARCH   */
+.btn-dropdown .dropdown-search {
+  position: sticky;
+  top: 0;
+  background-color: var(--color-bg-primary);
+  z-index: 1;
+}
+
+/*   BUTTON DROPDOWN STATES   */
+.btn-dropdown.disabled .btn,
+.btn-dropdown .btn:disabled {
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+.btn-dropdown.show .btn {
+  border-color: var(--color-accent-blue);
+}
+
+/*   NESTED BUTTON DROPDOWN   */
+.btn-dropdown .dropdown-submenu {
+  position: relative;
+}
+
+.btn-dropdown .dropdown-submenu .dropdown-menu {
+  left: 100%;
+  top: 0;
+  margin-left: calc(var(--border-width-medium) * -1);
+  margin-top: calc(var(--spacing-xs) * -1);
+}
+
+/*   BUTTON GROUP WITH MULTIPLE DROPDOWNS   */
+.btn-group-multi-dropdown {
+  display: inline-flex;
+  gap: var(--spacing-xs);
+}
+
+/*   FILLED BUTTON DROPDOWN   */
+.btn-dropdown .btn-filled {
+  background-color: var(--color-accent-blue);
+  color: var(--color-text-inverse);
+}
+
+.btn-dropdown .btn-filled.show {
+  background-color: var(--color-accent-blue);
+  filter: brightness(0.9);
+}
+
+/*   RESPONSIVE   */
+@media (max-width: 768px) {
+  /* Full width on mobile */
+  .btn-dropdown-mobile-full {
+    display: block;
+  }
+
+  .btn-dropdown-mobile-full .btn {
+    width: 100%;
+  }
+
+  .btn-dropdown-mobile-full .dropdown-menu {
+    left: 0;
+    right: 0;
+    width: auto;
+  }
+
+  /* Stack split buttons */
+  .btn-group-dropdown-mobile-stack {
+    flex-direction: column;
+  }
+
+  .btn-group-dropdown-mobile-stack > .btn {
+    width: 100%;
+    border-right: var(--border-width-medium) solid;
+    border-bottom: none;
+  }
+
+  .btn-group-dropdown-mobile-stack > .btn:not(:last-child) {
+    border-radius: 0;
+  }
+
+  .btn-group-dropdown-mobile-stack > .btn:first-child {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  .btn-group-dropdown-mobile-stack > .btn:last-child {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    margin-left: 0;
+    margin-top: calc(var(--border-width-medium) * -1);
+  }
+}

@@ -1,0 +1,341 @@
+@inherits BaseComponent
+
+<div class="form-group @ContainerClass">
+    @if (!string.IsNullOrEmpty(Label))
+    {
+        <label class="form-label @(Required ? "form-label-required" : "")" for="@Id">@Label</label>
+    }
+
+    <div class="time-picker @CssClass">
+        <div class="time-picker-input-wrapper">
+            <input id="@Id"
+                   type="text"
+                   class="form-input time-picker-input"
+                   value="@GetDisplayValue()"
+                   placeholder="@Placeholder"
+                   disabled="@Disabled"
+                   readonly="true"
+                   @onfocus="OpenPicker"
+                   @attributes="FilteredAttributes" />
+            <span class="time-picker-icon">🕐</span>
+        </div>
+
+        @if (IsPickerOpen)
+        {
+            <div class="time-picker-backdrop" @onclick="ClosePicker"></div>
+            <div class="time-picker-panel">
+                <div class="time-picker-display">
+                    <div class="time-picker-display-value">@GetDisplayValue()</div>
+                </div>
+
+                <div class="time-picker-controls">
+                    <div class="time-picker-column">
+                        <button type="button" class="btn btn-icon time-picker-arrow" @onclick="IncrementHour">▲</button>
+                        <div class="time-picker-value-wrapper">
+                            <input type="number" 
+                                   class="time-picker-value"
+                                   min="@(Use24Hour ? 0 : 1)"
+                                   max="@(Use24Hour ? 23 : 12)"
+                                   @bind="Hour"
+                                   @bind:event="oninput" />
+                        </div>
+                        <button type="button" class="btn btn-icon time-picker-arrow" @onclick="DecrementHour">▼</button>
+                        <div class="time-picker-label">Hour</div>
+                    </div>
+
+                    <div class="time-picker-separator">:</div>
+
+                    <div class="time-picker-column">
+                        <button type="button" class="btn btn-icon time-picker-arrow" @onclick="IncrementMinute">▲</button>
+                        <div class="time-picker-value-wrapper">
+                            <input type="number" 
+                                   class="time-picker-value"
+                                   min="0"
+                                   max="59"
+                                   @bind="Minute"
+                                   @bind:event="oninput" />
+                        </div>
+                        <button type="button" class="btn btn-icon time-picker-arrow" @onclick="DecrementMinute">▼</button>
+                        <div class="time-picker-label">Minute</div>
+                    </div>
+
+                    @if (ShowSeconds)
+                    {
+                        <div class="time-picker-separator">:</div>
+
+                        <div class="time-picker-column">
+                            <button type="button" class="btn btn-icon time-picker-arrow" @onclick="IncrementSecond">▲</button>
+                            <div class="time-picker-value-wrapper">
+                                <input type="number" 
+                                       class="time-picker-value"
+                                       min="0"
+                                       max="59"
+                                       @bind="Second"
+                                       @bind:event="oninput" />
+                            </div>
+                            <button type="button" class="btn btn-icon time-picker-arrow" @onclick="DecrementSecond">▼</button>
+                            <div class="time-picker-label">Second</div>
+                        </div>
+                    }
+
+                    @if (!Use24Hour)
+                    {
+                        <div class="time-picker-column time-picker-period">
+                            <button type="button" 
+                                    class="btn btn-sm @(Period == "AM" ? "btn-primary" : "")"
+                                    @onclick='() => SetPeriod("AM")'>AM</button>
+                            <button type="button" 
+                                    class="btn btn-sm @(Period == "PM" ? "btn-primary" : "")"
+                                    @onclick='() => SetPeriod("PM")'>PM</button>
+                        </div>
+                    }
+                </div>
+
+                <div class="time-picker-presets">
+                    @foreach (var preset in TimePresets)
+                    {
+                        <button type="button" 
+                                class="btn btn-sm time-picker-preset"
+                                @onclick="() => SelectPreset(preset)">
+                            @preset.Label
+                        </button>
+                    }
+                </div>
+
+                <div class="time-picker-footer">
+                    <button type="button" class="btn btn-sm" @onclick="SelectNow">Now</button>
+                    <button type="button" class="btn btn-sm btn-primary" @onclick="ConfirmTime">OK</button>
+                    <button type="button" class="btn btn-sm" @onclick="ClearTime">Clear</button>
+                </div>
+            </div>
+        }
+    </div>
+
+    @if (!string.IsNullOrEmpty(HelpText))
+    {
+        <small class="form-help">@HelpText</small>
+    }
+
+    @if (!string.IsNullOrEmpty(ErrorMessage))
+    {
+        <small class="form-error">@ErrorMessage</small>
+    }
+</div>
+
+@code {
+    [Parameter] public TimeSpan? SelectedTime { get; set; }
+    [Parameter] public EventCallback<TimeSpan?> SelectedTimeChanged { get; set; }
+    [Parameter] public string? Label { get; set; }
+    [Parameter] public string? Placeholder { get; set; } = "Select time";
+    [Parameter] public string? HelpText { get; set; }
+    [Parameter] public string? ErrorMessage { get; set; }
+    [Parameter] public bool Required { get; set; }
+    [Parameter] public bool Disabled { get; set; }
+    [Parameter] public bool Use24Hour { get; set; }
+    [Parameter] public bool ShowSeconds { get; set; }
+    [Parameter] public int MinuteStep { get; set; } = 1;
+    [Parameter] public PickerSize Size { get; set; } = PickerSize.Medium;
+    [Parameter] public ValidationState State { get; set; } = ValidationState.None;
+    [Parameter] public string ContainerClass { get; set; } = "";
+    
+    private string Id { get; set; } = Guid.NewGuid().ToString("N");
+    private bool IsPickerOpen { get; set; }
+    private int Hour { get; set; } = 12;
+    private int Minute { get; set; } = 0;
+    private int Second { get; set; } = 0;
+    private string Period { get; set; } = "AM";
+
+    private List<TimePreset> TimePresets => new List<TimePreset>
+    {
+        new TimePreset { Label = "9:00 AM", Time = new TimeSpan(9, 0, 0) },
+        new TimePreset { Label = "12:00 PM", Time = new TimeSpan(12, 0, 0) },
+        new TimePreset { Label = "3:00 PM", Time = new TimeSpan(15, 0, 0) },
+        new TimePreset { Label = "6:00 PM", Time = new TimeSpan(18, 0, 0) }
+    };
+
+    protected override void OnInitialized()
+    {
+        if (SelectedTime.HasValue)
+        {
+            LoadFromTimeSpan(SelectedTime.Value);
+        }
+    }
+
+    protected override string GetCssClass()
+    {
+        var classes = new List<string>();
+
+        classes.Add(Size switch
+        {
+            PickerSize.Small => "time-picker-sm",
+            PickerSize.Large => "time-picker-lg",
+            _ => ""
+        });
+
+        classes.Add(State switch
+        {
+            ValidationState.Valid => "time-picker-valid",
+            ValidationState.Invalid => "time-picker-invalid",
+            _ => ""
+        });
+
+        if (IsPickerOpen) classes.Add("open");
+
+        return string.Join(" ", classes.Where(c => !string.IsNullOrEmpty(c)));
+    }
+
+    private string GetDisplayValue()
+    {
+        if (!SelectedTime.HasValue)
+            return "";
+
+        var ts = SelectedTime.Value;
+        if (Use24Hour)
+        {
+            return ShowSeconds 
+                ? $"{ts.Hours:D2}:{ts.Minutes:D2}:{ts.Seconds:D2}"
+                : $"{ts.Hours:D2}:{ts.Minutes:D2}";
+        }
+        else
+        {
+            var hour12 = ts.Hours == 0 ? 12 : (ts.Hours > 12 ? ts.Hours - 12 : ts.Hours);
+            var period = ts.Hours >= 12 ? "PM" : "AM";
+            return ShowSeconds 
+                ? $"{hour12:D2}:{ts.Minutes:D2}:{ts.Seconds:D2} {period}"
+                : $"{hour12:D2}:{ts.Minutes:D2} {period}";
+        }
+    }
+
+    private void OpenPicker()
+    {
+        if (!Disabled)
+        {
+            IsPickerOpen = true;
+            if (SelectedTime.HasValue)
+            {
+                LoadFromTimeSpan(SelectedTime.Value);
+            }
+        }
+    }
+
+    private void ClosePicker()
+    {
+        IsPickerOpen = false;
+    }
+
+    private void LoadFromTimeSpan(TimeSpan time)
+    {
+        if (Use24Hour)
+        {
+            Hour = time.Hours;
+        }
+        else
+        {
+            Hour = time.Hours == 0 ? 12 : (time.Hours > 12 ? time.Hours - 12 : time.Hours);
+            Period = time.Hours >= 12 ? "PM" : "AM";
+        }
+        Minute = time.Minutes;
+        Second = time.Seconds;
+    }
+
+    private TimeSpan GetTimeSpan()
+    {
+        int hours = Hour;
+        if (!Use24Hour)
+        {
+            if (Period == "PM" && hours != 12)
+                hours += 12;
+            else if (Period == "AM" && hours == 12)
+                hours = 0;
+        }
+
+        return new TimeSpan(hours, Minute, Second);
+    }
+
+    private void IncrementHour()
+    {
+        if (Use24Hour)
+        {
+            Hour = (Hour + 1) % 24;
+        }
+        else
+        {
+            Hour = Hour == 12 ? 1 : Hour + 1;
+        }
+    }
+
+    private void DecrementHour()
+    {
+        if (Use24Hour)
+        {
+            Hour = Hour == 0 ? 23 : Hour - 1;
+        }
+        else
+        {
+            Hour = Hour == 1 ? 12 : Hour - 1;
+        }
+    }
+
+    private void IncrementMinute()
+    {
+        Minute = (Minute + MinuteStep) % 60;
+    }
+
+    private void DecrementMinute()
+    {
+        Minute = Minute - MinuteStep;
+        if (Minute < 0)
+            Minute = 60 + Minute;
+    }
+
+    private void IncrementSecond()
+    {
+        Second = (Second + 1) % 60;
+    }
+
+    private void DecrementSecond()
+    {
+        Second = Second == 0 ? 59 : Second - 1;
+    }
+
+    private void SetPeriod(string period)
+    {
+        Period = period;
+    }
+
+    private async Task SelectPreset(TimePreset preset)
+    {
+        LoadFromTimeSpan(preset.Time);
+        await ConfirmTime();
+    }
+
+    private async Task SelectNow()
+    {
+        var now = DateTime.Now.TimeOfDay;
+        LoadFromTimeSpan(now);
+        await ConfirmTime();
+    }
+
+    private async Task ConfirmTime()
+    {
+        SelectedTime = GetTimeSpan();
+        await SelectedTimeChanged.InvokeAsync(SelectedTime);
+        IsPickerOpen = false;
+    }
+
+    private async Task ClearTime()
+    {
+        SelectedTime = null;
+        await SelectedTimeChanged.InvokeAsync(SelectedTime);
+        IsPickerOpen = false;
+    }
+
+    public enum PickerSize { Small, Medium, Large }
+    public enum ValidationState { None, Valid, Invalid }
+
+    private class TimePreset
+    {
+        public string Label { get; set; } = "";
+        public TimeSpan Time { get; set; }
+    }
+}

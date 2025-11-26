@@ -1,0 +1,176 @@
+/**
+ * Wireframe UI Framework
+ * Comic Theme
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;700&display=swap');
+
+/** 1. CORE VARIABLE OVERRIDES **/
+:root {
+    /* Typography: Comic Book Lettering */
+    --font-family-sans: 'Bangers', cursive; /* For headings */
+    --font-family-body: 'Inter', sans-serif; /* For readable body copy */
+
+    /* Color Palette: Newsprint & Primary Inks */
+    --color-bg-primary: #fdf4d9;      /* Aged paper/newsprint */
+    --color-bg-secondary: #f7e9b9;    /* Slightly darker paper */
+    --color-bg-tertiary: #f0dd98;
+
+    --color-text-primary: #000000;     /* Heavy black ink */
+    --color-text-secondary: #444444;
+    --color-text-tertiary: #777777;
+    --color-text-inverse: #FFFFFF;
+
+    /* Accents: Classic CMYK-style comic colors */
+    --color-accent-blue: #2E86C1;      /* Bold Blue */
+    --color-accent-green: #28B463;     /* Comic Green */
+    --color-accent-red: #E74C3C;       /* Action Red */
+    --color-accent-yellow: #F1C40F;    /* Bright Yellow */
+
+    /* Borders: Thick, Inked Lines */
+    --color-border-primary: #000000;
+    --color-border-secondary: #333333;
+    --color-border-active: var(--color-accent-red);
+
+    /* Geometry: Sharp Angles Only */
+    --border-radius-sm: 0;
+    --border-radius-md: 0;
+    --border-radius-lg: 0;
+    --border-width-medium: 2px;
+    --border-width-thick: 4px;
+}
+
+/** 2. GLOBAL STYLES & EFFECTS **/
+
+body {
+    background-color: var(--color-bg-primary);
+    font-family: var(--font-family-body);
+}
+
+h1, h2, h3, h4, h5, h6, .navbar-brand, .card-title, .modal-title, .dialog-title, .panel-title {
+    font-family: var(--font-family-sans);
+    letter-spacing: 0.1em;
+    -webkit-text-stroke: 1px black; /* Add a thin black outline to text */
+    text-stroke: 1px black;
+    color: var(--color-accent-yellow);
+    text-shadow: 2px 2px 0 #000; /* Hard shadow for titles */
+}
+
+/* Hard offset shadow for a layered, pop-out effect on panels */
+.card, .modal-content, .dialog, .accordion, .panel, .toast, .dropdown-menu, .chart, .richtext-container {
+    border: 2px solid #000;
+    box-shadow: 5px 5px 0 #000;
+    transition: all 0.1s ease-out;
+}
+.card:hover, .panel:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 8px 8px 0 #000;
+}
+
+/* Ben-Day Dot Pattern for texture */
+.ben-day-dots {
+    background-color: var(--color-accent-red);
+    background-image: radial-gradient(circle, #000 20%, transparent 25%);
+    background-size: 10px 10px;
+}
+
+/** 3. COMPONENT-SPECIFIC STYLING **/
+
+/* Headers */
+.card-header, .panel-header, .modal-header, .dialog-header, .toast-header {
+    border-bottom: 2px solid #000;
+}
+
+/* Buttons */
+.btn {
+    font-family: var(--font-family-sans);
+    letter-spacing: 0.08em;
+    border: 2px solid #000;
+    box-shadow: 3px 3px 0 #000;
+    color: var(--color-text-primary);
+    font-size: 1.1rem;
+    padding-top: 0.3rem; /* Adjust padding for Bangers font */
+}
+.btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 #000;
+}
+.btn:active {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 #000;
+    transition: all 0.05s;
+}
+.btn.btn-primary {
+    background-color: var(--color-accent-blue);
+    color: var(--color-text-inverse);
+}
+.btn.btn-filled.btn-primary:hover {
+    background: var(--color-bg-primary);
+    color: var(--color-text-primary);
+}
+
+/* Forms */
+.form-input, .form-textarea, .form-select {
+    border: 2px solid #000;
+    box-shadow: inset 2px 2px 0 rgba(0,0,0,0.1);
+}
+.form-input:focus, .form-textarea:focus, .form-select:focus {
+    box-shadow: 0 0 0 3px var(--color-accent-yellow);
+    border-color: #000;
+}
+.form-checkbox input[type="checkbox"]:checked {
+    background-color: var(--color-accent-red);
+    border-color: #000;
+}
+.form-radio input[type="radio"]:checked {
+    background-image: radial-gradient(circle, #000 0%, #000 40%, transparent 40%);
+    border-color: #000;
+}
+
+/* Alerts & Toasts */
+.alert-success {
+    background-color: var(--color-bg-secondary);
+    border: 2px solid #000;
+}
+.alert-warning {
+    background-color: var(--color-accent-yellow);
+    border: 2px solid #000;
+    color: #000;
+}
+.alert-error {
+    /* Use Ben-Day dots for errors */
+    background-color: var(--color-accent-red);
+    background-image: radial-gradient(circle, rgba(0,0,0,0.5) 20%, transparent 25%);
+    background-size: 10px 10px;
+    border: 2px solid #000;
+    color: #fff;
+    text-shadow: 1px 1px 0 #000;
+}
+
+/* Tables */
+.table {
+    border: 2px solid #000;
+}
+.table > thead > tr > th {
+    border-bottom: 4px double #000;
+}
+.table-striped > tbody > tr:nth-of-type(odd) {
+    background-color: transparent;
+    background-image: radial-gradient(circle, rgba(0,0,0,0.1) 1px, transparent 1px);
+    background-size: 5px 5px;
+}
+
+/* Progress & Spinners */
+.progress {
+    border: 2px solid #000;
+    padding: 2px;
+}
+.progress-bar-striped {
+    background-image: linear-gradient(45deg, rgba(0,0,0,.25) 25%, transparent 25%, transparent 50%, rgba(0,0,0,.25) 50%, rgba(0,0,0,.25) 75%, transparent 75%, transparent);
+}
+.spinner {
+    border-width: 4px;
+    border-style: dashed;
+    border-color: var(--color-text-primary);
+    border-top-color: transparent;
+}

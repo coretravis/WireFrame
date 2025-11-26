@@ -1,0 +1,201 @@
+@page "/installation"
+
+<PageTitle>Installation - WireFrameUI</PageTitle>
+
+<WfContainer>
+    <h1>Installation</h1>
+    <p>Get started with WireFrameUI in your .NET Blazor project using NuGet packages.</p>
+
+    <WfDivider />
+    <div class="mb-xl">
+        <h2>Step 1: Install NuGet Packages</h2>
+        <p>Install the WireFrameUI packages via NuGet Package Manager or the .NET CLI:</p>
+        
+        <h3 class="mt-md">Core Framework Package</h3>
+        <WfCard>
+            <pre><code>dotnet add package WireFrame.UI</code></pre>
+        </WfCard>
+        
+        <h3 class="mt-md">Icons Package (Optional)</h3>
+        <WfCard>
+            <pre><code>dotnet add package WireFrame.UI.Icons</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Step 2: Add CSS References</h2>
+
+        <p>For simplicity, reference the bundled css file in your <code>wwwroot/index.html</code>:</p>
+        <WfCard>
+            <pre class="mb-2"><code>&lt;!-- WireFrameUI Bundled Styles --&gt;
+&lt;link href="_content/WireFrame.UI/css/wireframe/bundle.css" rel="stylesheet" /&gt;
+&lt;!-- Or use the minified version for production --&gt;
+&lt;link href="_content/WireFrame.UI/css/wireframe/bundle.min.css" rel="stylesheet" /&gt;
+            </code></pre>
+        </WfCard>
+        <p>For advanced/specific usage, add any of the following CSS references to your <code>wwwroot/index.html</code>:</p>
+
+        <WfCard>
+            <pre class="mb-2"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8" /&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+    
+    &lt;!-- Wireframe UI Base (Required) --&gt;
+    &lt;link href="_content/WireFrame.UI/css/wireframe/base.css" rel="stylesheet" /&gt;
+    &lt;link href="_content/WireFrame.UI/css/wireframe/base_mobile.css" rel="stylesheet" /&gt;
+    
+    &lt;!-- Wireframe UI Components (Add as needed) --&gt;
+    &lt;link href="_content/WireFrame.UI/css/wireframe/buttons.css" rel="stylesheet" /&gt;
+    &lt;link href="_content/WireFrame.UI/css/wireframe/buttons_mobile.css" rel="stylesheet" /&gt;
+    &lt;link href="_content/WireFrame.UI/css/wireframe/cards.css" rel="stylesheet" /&gt;
+    &lt;link href="_content/WireFrame.UI/css/wireframe/cards.mobile.css" rel="stylesheet" /&gt;
+    &lt;link href="_content/WireFrame.UI/css/wireframe/forms.css" rel="stylesheet" /&gt;
+    &lt;link href="_content/WireFrame.UI/css/wireframe/forms.mobile.css" rel="stylesheet" /&gt;
+    &lt;link href="_content/WireFrame.UI/css/wireframe/navigation.css" rel="stylesheet" /&gt;
+    &lt;link href="_content/WireFrame.UI/css/wireframe/navigation_mobile.css" rel="stylesheet" /&gt;
+    &lt;link href="_content/WireFrame.UI/css/wireframe/modals.css" rel="stylesheet" /&gt;
+    &lt;link href="_content/WireFrame.UI/css/wireframe/modals.mobile.css" rel="stylesheet" /&gt;
+    &lt;link href="_content/WireFrame.UI/css/wireframe/tables.css" rel="stylesheet" /&gt;
+    &lt;link href="_content/WireFrame.UI/css/wireframe/tables.mobile.css" rel="stylesheet" /&gt;
+    &lt;link href="_content/WireFrame.UI/css/wireframe/alerts.css" rel="stylesheet" /&gt;
+    &lt;link href="_content/WireFrame.UI/css/wireframe/alerts.mobile.css" rel="stylesheet" /&gt;
+    &lt;link href="_content/WireFrame.UI/css/wireframe/badges.css" rel="stylesheet" /&gt;
+    &lt;link href="_content/WireFrame.UI/css/wireframe/badges.mobile.css" rel="stylesheet" /&gt;
+    &lt;link href="_content/WireFrame.UI/css/wireframe/dropdowns.css" rel="stylesheet" /&gt;
+    &lt;link href="_content/WireFrame.UI/css/wireframe/dropdowns.mobile.css" rel="stylesheet" /&gt;
+    &lt;link href="_content/WireFrame.UI/css/wireframe/progress.css" rel="stylesheet" /&gt;
+    &lt;link href="_content/WireFrame.UI/css/wireframe/progress.mobile.css" rel="stylesheet" /&gt;
+    &lt;link href="_content/WireFrame.UI/css/wireframe/accordions.css" rel="stylesheet" /&gt;
+    &lt;link href="_content/WireFrame.UI/css/wireframe/accordions.mobile.css" rel="stylesheet" /&gt;
+    &lt;link href="_content/WireFrame.UI/css/wireframe/thumbnails.css" rel="stylesheet" /&gt;
+    &lt;link href="_content/WireFrame.UI/css/wireframe/thumbnails.mobile.css" rel="stylesheet" /&gt;
+    &lt;link href="_content/WireFrame.UI/css/wireframe/pager.css" rel="stylesheet" /&gt;
+    &lt;link href="_content/WireFrame.UI/css/wireframe/pager.mobile.css" rel="stylesheet" /&gt;
+    &lt;link href="_content/WireFrame.UI/css/wireframe/carousel.css" rel="stylesheet" /&gt;
+    &lt;link href="_content/WireFrame.UI/css/wireframe/carousel.mobile.css" rel="stylesheet" /&gt;
+    &lt;link href="_content/WireFrame.UI/css/wireframe/charts.css" rel="stylesheet" /&gt;
+    &lt;link href="_content/WireFrame.UI/css/wireframe/charts.mobile.css" rel="stylesheet" /&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div id="app"&gt;&lt;/div&gt;
+    &lt;script src="_framework/blazor.webassembly.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </WfCard>
+        <WfAlert Variant="WfAlert.AlertVariant.Warning" class="mt-md">
+            <strong>Note:</strong> Only include the CSS files for components you're using to minimize bundle size.
+        </WfAlert>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Step 3: Update _Imports.razor</h2>
+        <p>Add the following to your project's <code>_Imports.razor</code>:</p>
+        <WfCard>
+            <pre><code>@using System.Net.Http
+@@using System.Net.Http.Json
+@@using Microsoft.AspNetCore.Components.Forms
+@@using Microsoft.AspNetCore.Components.Routing
+@@using Microsoft.AspNetCore.Components.Web
+@@using WireFrame.UI
+@@using WireFrame.UI.Components
+@@using WireFrame.UI.Icons</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Step 4: Configure Services (Optional)</h2>
+        <p>If using dialog services or other injectable services, register them in your <code>Program.cs</code>:</p>
+        <WfCard>
+            <pre><code>using WireFrame.UI.Services;
+
+var builder = WebAssemblyHostBuilder.CreateDefault(args);
+builder.RootComponents.Add&lt;App&gt;("#app");
+
+// Add WireFrame UI services
+builder.Services.AddWireFrameUI();
+
+await builder.Build().RunAsync();</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Quick Start Example</h2>
+        <p>Create a new page and start using WireFrameUI components:</p>
+        <WfCard>
+            <pre><code>@@page "/example"
+
+&lt;PageTitle&gt;Example Page&lt;/PageTitle&gt;
+
+&lt;WfContainer&gt;
+    &lt;WfRow Gap="WfRow.GapSize.Medium"&gt;
+        &lt;WfColumn Span="12"&gt;
+            &lt;WfCard Title="Welcome to WireFrameUI" Accent="true"&gt;
+                &lt;p&gt;Start building beautiful Blazor applications!&lt;/p&gt;
+                &lt;WfButton Variant="WfButton.ButtonVariant.Primary" 
+                          Filled="true"&gt;
+                    Get Started
+                &lt;/WfButton&gt;
+            &lt;/WfCard&gt;
+        &lt;/WfColumn&gt;
+    &lt;/WfRow&gt;
+&lt;/WfContainer&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Requirements</h2>
+        <WfRow Gap="WfRow.GapSize.Medium">
+            <WfColumn Md="6">
+                <WfCard Title="Framework" Accent="true">
+                    <ul>
+                        <li>.NET 9 +</li>
+                        <li>Blazor WebAssembly</li>
+                        
+                    </ul>
+                </WfCard>
+            </WfColumn>
+            <WfColumn Md="6">
+                <WfCard Title="Dependencies" Accent="true">
+                    <ul>
+                        <li>None - Pure C# and CSS</li>
+                        <li>No JavaScript libraries required</li>
+                        <li>Zero external dependencies</li>
+                    </ul>
+                </WfCard>
+            </WfColumn>
+        </WfRow>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Package Information</h2>
+        <WfCard>
+            <h4>WireFrame.UI</h4>
+            <p>Core framework package containing all UI components, layout system, and styling.</p>
+            <ul>
+                <li>Over 50 components</li>
+                <li>Responsive grid system</li>
+                <li>Form components with validation</li>
+                <li>Data visualization charts</li>
+            </ul>
+        </WfCard>
+        <WfCard class="mt-md">
+            <h4>WireFrame.UI.Icons</h4>
+            <p>Icon library with 100+ flat design SVG icons.</p>
+            <ul>
+                <li>Interface icons</li>
+                <li>Action icons</li>
+                <li>System status icons</li>
+                <li>Navigation icons</li>
+                <li>Customizable (size, color)</li>
+            </ul>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <WfAlert Variant="WfAlert.AlertVariant.Success">
+            <strong>You're good to go!</strong> Head over to the <WfLink Href="/components/buttons">Components</WfLink> section to explore what you can build.
+        </WfAlert>
+    </div>
+</WfContainer>

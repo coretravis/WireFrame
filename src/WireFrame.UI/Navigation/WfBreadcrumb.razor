@@ -1,0 +1,11 @@
+@inherits BaseComponent
+
+<nav class="breadcrumb" aria-label="breadcrumb" @attributes="FilteredAttributes">
+    <ol class="breadcrumb-list">
+        @ChildContent
+    </ol>
+</nav>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }    
+}

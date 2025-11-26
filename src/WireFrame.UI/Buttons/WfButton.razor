@@ -1,0 +1,72 @@
+@inherits BaseComponent
+
+<button type="@Type"
+        class="@CssClass"
+        disabled="@Disabled"
+        @onclick="OnClick"
+        @attributes="FilteredAttributes">
+    @if (!string.IsNullOrEmpty(Icon) && IconPosition == IconPlacement.Left)
+    {
+        <span>@Icon</span>
+    }
+    @ChildContent
+    @if (!string.IsNullOrEmpty(Icon) && IconPosition == IconPlacement.Right)
+    {
+        <span>@Icon</span>
+    }
+</button>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public string? Icon { get; set; }
+    [Parameter] public IconPlacement IconPosition { get; set; } = IconPlacement.Left;
+    [Parameter] public ButtonVariant Variant { get; set; } = ButtonVariant.Default;
+    [Parameter] public ButtonSize Size { get; set; } = ButtonSize.Medium;
+    [Parameter] public bool Filled { get; set; }
+    [Parameter] public bool Ghost { get; set; }
+    [Parameter] public bool Loading { get; set; }
+    [Parameter] public bool Disabled { get; set; }
+    [Parameter] public bool FullWidthMobile { get; set; }
+    [Parameter] public bool IconOnly { get; set; }
+    [Parameter] public string Type { get; set; } = "button";
+    [Parameter] public EventCallback<MouseEventArgs> OnClick { get; set; }
+    
+
+    protected override string GetCssClass()
+    {
+        var classes = new List<string> { "btn" };
+
+        if (IconOnly)
+            classes.Add("btn-icon");
+
+        classes.Add(Variant switch
+        {
+            ButtonVariant.Primary => "btn-primary",
+            ButtonVariant.Success => "btn-success",
+            ButtonVariant.Warning => "btn-warning",
+            ButtonVariant.Error => "btn-error",
+            ButtonVariant.Secondary => "btn-secondary",
+            ButtonVariant.Ghost => "btn-ghost",
+            _ => ""
+        });
+
+        classes.Add(Size switch
+        {
+            ButtonSize.Small => "btn-sm",
+            ButtonSize.Large => "btn-lg",
+            ButtonSize.ExtraLarge => "btn-xl",
+            _ => ""
+        });
+
+        if (Filled) classes.Add("btn-filled");
+        if (Ghost) classes.Add("btn-ghost");
+        if (Loading) classes.Add("loading");
+        if (FullWidthMobile) classes.Add("btn-mobile-block");
+
+        return string.Join(" ", classes.Where(c => !string.IsNullOrEmpty(c)));
+    }
+
+    public enum ButtonVariant { Default, Primary, Success, Warning, Error, Secondary, Ghost }
+    public enum ButtonSize { Small, Medium, Large, ExtraLarge }
+    public enum IconPlacement { Left, Right }
+}

@@ -1,0 +1,198 @@
+/**
+ * Wireframe UI Framework
+ * Pager Component - Simplified pagination
+ */
+
+/*   BASE PAGER   */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-md) 0;
+  list-style: none;
+  margin: 0;
+}
+
+.pager-item {
+  display: inline-block;
+}
+
+.pager-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  background-color: transparent;
+  border: var(--border-width-medium) solid var(--color-border-primary);
+  transition: all var(--transition-fast);
+  cursor: pointer;
+}
+
+.pager-link:hover {
+  color: var(--color-text-primary);
+  border-color: var(--color-text-primary);
+}
+
+.pager-link:focus {
+  outline: var(--border-width-medium) solid var(--color-accent-blue);
+  outline-offset: 2px;
+}
+
+.pager-link:active {
+  transform: translateY(1px);
+}
+
+/*   PAGER STATES   */
+.pager-item.disabled .pager-link {
+  color: var(--color-text-tertiary);
+  border-color: var(--color-border-primary);
+  opacity: 0.4;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+/*   PAGER VARIANTS   */
+.pager-primary .pager-link {
+  border-color: var(--color-accent-blue);
+  color: var(--color-accent-blue);
+}
+
+.pager-primary .pager-link:hover {
+  background-color: var(--color-accent-blue);
+  color: var(--color-text-inverse);
+}
+
+/*   PAGER WITH ARROWS   */
+.pager-link-prev::before {
+  content: '←';
+  margin-right: var(--spacing-xs);
+}
+
+.pager-link-next::after {
+  content: '→';
+  margin-left: var(--spacing-xs);
+}
+
+/*   PAGER SIZES   */
+.pager-sm .pager-link {
+  padding: var(--spacing-xs) var(--spacing-md);
+  font-size: var(--font-size-sm);
+}
+
+.pager-lg .pager-link {
+  padding: var(--spacing-md) var(--spacing-xl);
+  font-size: var(--font-size-lg);
+}
+
+/*   PAGER CENTERED   */
+.pager-centered {
+  justify-content: center;
+  gap: var(--spacing-md);
+}
+
+/*   PAGER FULL WIDTH   */
+.pager-justified .pager-item {
+  flex: 1;
+}
+
+.pager-justified .pager-link {
+  width: 100%;
+  justify-content: center;
+}
+
+/*   PAGER WITH LABEL   */
+.pager-labeled {
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  align-items: stretch;
+}
+
+.pager-labeled .pager-item {
+  width: 100%;
+}
+
+.pager-labeled .pager-link {
+  width: 100%;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  padding: var(--spacing-md);
+}
+
+.pager-label {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-normal);
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--spacing-xs);
+}
+
+/*   PAGER COMPACT   */
+.pager-compact {
+  gap: var(--spacing-sm);
+}
+
+.pager-compact .pager-link {
+  padding: var(--spacing-xs) var(--spacing-sm);
+}
+
+/*   PAGER FILLED   */
+.pager-filled .pager-link {
+  background-color: var(--color-bg-secondary);
+  border-color: var(--color-border-primary);
+}
+
+.pager-filled .pager-link:hover {
+  background-color: var(--color-bg-tertiary);
+  border-color: var(--color-border-secondary);
+}
+
+/*   PAGER WITH INFO   */
+.pager-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.pager-status {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--spacing-sm);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  border-top: var(--border-width-thin) solid var(--color-border-primary);
+  border-bottom: var(--border-width-thin) solid var(--color-border-primary);
+}
+
+/*   RESPONSIVE   */
+@media (max-width: 768px) {
+  .pager {
+    gap: var(--spacing-sm);
+  }
+
+  .pager-link {
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: var(--font-size-sm);
+  }
+
+  /* Stack on small screens */
+  .pager-mobile-stack {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  .pager-mobile-stack .pager-item {
+    width: 100%;
+  }
+
+  .pager-mobile-stack .pager-link {
+    width: 100%;
+    justify-content: center;
+  }
+}

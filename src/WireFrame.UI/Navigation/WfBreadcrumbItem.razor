@@ -1,0 +1,27 @@
+@inherits BaseComponent
+
+<li class="@CssClass" @attributes="FilteredAttributes">
+    @if (Active || string.IsNullOrEmpty(Href))
+    {
+        @ChildContent
+    }
+    else
+    {
+        <a href="@Href" class="breadcrumb-link">@ChildContent</a>
+    }
+</li>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public string? Href { get; set; }
+    [Parameter] public bool Active { get; set; }
+    
+    protected override string GetCssClass()
+    {
+        var classes = new List<string> { "breadcrumb-item" };
+
+        if (Active) classes.Add("active");
+
+        return string.Join(" ", classes);
+    }
+}

@@ -1,0 +1,396 @@
+@page "/components/toast"
+@inject WfToastService ToastService
+
+<PageTitle>Toast - WireFrameUI</PageTitle>
+
+<h1>Toast Notifications</h1>
+<p>Lightweight notifications that appear temporarily.</p>
+
+<WfDivider />
+
+<WfContainer>
+    <div class="mb-xl">
+        <h2>Basic Toast</h2>
+        <div class="example-box">
+            <WfButton Variant="WfButton.ButtonVariant.Primary" Filled="true" OnClick="ShowBasicToast">
+                <WfIcon Category="WfIcon.IconCategory.Communication" Name="Bell" Size="16" />
+                Show Toast
+            </WfButton>
+        </div>
+        <WfCard>
+            <pre><code>@@inject WfToastService ToastService
+
+&lt;WfButton OnClick="ShowBasicToast"&gt;Show Toast&lt;/WfButton&gt;
+
+@@code {
+    private void ShowBasicToast()
+    {
+        ToastService.ShowInfo("This is a toast notification!");
+    }
+}</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Toast Variants</h2>
+        <div class="example-box">
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <WfButton Variant="WfButton.ButtonVariant.Success" OnClick="ShowSuccessToast">Success</WfButton>
+                <WfButton Variant="WfButton.ButtonVariant.Warning" OnClick="ShowWarningToast">Warning</WfButton>
+                <WfButton Variant="WfButton.ButtonVariant.Error" OnClick="ShowErrorToast">Error</WfButton>
+                <WfButton Variant="WfButton.ButtonVariant.Default" OnClick="ShowInfoToast">Info</WfButton>
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>private void ShowSuccessToast()
+            {
+                ToastService.ShowSuccess("Operation completed successfully!");
+            }
+
+            private void ShowErrorToast()
+            {
+                ToastService.ShowError("Something went wrong!");
+            }
+
+            private void ShowWarningToast()
+            {
+                ToastService.ShowWarning("Please review your input.");
+            }
+
+            private void ShowInfoToast()
+            {
+                ToastService.ShowInfo("Here is some useful information.");
+            }
+            </code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Toast with Custom Title</h2>
+        <div class="example-box">
+            <WfButton OnClick="ShowCustomTitleToast">Show Toast with Custom Title</WfButton>
+        </div>
+        <WfCard>
+            <pre><code>private void ShowCustomTitleToast()
+{
+    ToastService.ShowSuccess(
+        "Your changes have been saved successfully.",
+        "Data Saved"
+    );
+}</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Toast Duration</h2>
+        <div class="example-box">
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <WfButton OnClick="ShowShortToast">Short (2s)</WfButton>
+                <WfButton OnClick="ShowMediumToast">Medium (5s)</WfButton>
+                <WfButton OnClick="ShowLongToast">Long (10s)</WfButton>
+                <WfButton OnClick="ShowPersistentToast">Persistent</WfButton>
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>private void ShowShortToast()
+{
+    ToastService.ShowInfo(
+        "This will disappear in 2 seconds",
+        "Quick Message",
+        autoHide: 2000
+    );
+}
+
+private void ShowLongToast()
+{
+    ToastService.ShowWarning(
+        "This will stay for 10 seconds",
+        "Long Duration",
+        autoHide: 10000
+    );
+}
+
+private void ShowPersistentToast()
+{
+    ToastService.ShowWarning(
+        "This will stay until dismissed",
+        "Persistent",
+        autoHide: 0
+    );
+}</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Custom Toast Notification</h2>
+        <div class="example-box">
+            <WfButton OnClick="ShowCustomToast">Show Custom Toast</WfButton>
+        </div>
+        <WfCard>
+            <pre><code>private void ShowCustomToast()
+{
+    var notification = new ToastNotification
+    {
+        Title = "Custom Toast",
+        Message = "This is a fully customized toast notification.",
+        Variant = ToastVariant.Primary,
+        AutoHideDuration = 4000,
+        Dismissible = true
+    };
+    
+    ToastService.ShowToast(notification);
+}</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Non-Dismissible Toast</h2>
+        <div class="example-box">
+            <WfButton OnClick="ShowNonDismissibleToast">Show Non-Dismissible Toast</WfButton>
+        </div>
+        <WfCard>
+            <pre><code>private void ShowNonDismissibleToast()
+{
+    var notification = new ToastNotification
+    {
+        Title = "Auto-Close Only",
+        Message = "This toast cannot be manually dismissed.",
+        Variant = ToastVariant.Info,
+        AutoHideDuration = 3000,
+        Dismissible = false
+    };
+    
+    ToastService.ShowToast(notification);
+}</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Multiple Toasts</h2>
+        <div class="example-box">
+            <WfButton OnClick="ShowMultipleToasts" Variant="WfButton.ButtonVariant.Primary" Filled="true">
+                Show Multiple Toasts
+            </WfButton>
+        </div>
+        <WfCard>
+            <pre><code>private void ShowMultipleToasts()
+{
+    ToastService.ShowInfo("First notification");
+    ToastService.ShowSuccess("Second notification");
+    ToastService.ShowWarning("Third notification");
+}</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Clear All Toasts</h2>
+        <div class="example-box">
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <WfButton OnClick="ShowMultipleToasts">Show Multiple</WfButton>
+                <WfButton OnClick="ClearAllToasts" Variant="WfButton.ButtonVariant.Error">
+                    <WfIcon Category="WfIcon.IconCategory.Actions" Name="Trash" Size="16" />
+                    Clear All
+                </WfButton>
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>private void ClearAllToasts()
+{
+    ToastService.ClearAll();
+}</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Toast Positions</h2>
+        <div class="example-box">
+            <p style="margin-bottom: var(--spacing-md); color: var(--color-text-secondary);">
+                Configure the toast container position in your layout file:
+            </p>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <WfButton OnClick="ShowTopLeftToast">Top Left</WfButton>
+                <WfButton OnClick="ShowTopCenterToast">Top Center</WfButton>
+                <WfButton OnClick="ShowTopRightToast">Top Right</WfButton>
+                <WfButton OnClick="ShowBottomLeftToast">Bottom Left</WfButton>
+                <WfButton OnClick="ShowBottomCenterToast">Bottom Center</WfButton>
+                <WfButton OnClick="ShowBottomRightToast">Bottom Right</WfButton>
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>&lt;!-- In your layout file --&gt;
+&lt;WfToast Position="ToastPosition.TopRight" /&gt;
+
+&lt;!-- Or other positions --&gt;
+&lt;WfToast Position="ToastPosition.BottomCenter" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Usage in Layout</h2>
+        <WfCard>
+            <pre><code>&lt;!-- Add to your layout file (e.g., MainLayout.razor) --&gt;
+@@inject WfToastService ToastService
+
+&lt;!-- Add toast container at the bottom of your layout --&gt;
+&lt;WfToast Position="ToastPosition.TopRight" /&gt;
+
+&lt;!-- Your layout content --&gt;
+@@Body</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Parameters</h2>
+        <WfCard Title="WfToast Component">
+            <ul>
+                <li><code>Position</code> (ToastPosition enum) - Toast container position (TopLeft, TopCenter, TopRight, BottomLeft, BottomCenter, BottomRight)</li>
+            </ul>
+        </WfCard>
+        <WfCard Title="WfToastService Methods">
+            <ul>
+                <li><code>ShowSuccess(message, title?, autoHide?)</code> - Show success toast (default autoHide: 5000ms)</li>
+                <li><code>ShowError(message, title?, autoHide?)</code> - Show error toast (default autoHide: 5000ms)</li>
+                <li><code>ShowWarning(message, title?, autoHide?)</code> - Show warning toast (default autoHide: 5000ms)</li>
+                <li><code>ShowInfo(message, title?, autoHide?)</code> - Show info toast (default autoHide: 5000ms)</li>
+                <li><code>ShowToast(ToastNotification)</code> - Show custom toast notification</li>
+                <li><code>RemoveToast(Guid id)</code> - Manually remove a toast by ID</li>
+                <li><code>ClearAll()</code> - Remove all active toasts</li>
+            </ul>
+        </WfCard>
+        <WfCard Title="ToastNotification Properties">
+            <ul>
+                <li><code>Id</code> (Guid) - Unique identifier (auto-generated)</li>
+                <li><code>Title</code> (string) - Toast title</li>
+                <li><code>Message</code> (string) - Toast message content</li>
+                <li><code>Variant</code> (ToastVariant enum) - Toast variant (Primary, Success, Warning, Error, Info)</li>
+                <li><code>Position</code> (ToastPosition enum) - Toast position (not used in current implementation)</li>
+                <li><code>AutoHideDuration</code> (int) - Auto-hide duration in milliseconds (0 for persistent, default: 5000)</li>
+                <li><code>Dismissible</code> (bool) - Whether toast can be manually dismissed (default: true)</li>
+            </ul>
+        </WfCard>
+    </div>
+</WfContainer>
+
+<WfToast Position="ToastPosition.TopRight" />
+
+@code {
+    private void ShowBasicToast()
+    {
+        ToastService.ShowInfo("This is a toast notification!");
+    }
+
+    private void ShowSuccessToast()
+    {
+        ToastService.ShowSuccess("Operation completed successfully!");
+    }
+
+    private void ShowWarningToast()
+    {
+        ToastService.ShowWarning("Please review your input.");
+    }
+
+    private void ShowErrorToast()
+    {
+        ToastService.ShowError("Something went wrong!");
+    }
+
+    private void ShowInfoToast()
+    {
+        ToastService.ShowInfo("Here is some useful information.");
+    }
+
+    private void ShowCustomTitleToast()
+    {
+        ToastService.ShowSuccess("Your changes have been saved successfully.", "Data Saved");
+    }
+
+    private void ShowShortToast()
+    {
+        ToastService.ShowInfo("This will disappear in 2 seconds", "Quick Message", autoHide: 2000);
+    }
+
+    private void ShowMediumToast()
+    {
+        ToastService.ShowSuccess("This will stay for 5 seconds", "Medium Duration", autoHide: 5000);
+    }
+
+    private void ShowLongToast()
+    {
+        ToastService.ShowWarning("This will stay for 10 seconds", "Long Duration", autoHide: 10000);
+    }
+
+    private void ShowPersistentToast()
+    {
+        ToastService.ShowWarning("This will stay until you dismiss it", "Persistent", autoHide: 0);
+    }
+
+    private void ShowCustomToast()
+    {
+        var notification = new ToastNotification
+        {
+            Title = "Custom Toast",
+            Message = "This is a fully customized toast notification.",
+            Variant = ToastVariant.Primary,
+            AutoHideDuration = 4000,
+            Dismissible = true
+        };
+        
+        ToastService.ShowToast(notification);
+    }
+
+    private void ShowNonDismissibleToast()
+    {
+        var notification = new ToastNotification
+        {
+            Title = "Auto-Close Only",
+            Message = "This toast cannot be manually dismissed.",
+            Variant = ToastVariant.Info,
+            AutoHideDuration = 3000,
+            Dismissible = false
+        };
+        
+        ToastService.ShowToast(notification);
+    }
+
+    private void ShowMultipleToasts()
+    {
+        ToastService.ShowInfo("First notification");
+        ToastService.ShowSuccess("Second notification");
+        ToastService.ShowWarning("Third notification");
+    }
+
+    private void ClearAllToasts()
+    {
+        ToastService.ClearAll();
+    }
+
+    private void ShowTopLeftToast()
+    {
+        ToastService.ShowInfo("Notification from top left", "Top Left");
+    }
+
+    private void ShowTopCenterToast()
+    {
+        ToastService.ShowSuccess("Notification from top center", "Top Center");
+    }
+
+    private void ShowTopRightToast()
+    {
+        ToastService.ShowInfo("Notification from top right", "Top Right");
+    }
+
+    private void ShowBottomLeftToast()
+    {
+        ToastService.ShowWarning("Notification from bottom left", "Bottom Left");
+    }
+
+    private void ShowBottomCenterToast()
+    {
+        ToastService.ShowError("Notification from bottom center", "Bottom Center");
+    }
+
+    private void ShowBottomRightToast()
+    {
+        ToastService.ShowInfo("Notification from bottom right", "Bottom Right");
+    }
+}

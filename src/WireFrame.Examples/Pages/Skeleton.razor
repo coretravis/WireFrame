@@ -1,0 +1,273 @@
+@page "/components/skeleton"
+
+<PageTitle>Skeleton - WireFrameUI</PageTitle>
+
+<h1>Skeleton Loaders</h1>
+<p>Placeholder loading components for better perceived performance.</p>
+
+<WfDivider />
+
+<WfContainer>
+    <div class="mb-xl">
+        <h2>Skeleton Types</h2>
+        <div class="example-box">
+            <div style="margin-bottom: var(--spacing-xl);">
+                <p style="margin-bottom: var(--spacing-sm); color: var(--color-text-secondary);">Circle</p>
+                <WfSkeleton Type="WfSkeleton.SkeletonType.Circle" />
+            </div>
+            <div style="margin-bottom: var(--spacing-xl);">
+                <p style="margin-bottom: var(--spacing-sm); color: var(--color-text-secondary);">Rectangle</p>
+                <WfSkeleton Type="WfSkeleton.SkeletonType.Rectangle" />
+            </div>
+            <div>
+                <p style="margin-bottom: var(--spacing-sm); color: var(--color-text-secondary);">Text</p>
+                <WfSkeleton Type="WfSkeleton.SkeletonType.Text" Lines="3" />
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfSkeleton Type="WfSkeleton.SkeletonType.Circle" /&gt;
+&lt;WfSkeleton Type="WfSkeleton.SkeletonType.Rectangle" /&gt;
+&lt;WfSkeleton Type="WfSkeleton.SkeletonType.Text" Lines="3" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Skeleton Sizes</h2>
+        <div class="example-box">
+            <div style="margin-bottom: var(--spacing-md);">
+                <p style="margin-bottom: var(--spacing-sm); color: var(--color-text-secondary);">Small</p>
+                <WfSkeleton Type="WfSkeleton.SkeletonType.Circle" Size="WfSkeleton.SkeletonSize.Small" />
+            </div>
+            <div style="margin-bottom: var(--spacing-md);">
+                <p style="margin-bottom: var(--spacing-sm); color: var(--color-text-secondary);">Medium</p>
+                <WfSkeleton Type="WfSkeleton.SkeletonType.Circle" Size="WfSkeleton.SkeletonSize.Medium" />
+            </div>
+            <div style="margin-bottom: var(--spacing-md);">
+                <p style="margin-bottom: var(--spacing-sm); color: var(--color-text-secondary);">Large</p>
+                <WfSkeleton Type="WfSkeleton.SkeletonType.Circle" Size="WfSkeleton.SkeletonSize.Large" />
+            </div>
+            <div>
+                <p style="margin-bottom: var(--spacing-sm); color: var(--color-text-secondary);">Extra Large</p>
+                <WfSkeleton Type="WfSkeleton.SkeletonType.Circle" Size="WfSkeleton.SkeletonSize.ExtraLarge" />
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfSkeleton Type="WfSkeleton.SkeletonType.Circle" 
+            Size="WfSkeleton.SkeletonSize.Small" /&gt;
+&lt;WfSkeleton Type="WfSkeleton.SkeletonType.Circle" 
+            Size="WfSkeleton.SkeletonSize.Medium" /&gt;
+&lt;WfSkeleton Type="WfSkeleton.SkeletonType.Circle" 
+            Size="WfSkeleton.SkeletonSize.Large" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Animation Types</h2>
+        <div class="example-box">
+            <div style="margin-bottom: var(--spacing-md);">
+                <p style="margin-bottom: var(--spacing-sm); color: var(--color-text-secondary);">Wave (Default)</p>
+                <WfSkeleton Type="WfSkeleton.SkeletonType.Rectangle" Animation="WfSkeleton.SkeletonAnimation.Wave" />
+            </div>
+            <div style="margin-bottom: var(--spacing-md);">
+                <p style="margin-bottom: var(--spacing-sm); color: var(--color-text-secondary);">Pulse</p>
+                <WfSkeleton Type="WfSkeleton.SkeletonType.Rectangle" Animation="WfSkeleton.SkeletonAnimation.Pulse" />
+            </div>
+            <div>
+                <p style="margin-bottom: var(--spacing-sm); color: var(--color-text-secondary);">None</p>
+                <WfSkeleton Type="WfSkeleton.SkeletonType.Rectangle" Animation="WfSkeleton.SkeletonAnimation.None" />
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfSkeleton Animation="WfSkeleton.SkeletonAnimation.Wave" /&gt;
+&lt;WfSkeleton Animation="WfSkeleton.SkeletonAnimation.Pulse" /&gt;
+&lt;WfSkeleton Animation="WfSkeleton.SkeletonAnimation.None" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Custom Dimensions</h2>
+        <div class="example-box">
+            <div style="margin-bottom: var(--spacing-md);">
+                <p style="margin-bottom: var(--spacing-sm); color: var(--color-text-secondary);">Custom Width</p>
+                <WfSkeleton Type="WfSkeleton.SkeletonType.Rectangle" Width="200px" Height="40px" />
+            </div>
+            <div>
+                <p style="margin-bottom: var(--spacing-sm); color: var(--color-text-secondary);">Full Width</p>
+                <WfSkeleton Type="WfSkeleton.SkeletonType.Rectangle" Width="100%" Height="60px" />
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfSkeleton Type="WfSkeleton.SkeletonType.Rectangle" 
+            Width="200px" 
+            Height="40px" /&gt;
+&lt;WfSkeleton Width="100%" Height="60px" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Text Lines</h2>
+        <div class="example-box">
+            <div style="margin-bottom: var(--spacing-md);">
+                <p style="margin-bottom: var(--spacing-sm); color: var(--color-text-secondary);">Single Line</p>
+                <WfSkeleton Type="WfSkeleton.SkeletonType.Text" Lines="1" />
+            </div>
+            <div style="margin-bottom: var(--spacing-md);">
+                <p style="margin-bottom: var(--spacing-sm); color: var(--color-text-secondary);">Three Lines (Default)</p>
+                <WfSkeleton Type="WfSkeleton.SkeletonType.Text" Lines="3" />
+            </div>
+            <div>
+                <p style="margin-bottom: var(--spacing-sm); color: var(--color-text-secondary);">Five Lines</p>
+                <WfSkeleton Type="WfSkeleton.SkeletonType.Text" Lines="5" />
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfSkeleton Type="WfSkeleton.SkeletonType.Text" Lines="1" /&gt;
+&lt;WfSkeleton Type="WfSkeleton.SkeletonType.Text" Lines="3" /&gt;
+&lt;WfSkeleton Type="WfSkeleton.SkeletonType.Text" Lines="5" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Card Skeleton</h2>
+        <div class="example-box">
+            <WfCard>
+                <div style="display: flex; gap: var(--spacing-md); margin-bottom: var(--spacing-md);">
+                    <WfSkeleton Type="WfSkeleton.SkeletonType.Circle" Size="WfSkeleton.SkeletonSize.Large" />
+                    <div style="flex: 1;">
+                        <WfSkeleton Type="WfSkeleton.SkeletonType.Text" Lines="2" />
+                    </div>
+                </div>
+                <WfSkeleton Type="WfSkeleton.SkeletonType.Rectangle" Height="200px" />
+                <div style="margin-top: var(--spacing-md);">
+                    <WfSkeleton Type="WfSkeleton.SkeletonType.Text" Lines="3" />
+                </div>
+            </WfCard>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfCard&gt;
+    &lt;div style="display: flex; gap: var(--spacing-md);"&gt;
+        &lt;WfSkeleton Type="WfSkeleton.SkeletonType.Circle" 
+                    Size="WfSkeleton.SkeletonSize.Large" /&gt;
+        &lt;div style="flex: 1;"&gt;
+            &lt;WfSkeleton Type="WfSkeleton.SkeletonType.Text" Lines="2" /&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;WfSkeleton Type="WfSkeleton.SkeletonType.Rectangle" Height="200px" /&gt;
+    &lt;WfSkeleton Type="WfSkeleton.SkeletonType.Text" Lines="3" /&gt;
+&lt;/WfCard&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>List Skeleton</h2>
+        <div class="example-box">
+            @for (int i = 0; i < 3; i++)
+            {
+                <div style="display: flex; align-items: center; gap: var(--spacing-md); margin-bottom: var(--spacing-md); padding: var(--spacing-md); border: 1px solid var(--color-border-primary);">
+                    <WfSkeleton Type="WfSkeleton.SkeletonType.Circle" Size="WfSkeleton.SkeletonSize.Medium" />
+                    <div style="flex: 1;">
+                        <WfSkeleton Type="WfSkeleton.SkeletonType.Text" Lines="2" />
+                    </div>
+                </div>
+            }
+        </div>
+        <WfCard>
+            <pre><code>@@for (int i = 0; i &lt; 3; i++)
+{
+    &lt;div style="display: flex; align-items: center; gap: var(--spacing-md);"&gt;
+        &lt;WfSkeleton Type="WfSkeleton.SkeletonType.Circle" 
+                    Size="WfSkeleton.SkeletonSize.Medium" /&gt;
+        &lt;div style="flex: 1;"&gt;
+            &lt;WfSkeleton Type="WfSkeleton.SkeletonType.Text" Lines="2" /&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+}</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Loading State Toggle</h2>
+        <div class="example-box">
+            <WfButton OnClick="ToggleLoading" Variant="WfButton.ButtonVariant.Primary" Filled="true">
+                <WfIcon Category="WfIcon.IconCategory.Interface" Name="Refresh" Size="16" />
+                Toggle Loading
+            </WfButton>
+            <div style="margin-top: var(--spacing-md);">
+                @if (isLoading)
+                {
+                    <WfCard>
+                        <div style="display: flex; gap: var(--spacing-md); margin-bottom: var(--spacing-md);">
+                            <WfSkeleton Type="WfSkeleton.SkeletonType.Circle" Size="WfSkeleton.SkeletonSize.Large" />
+                            <div style="flex: 1;">
+                                <WfSkeleton Type="WfSkeleton.SkeletonType.Text" Lines="2" />
+                            </div>
+                        </div>
+                        <WfSkeleton Type="WfSkeleton.SkeletonType.Rectangle" Height="150px" />
+                    </WfCard>
+                }
+                else
+                {
+                    <WfCard>
+                        <div style="display: flex; gap: var(--spacing-md); margin-bottom: var(--spacing-md);">
+                            <div style="width: 64px; height: 64px; background-color: var(--color-accent-blue); border-radius: 50%;"></div>
+                            <div style="flex: 1;">
+                                <h4 style="margin: 0 0 var(--spacing-xs) 0;">Content Loaded</h4>
+                                <p style="margin: 0; color: var(--color-text-secondary);">This is the actual content</p>
+                            </div>
+                        </div>
+                        <div style="height: 150px; background-color: var(--color-bg-secondary); display: flex; align-items: center; justify-content: center;">
+                            <p style="color: var(--color-text-secondary);">Image Content</p>
+                        </div>
+                    </WfCard>
+                }
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>@@if (isLoading)
+{
+    &lt;WfSkeleton Type="WfSkeleton.SkeletonType.Rectangle" /&gt;
+}
+else
+{
+    &lt;p&gt;Actual content here&lt;/p&gt;
+}
+
+@@code {
+    private bool isLoading = true;
+
+    private void ToggleLoading()
+    {
+        isLoading = !isLoading;
+    }
+}</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Parameters</h2>
+        <WfCard Title="WfSkeleton">
+            <ul>
+                <li><code>Type</code> (SkeletonType enum) - Skeleton shape (default: Rectangle)</li>
+                <li><code>Animation</code> (SkeletonAnimation enum) - Animation style (default: Wave)</li>
+                <li><code>Size</code> (SkeletonSize enum) - Predefined size preset (default: Medium)</li>
+                <li><code>Lines</code> (int) - Number of text lines for Text type (default: 3)</li>
+                <li><code>Width</code> (string?) - Custom width, overrides Size (e.g., "200px", "50%")</li>
+                <li><code>Height</code> (string?) - Custom height, overrides Size (e.g., "100px", "200px")</li>
+                <li><code>AdditionalAttributes</code> - Pass-through attributes</li>
+            </ul>
+            <p class="mt-sm"><strong>SkeletonType values:</strong> Circle, Rectangle, Text</p>
+            <p class="mt-sm"><strong>SkeletonAnimation values:</strong> Wave, Pulse, None</p>
+            <p class="mt-sm"><strong>SkeletonSize values:</strong> Small, Medium, Large, ExtraLarge</p>
+            <p class="mt-sm"><strong>Note:</strong> Width and Height parameters override the Size preset. The last line in Text type is automatically 80% width for natural appearance.</p>
+        </WfCard>
+    </div>
+</WfContainer>
+
+@code {
+    private bool isLoading = true;
+
+    private void ToggleLoading()
+    {
+        isLoading = !isLoading;
+    }
+}

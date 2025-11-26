@@ -1,0 +1,190 @@
+/**
+ * Wireframe UI Framework
+ * Art Deco Elegance Theme
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500;600&display=swap');
+
+/** 1. ANIMATION DEFINITIONS **/
+@keyframes line-wipe {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+/** 2. CORE VARIABLE OVERRIDES **/
+:root {
+    /*  Typography: Elegant Serif & Geometric Sans-Serif */
+    --font-family-headings: 'Playfair Display', serif;
+    --font-family-sans: 'Poppins', sans-serif;
+    --font-family-mono: 'Courier New', monospace;
+
+    /*  Color Palette: Charcoal, Gold, and Ivory */
+    --color-bg-primary: #1C1C1C;      /* Deep Charcoal */
+    --color-bg-secondary: #2A2A2A;    /* Lighter Charcoal */
+    --color-bg-tertiary: #333333;
+
+    --color-text-primary: #F3E5AB;     /* Ivory/Cream */
+    --color-text-secondary: rgba(243, 229, 171, 0.7);
+    --color-text-tertiary: rgba(243, 229, 171, 0.5);
+    --color-text-inverse: #1C1C1C;
+
+    /*  Accents: Metallic Gold and Muted Tones */
+    --color-accent-blue: #D4AF37;      /* Metallic Gold */
+    --color-accent-green: #0D4F48;     /* Deep Emerald */
+    --color-accent-red: #8B0000;       /* Deep Ruby */
+    --color-accent-yellow: #B89B3E;    /* Muted Gold */
+    --color-accent-orange: #AA6C39;
+    --color-accent-purple: #4B306A;
+
+    /*  Borders: Gold-tinted and Sharp */
+    --color-border-primary: rgba(212, 175, 55, 0.3);
+    --color-border-secondary: rgba(212, 175, 55, 0.2);
+    --color-border-active: var(--color-accent-blue);
+
+    /*  Geometry: Sharp Angles */
+    --border-radius-sm: 0;
+    --border-radius-md: 0;
+    --border-radius-lg: 0;
+
+    /*  Transitions: Graceful & Slow */
+    --transition-fast: 200ms ease-in-out;
+    --transition-normal: 300ms ease-in-out;
+    --transition-slow: 500ms ease-in-out;
+}
+
+/** 3. GLOBAL STYLES & TYPOGRAPHY **/
+
+body {
+    background-color: var(--color-bg-primary);
+    font-family: var(--font-family-sans);
+}
+
+h1, h2, h3, h4, h5, h6, .navbar-brand, .card-title, .modal-title, .dialog-title, .panel-title {
+    font-family: var(--font-family-headings);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+/*  Double-line border effect for main containers */
+.card, .modal-content, .dialog, .accordion, .panel, .chart, .richtext-container {
+    border: 1px solid var(--color-border-secondary);
+    outline: 1px solid var(--color-border-primary);
+    outline-offset: -4px;
+    box-shadow: none;
+}
+
+/** 4. COMPONENT-SPECIFIC STYLING **/
+
+/*  Headers */
+.card-header, .panel-header, .modal-header, .dialog-header {
+    border-bottom: 1px solid var(--color-border-primary);
+    position: relative;
+}
+.card-header::after, .panel-header::after, .modal-header::after, .dialog-header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--color-accent-blue);
+    transform-origin: left;
+    animation: line-wipe 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/*  Buttons */
+.btn {
+    box-shadow: none;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+}
+.btn:active {
+    transform: none; /* No press effect */
+}
+.btn-primary {
+    background: transparent;
+    border: 1px solid var(--color-accent-blue);
+    color: var(--color-accent-blue);
+}
+.btn-primary:hover {
+    background: var(--color-accent-blue);
+    color: var(--color-text-inverse);
+}
+.btn-filled.btn-primary {
+    background: var(--color-accent-blue);
+    color: var(--color-text-inverse);
+}
+.btn-filled.btn-primary:hover {
+    background: transparent;
+    color: var(--color-accent-blue);
+}
+
+/*  Forms */
+.form-input, .form-textarea, .form-select {
+    border-width: 1px;
+    background-color: rgba(0,0,0,0.2);
+}
+.form-input:focus, .form-textarea:focus, .form-select:focus {
+    background-color: var(--color-bg-secondary);
+    border-color: var(--color-accent-blue);
+    box-shadow: none;
+}
+.form-checkbox input[type="checkbox"] {
+    border-radius: 50%; /* Circles contrast with sharp angles */
+}
+.form-checkbox input[type="checkbox"]:checked {
+    background-color: var(--color-accent-blue);
+    border-color: var(--color-accent-blue);
+}
+.form-radio input[type="radio"]:checked {
+    border-color: var(--color-accent-blue);
+    background-image: radial-gradient(circle, var(--color-accent-blue) 0%, var(--color-accent-blue) 40%, transparent 40%);
+}
+
+/*  Navigation & Tabs */
+.navbar {
+    border-bottom: 1px solid var(--color-border-primary);
+}
+.nav-underline .nav-link.active, .nav-tabs .nav-link.active {
+    border-bottom-color: var(--color-accent-blue);
+    color: var(--color-accent-blue);
+}
+.nav-pills .nav-link.active {
+    background-color: var(--color-accent-blue);
+    color: var(--color-text-inverse);
+}
+.pagination .page-item.active .page-link {
+    background-color: var(--color-accent-blue);
+    color: var(--color-text-inverse);
+    border-color: var(--color-accent-blue);
+}
+
+/*  Alerts & Toasts */
+.alert-accent {
+    border-left-width: var(--border-width-thick);
+}
+.alert-primary.alert-accent {
+    background-color: rgba(212, 175, 55, 0.05);
+}
+
+/*  Tables */
+.table > thead > tr > th {
+    border-bottom: 2px solid var(--color-text-primary);
+    text-transform: uppercase;
+    font-family: var(--font-family-sans);
+}
+.table-striped > tbody > tr:nth-of-type(odd) {
+    background-color: var(--color-bg-secondary);
+}
+
+/*  Progress & Spinners */
+.progress-bar {
+    background-color: var(--color-accent-blue);
+}
+.spinner {
+    border-color: rgba(212, 175, 55, 0.2);
+    border-top-color: var(--color-accent-blue);
+}

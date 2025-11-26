@@ -1,0 +1,319 @@
+@page "/components/navbar"
+
+<PageTitle>Navbar - WireFrameUI</PageTitle>
+
+<h1>Navbar</h1>
+<p>Navigation bar component for site-wide navigation with responsive design.</p>
+
+<WfDivider />
+
+<WfContainer>
+    <div class="mb-xl">
+        <h2>Basic Navbar</h2>
+        <div class="example-box">
+            <WfNavbar Brand="MyApp">
+                <WfNavLink Href="/components/navbar" Active="true">Home</WfNavLink>
+                <WfNavLink Href="/components/navbar">About</WfNavLink>
+                <WfNavLink Href="/components/navbar">Services</WfNavLink>
+                <WfNavLink Href="/components/navbar">Contact</WfNavLink>
+            </WfNavbar>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfNavbar Brand="MyApp"&gt;
+    &lt;WfNavLink Href="/" Active="true"&gt;Home&lt;/WfNavLink&gt;
+    &lt;WfNavLink Href="/about"&gt;About&lt;/WfNavLink&gt;
+    &lt;WfNavLink Href="/services"&gt;Services&lt;/WfNavLink&gt;
+    &lt;WfNavLink Href="/contact"&gt;Contact&lt;/WfNavLink&gt;
+&lt;/WfNavbar&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Collapsible Navbar (Mobile Menu)</h2>
+        <p>On mobile, the navbar automatically collapses with a toggle button. Resize your browser to see it in action.</p>
+        <div class="example-box">
+            <WfNavbar Brand="Responsive App" Collapsible="true">
+                <WfNavLink Href="/components/navbar" Active="true">Dashboard</WfNavLink>
+                <WfNavLink Href="/components/navbar">Projects</WfNavLink>
+                <WfNavLink Href="/components/navbar">Team</WfNavLink>
+                <WfNavLink Href="/components/navbar">Settings</WfNavLink>
+            </WfNavbar>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfNavbar Brand="Responsive App" Collapsible="true"&gt;
+    &lt;WfNavLink Href="/"&gt;Dashboard&lt;/WfNavLink&gt;
+    &lt;WfNavLink Href="/projects"&gt;Projects&lt;/WfNavLink&gt;
+&lt;/WfNavbar&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Bottom Navigation (Mobile App Style)</h2>
+        <p>Perfect for mobile apps - navigation bar fixed at the bottom of the screen.</p>
+        <div class="example-box" style="height: 300px; position: relative; background-color: var(--color-bg-secondary);">
+            <div style="padding: var(--spacing-md);">
+                <p>This would appear at the bottom of the view port</p>
+            </div>
+            <WfNavbar BottomNav="true">
+                <WfNavLink Href="/components/navbar" Active="true"><WfIcon Category="WfIcon.IconCategory.Interface" Name="Home" Size="20" />Home</WfNavLink>
+                <WfNavLink Href="/components/navbar"><WfIcon Category="WfIcon.IconCategory.System" Name="Search" Size="20" />Search</WfNavLink>
+                <WfNavLink Href="/components/navbar"><WfIcon Category="WfIcon.IconCategory.Health" Name="Heart" Size="20" />Favorites</WfNavLink>
+                <WfNavLink Href="/components/navbar"><WfIcon Category="WfIcon.IconCategory.Users" Name="User" Size="20" />Profile</WfNavLink>
+            </WfNavbar>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfNavbar BottomNav="true"&gt;
+    &lt;WfNavLink Href="/" Active="true"&gt;
+        &lt;WfIcon Category="WfIcon.IconCategory.Interface" Name="Home" Size="20" /&gt;Home
+    &lt;/WfNavLink&gt;
+    &lt;WfNavLink Href="/search"&gt;
+        &lt;WfIcon Category="WfIcon.IconCategory.System" Name="Search" Size="20" /&gt;Search
+    &lt;/WfNavLink&gt;
+    &lt;WfNavLink Href="/favorites"&gt;
+        &lt;WfIcon Category="WfIcon.IconCategory.Health" Name="Heart" Size="20" /&gt;Favorites
+    &lt;/WfNavLink&gt;
+    &lt;WfNavLink Href="/profile"&gt;
+        &lt;WfIcon Category="WfIcon.IconCategory.Users" Name="User" Size="20" /&gt;Profile
+    &lt;/WfNavLink&gt;
+&lt;/WfNavbar&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>With Brand Logo</h2>
+        <div class="example-box">
+            <WfNavbar Brand="StartupCo">
+                <WfNavLink Href="/components/navbar" Active="true">Dashboard</WfNavLink>
+                <WfNavLink Href="/components/navbar">Projects</WfNavLink>
+                <WfNavLink Href="/components/navbar">Team</WfNavLink>
+                <WfNavLink Href="/components/navbar">Settings</WfNavLink>
+            </WfNavbar>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfNavbar Brand="StartupCo"&gt;
+    &lt;WfNavLink Href="/"&gt;Dashboard&lt;/WfNavLink&gt;
+    &lt;WfNavLink Href="/projects"&gt;Projects&lt;/WfNavLink&gt;
+&lt;/WfNavbar&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Admin Navigation</h2>
+        <div class="example-box">
+            <WfNavbar Brand="Admin Panel">
+                <WfNavLink Href="/components/navbar" Active="true"><WfIcon class="pr-sm" Category="WfIcon.IconCategory.Data" Name="ChartBar" Size="16" /> Dashboard</WfNavLink>
+                <WfNavLink Href="/components/navbar"><WfIcon class="pr-xs" Category="WfIcon.IconCategory.Users" Name="Team" Size="24" /> Users</WfNavLink>
+                <WfNavLink Href="/components/navbar"><WfIcon class="pr-sm" Category="WfIcon.IconCategory.Files" Name="FileText" Size="16" /> Content</WfNavLink>
+                <WfNavLink Href="/components/navbar"><WfIcon class="pr-sm" Category="WfIcon.IconCategory.Data" Name="TrendUp" Size="16" /> Analytics</WfNavLink>
+                <WfNavLink Href="/components/navbar"><WfIcon class="pr-sm" Category="WfIcon.IconCategory.Admin" Name="Settings" Size="16" /> Settings</WfNavLink>
+            </WfNavbar>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfNavbar Brand="Admin Panel"&gt;
+    &lt;WfNavLink Href="/admin/dashboard" Active="true"&gt;
+        &lt;WfIcon Category="WfIcon.IconCategory.Data" Name="ChartBar" Size="16" /&gt; Dashboard
+    &lt;/WfNavLink&gt;
+    &lt;WfNavLink Href="/admin/users"&gt;
+        &lt;WfIcon Category="WfIcon.IconCategory.Users" Name="Team" Size="16" /&gt; Users
+    &lt;/WfNavLink&gt;
+    &lt;WfNavLink Href="/admin/content"&gt;
+        &lt;WfIcon Category="WfIcon.IconCategory.Files" Name="FileText" Size="16" /&gt; Content
+    &lt;/WfNavLink&gt;
+&lt;/WfNavbar&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>E-commerce Navigation</h2>
+        <div class="example-box">
+            <WfNavbar Brand="ShopHub">
+                <WfNavLink Href="/components/navbar">Home</WfNavLink>
+                <WfNavLink Href="/components/navbar" Active="true">Products</WfNavLink>
+                <WfNavLink Href="/components/navbar">Deals</WfNavLink>
+                <WfNavLink Href="/components/navbar">Cart (3)</WfNavLink>
+                <WfNavLink Href="/components/navbar">Account</WfNavLink>
+            </WfNavbar>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfNavbar Brand="ShopHub"&gt;
+    &lt;WfNavLink Href="/"&gt;Home&lt;/WfNavLink&gt;
+    &lt;WfNavLink Href="/products" Active="true"&gt;Products&lt;/WfNavLink&gt;
+    &lt;WfNavLink Href="/cart"&gt;Cart (3)&lt;/WfNavLink&gt;
+&lt;/WfNavbar&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Documentation Site Navigation</h2>
+        <div class="example-box">
+            <WfNavbar Brand="WireFrameUI Docs">
+                <WfNavLink Href="/components/navbar">Home</WfNavLink>
+                <WfNavLink Href="/components/navbar">Installation</WfNavLink>
+                <WfNavLink Href="/components/navbar" Active="true">Components</WfNavLink>
+                <WfNavLink Href="/components/navbar">Examples</WfNavLink>
+                <WfNavLink Href="/components/navbar">GitHub</WfNavLink>
+            </WfNavbar>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfNavbar Brand="WireFrameUI Docs"&gt;
+    &lt;WfNavLink Href="/"&gt;Home&lt;/WfNavLink&gt;
+    &lt;WfNavLink Href="/installation"&gt;Installation&lt;/WfNavLink&gt;
+    &lt;WfNavLink Href="/components" Active="true"&gt;
+        Components
+    &lt;/WfNavLink&gt;
+&lt;/WfNavbar&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>With Right-Aligned Items</h2>
+        <div class="example-box">
+            <WfNavbar Brand="Platform">
+                <WfNavLink Href="/">Home</WfNavLink>
+                <WfNavLink Href="/features">Features</WfNavLink>
+                <WfNavLink Href="/pricing">Pricing</WfNavLink>
+                <div style="margin-left: auto; display: flex; gap: var(--spacing-sm);">
+                    <WfNavLink Href="/login">Login</WfNavLink>
+                    <WfButton Size="WfButton.ButtonSize.Small"
+                              Variant="WfButton.ButtonVariant.Primary"
+                              Filled="true">
+                        Sign Up
+                    </WfButton>
+                </div>
+            </WfNavbar>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfNavbar Brand="Platform"&gt;
+    &lt;WfNavLink Href="/"&gt;Home&lt;/WfNavLink&gt;
+    &lt;WfNavLink Href="/features"&gt;Features&lt;/WfNavLink&gt;
+    &lt;div style="margin-left: auto;"&gt;
+        &lt;WfNavLink Href="/login"&gt;Login&lt;/WfNavLink&gt;
+        &lt;WfButton&gt;Sign Up&lt;/WfButton&gt;
+    &lt;/div&gt;
+&lt;/WfNavbar&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>With Badge Indicators</h2>
+        <div class="example-box">
+            <WfNavbar Brand="Notifications Demo">
+                <WfNavLink Href="/components/navbar">Dashboard</WfNavLink>
+                <WfNavLink Href="/components/navbar" Active="true">
+                    Messages <WfBadge Variant="WfBadge.BadgeVariant.Error">5</WfBadge>
+                </WfNavLink>
+                <WfNavLink Href="/notifications">
+                    Notifications <WfBadge Variant="WfBadge.BadgeVariant.Warning">12</WfBadge>
+                </WfNavLink>
+                <WfNavLink Href="/tasks">
+                    Tasks <WfBadge Variant="WfBadge.BadgeVariant.Success">3</WfBadge>
+                </WfNavLink>
+            </WfNavbar>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfNavbar Brand="App"&gt;
+    &lt;WfNavLink Href="/messages"&gt;
+        Messages 
+        &lt;WfBadge Variant="WfBadge.BadgeVariant.Error"&gt;5&lt;/WfBadge&gt;
+    &lt;/WfNavLink&gt;
+&lt;/WfNavbar&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Dynamic Active State</h2>
+        <div class="example-box">
+            <WfNavbar Brand="Dynamic Nav">
+                <WfNavLink Href="/page1" Active="@(currentPage == "page1")"
+                           OnClick="@(() => SetPage("page1"))">
+                    Page 1
+                </WfNavLink>
+                <WfNavLink Href="/page2" Active="@(currentPage == "page2")"
+                           OnClick="@(() => SetPage("page2"))">
+                    Page 2
+                </WfNavLink>
+                <WfNavLink Href="/page3" Active="@(currentPage == "page3")"
+                           OnClick="@(() => SetPage("page3"))">
+                    Page 3
+                </WfNavLink>
+            </WfNavbar>
+            <p class="mt-md">Current Page: @currentPage</p>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfNavbar Brand="App"&gt;
+    &lt;WfNavLink Href="/page1" 
+               Active="@@(currentPage == "page1")"
+               OnClick="@@(() =&gt; SetPage("page1"))"&gt;
+        Page 1
+    &lt;/WfNavLink&gt;
+&lt;/WfNavbar&gt;
+
+@@code {
+    private string currentPage = "page1";
+    
+    private void SetPage(string page)
+    {
+        currentPage = page;
+    }
+}</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Parameters</h2>
+
+        <WfCard Title="WfNavbar">
+            <ul>
+                <li><code>Brand</code> (string?) - Brand name or logo text</li>
+                <li><code>BrandHref</code> (string) - Brand link URL (default: "#")</li>
+                <li><code>Fixed</code> (bool) - Fix navbar to viewport (default: false)</li>
+                <li><code>Position</code> (FixedPosition) - Position when fixed: Top or Bottom (default: Top)</li>
+                <li><code>Sticky</code> (bool) - Sticky navbar that scrolls with content (default: false)</li>
+                <li><code>Fluid</code> (bool) - Full-width container (default: false)</li>
+                <li><code>Collapsible</code> (bool) - Enable mobile collapse menu (default: true)</li>
+                <li><code>BottomNav</code> (bool) - Mobile app-style bottom navigation (default: false)</li>
+                <li><code>Variant</code> (NavbarVariant) - Dark, Light, or Default (default: Default)</li>
+                <li><code>ChildContent</code> (RenderFragment) - Navigation items</li>
+                <li><code>BrandContent</code> (RenderFragment?) - Custom brand content</li>
+                <li><code>AdditionalAttributes</code> - Pass-through attributes</li>
+            </ul>
+        </WfCard>
+
+        <WfCard Title="WfNavLink" class="mt-md">
+            <ul>
+                <li><code>Href</code> (string) - Link URL</li>
+                <li><code>Active</code> (bool) - Mark as active/current page (default: false)</li>
+                <li><code>Disabled</code> (bool) - Disable link (default: false)</li>
+                <li><code>ChildContent</code> (RenderFragment) - Link content</li>
+                <li><code>AdditionalAttributes</code> - Pass-through attributes</li>
+            </ul>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Best Practices</h2>
+        <WfCard>
+            <ul>
+                <li>Keep navigation items concise and descriptive</li>
+                <li>Limit primary navigation to 5-7 items for optimal UX</li>
+                <li>Always mark the current page with <code>Active="true"</code></li>
+                <li>Use icons sparingly to avoid clutter</li>
+                <li>Place important actions (login, sign up) on the right</li>
+                <li>Enable <code>Collapsible="true"</code> for mobile-friendly navigation</li>
+                <li>Use <code>BottomNav="true"</code> for mobile app-style navigation</li>
+                <li>Test mobile responsiveness - navbar should collapse appropriately</li>
+                <li>Ensure adequate touch targets on mobile (44px minimum)</li>
+                <li>Bottom nav works best with 3-5 items maximum</li>
+            </ul>
+        </WfCard>
+    </div>
+</WfContainer>
+
+@code {
+    private string currentPage = "page1";
+
+    private void SetPage(string page)
+    {
+        currentPage = page;
+    }
+}

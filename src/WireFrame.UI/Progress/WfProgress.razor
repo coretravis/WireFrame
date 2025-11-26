@@ -1,0 +1,57 @@
+@inherits BaseComponent
+
+<div class="@CssClass" @attributes="FilteredAttributes">
+    <div class="progress-bar @GetBarClass()" style="width: @Value%"></div>
+    @if (ShowLabel)
+    {
+        <span class="progress-label">@Value%</span>
+    }
+</div>
+
+@code {
+    [Parameter] public int Value { get; set; }
+    [Parameter] public ProgressVariant Variant { get; set; } = ProgressVariant.Primary;
+    [Parameter] public ProgressSize Size { get; set; } = ProgressSize.Medium;
+    [Parameter] public bool ShowLabel { get; set; }
+    [Parameter] public bool Striped { get; set; }
+    [Parameter] public bool Animated { get; set; }
+    
+    protected override string GetCssClass()
+    {
+        var classes = new List<string> { "progress" };
+
+        classes.Add(Size switch
+        {
+            ProgressSize.Small => "progress-sm",
+            ProgressSize.Large => "progress-lg",
+            _ => ""
+        });
+
+        if (ShowLabel) classes.Add("progress-labeled");
+
+        return string.Join(" ", classes.Where(c => !string.IsNullOrEmpty(c)));
+    }
+
+    private string GetBarClass()
+    {
+        var classes = new List<string>();
+
+        // Variant classes
+        classes.Add(Variant switch
+        {
+            ProgressVariant.Success => "progress-bar-success",
+            ProgressVariant.Warning => "progress-bar-warning",
+            ProgressVariant.Error => "progress-bar-error",
+            _ => ""
+        });
+
+        // Striped and animated classes go on the bar
+        if (Striped) classes.Add("progress-bar-striped");
+        if (Animated) classes.Add("progress-bar-animated");
+
+        return string.Join(" ", classes.Where(c => !string.IsNullOrEmpty(c)));
+    }
+
+    public enum ProgressVariant { Primary, Success, Warning, Error }
+    public enum ProgressSize { Small, Medium, Large }
+}

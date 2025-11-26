@@ -1,0 +1,400 @@
+/**
+ * Wireframe UI Framework
+ * Mobile Forms - Optimized inputs and touch-friendly form controls
+ */
+
+@media (max-width: 768px) {
+  
+  /*   FORM GROUPS   */
+  .form-group {
+    margin-bottom: var(--spacing-md);
+  }
+
+  /*   LABELS   */
+  .form-label {
+    font-size: var(--font-size-base);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  /*   TEXT INPUTS   */
+  .form-input,
+  .form-textarea,
+  .form-select {
+    min-height: 44px;
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: 16px; /* Prevents zoom on iOS */
+    border-width: var(--border-width-medium);
+  }
+
+  /* Prevent auto-zoom on iOS */
+  .form-input:focus,
+  .form-textarea:focus,
+  .form-select:focus {
+    font-size: 16px;
+  }
+
+  /*   INPUT SIZES   */
+  .form-input-sm,
+  .form-select-sm {
+    min-height: 36px;
+    font-size: 14px;
+  }
+
+  .form-input-lg,
+  .form-select-lg {
+    min-height: 52px;
+    padding: var(--spacing-md) var(--spacing-lg);
+    font-size: 17px;
+  }
+
+  /*   TEXTAREA   */
+  .form-textarea {
+    min-height: 120px;
+  }
+
+  /*   SELECT   */
+  .form-select {
+    background-size: 16px;
+    padding-right: calc(var(--spacing-xl) + var(--spacing-md));
+  }
+
+  /*   INPUT GROUPS   */
+  .input-group {
+    flex-wrap: wrap;
+  }
+
+  .input-group-prepend,
+  .input-group-append {
+    flex: 0 0 auto;
+  }
+
+  .input-group-text {
+    min-height: 44px;
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  /* Stack input groups on very small screens if needed */
+  .input-group-mobile-vertical {
+    flex-direction: column;
+  }
+
+  .input-group-mobile-vertical .input-group-prepend,
+  .input-group-mobile-vertical .input-group-append {
+    width: 100%;
+  }
+
+  .input-group-mobile-vertical .input-group-prepend {
+    margin-right: 0;
+    margin-bottom: calc(var(--border-width-medium) * -1);
+  }
+
+  .input-group-mobile-vertical .input-group-append {
+    margin-left: 0;
+    margin-top: calc(var(--border-width-medium) * -1);
+  }
+
+  .input-group-mobile-vertical > .form-input,
+  .input-group-mobile-vertical > .form-select {
+    width: 100%;
+  }
+
+  /*   CHECKBOXES   */
+  .form-checkbox {
+    margin-bottom: var(--spacing-md);
+  }
+
+  .form-checkbox input[type="checkbox"] {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    min-height: 24px;
+  }
+
+  .form-checkbox label {
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-normal);
+    margin-left: var(--spacing-md);
+  }
+
+  /*   RADIO BUTTONS   */
+  .form-radio {
+    margin-bottom: var(--spacing-md);
+  }
+
+  .form-radio input[type="radio"] {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    min-height: 24px;
+  }
+
+  .form-radio label {
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-normal);
+    margin-left: var(--spacing-md);
+  }
+
+  /*   SWITCHES   */
+  .form-switch {
+    margin-bottom: var(--spacing-md);
+  }
+
+  .form-switch input[type="checkbox"] {
+    width: 3rem;
+    height: 1.5rem;
+  }
+
+  .form-switch input[type="checkbox"]::before {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .form-switch input[type="checkbox"]:checked::before {
+    left: calc(100% - 1.125rem - var(--border-width-medium));
+  }
+
+  .form-switch label {
+    font-size: var(--font-size-base);
+    margin-left: var(--spacing-md);
+  }
+
+  /*   FILE INPUT   */
+  .form-file-label {
+    min-height: 44px;
+    font-size: var(--font-size-base);
+    width: 100%;
+    justify-content: center;
+  }
+
+  /*   RANGE SLIDER   */
+  .form-range {
+    margin: var(--spacing-lg) 0;
+  }
+
+  .form-range::-webkit-slider-thumb {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .form-range::-moz-range-thumb {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  /*   HELP TEXT   */
+  .form-help {
+    font-size: var(--font-size-sm);
+  }
+
+  /*   VALIDATION FEEDBACK   */
+  .valid-feedback,
+  .invalid-feedback {
+    font-size: var(--font-size-sm);
+  }
+
+  /*   FLOATING LABELS   */
+  .form-floating > .form-input,
+  .form-floating > .form-select {
+    min-height: 56px;
+    padding-top: 1.875rem;
+    padding-bottom: 0.625rem;
+  }
+
+  .form-floating > label {
+    font-size: var(--font-size-base);
+    padding: var(--spacing-md);
+  }
+
+  .form-floating > .form-input:focus ~ label,
+  .form-floating > .form-input:not(:placeholder-shown) ~ label,
+  .form-floating > .form-select:focus ~ label,
+  .form-floating > .form-select:not([value=""]) ~ label {
+    transform: scale(0.85) translateY(-0.75rem) translateX(0);
+    font-size: var(--font-size-sm);
+  }
+
+  /*   INLINE FORMS   */
+  .form-inline {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .form-inline .form-label {
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .form-inline .form-input,
+  .form-inline .form-select {
+    width: 100%;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  /*   FORM LAYOUT HELPERS   */
+  /* Stack form fields vertically */
+  .form-row {
+    flex-direction: column;
+  }
+
+  .form-row > * {
+    width: 100%;
+    margin-bottom: var(--spacing-md);
+  }
+
+  .form-row > *:last-child {
+    margin-bottom: 0;
+  }
+
+  /*   DATE/TIME INPUTS   */
+  input[type="date"],
+  input[type="time"],
+  input[type="datetime-local"],
+  input[type="month"],
+  input[type="week"] {
+    min-height: 44px;
+  }
+
+  /*   NUMBER INPUTS   */
+  input[type="number"] {
+    min-height: 44px;
+  }
+
+  /*   SEARCH INPUTS   */
+  input[type="search"] {
+    min-height: 44px;
+    -webkit-appearance: none;
+  }
+
+  /*   COLOR PICKER   */
+  input[type="color"] {
+    min-height: 44px;
+    min-width: 44px;
+    padding: var(--spacing-xs);
+  }
+
+  /*   KEYBOARD HELPERS   */
+  /* Show appropriate keyboard for different input types */
+  input[type="email"] {
+    -webkit-input-type: email;
+  }
+
+  input[type="tel"] {
+    -webkit-input-type: tel;
+  }
+
+  input[type="url"] {
+    -webkit-input-type: url;
+  }
+
+  input[type="number"] {
+    -webkit-input-type: number;
+  }
+
+  /*   FORM ACTIONS   */
+  .form-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-lg);
+  }
+
+  .form-actions .btn {
+    width: 100%;
+  }
+
+  /* Keep horizontal if specified */
+  .form-actions-horizontal {
+    flex-direction: row;
+  }
+
+  .form-actions-horizontal .btn {
+    flex: 1;
+  }
+}
+
+/*   SMALL MOBILE (max-width: 480px)   */
+@media (max-width: 480px) {
+  .form-input,
+  .form-textarea,
+  .form-select {
+    padding: var(--spacing-sm);
+  }
+
+  .form-checkbox input[type="checkbox"],
+  .form-radio input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    min-height: 20px;
+  }
+
+  .form-switch input[type="checkbox"] {
+    width: 2.5rem;
+    height: 1.25rem;
+  }
+
+  .form-switch input[type="checkbox"]::before {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+
+  .form-switch input[type="checkbox"]:checked::before {
+    left: calc(100% - 0.875rem - var(--border-width-medium));
+  }
+
+  /* Always stack input groups */
+  .input-group {
+    flex-direction: column;
+  }
+
+  .input-group-prepend,
+  .input-group-append {
+    width: 100%;
+  }
+
+  .input-group-prepend {
+    margin-right: 0;
+    margin-bottom: calc(var(--border-width-medium) * -1);
+  }
+
+  .input-group-append {
+    margin-left: 0;
+    margin-top: calc(var(--border-width-medium) * -1);
+  }
+
+  .input-group > .form-input,
+  .input-group > .form-select {
+    width: 100%;
+  }
+}
+
+/*   LANDSCAPE MODE   */
+@media (max-height: 500px) and (orientation: landscape) {
+  /* Reduce vertical spacing in landscape */
+  .form-group {
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .form-textarea {
+    min-height: 80px;
+  }
+
+  .form-floating > .form-input,
+  .form-floating > .form-select {
+    min-height: 48px;
+  }
+}
+
+/*   ACCESSIBILITY   */
+@media (max-width: 768px) {
+  /* Ensure focus indicators are visible */
+  .form-input:focus,
+  .form-textarea:focus,
+  .form-select:focus {
+    outline-width: 3px;
+  }
+
+  /* Better visibility for required fields */
+  .form-label-required::after {
+    font-size: 1.2em;
+  }
+}

@@ -1,0 +1,151 @@
+/**
+ * Wireframe UI Framework
+ * Solarpunk Utopia Theme
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap');
+
+/** 1. ANIMATION DEFINITIONS **/
+@keyframes bloom-in {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/** 2. CORE VARIABLE OVERRIDES **/
+:root {
+    /* Typography: Friendly & Rounded Sans-Serif */
+    --font-family-sans: 'Nunito', sans-serif;
+    --font-family-body: 'Nunito', sans-serif;
+
+    /* Color Palette: Airy & Natural */
+    --color-bg-primary: #FFFFFF;
+    --color-bg-secondary: rgba(248, 252, 248, 0.8); /* Semi-transparent light green-white */
+    --color-bg-tertiary: rgba(238, 245, 238, 0.85);
+
+    --color-text-primary: #004d40;     /* Deep Teal */
+    --color-text-secondary: #437c71;
+    --color-text-tertiary: #84aea9;
+    --color-text-inverse: #FFFFFF;
+
+    /* Accents: Leaf Green & Solar Gold */
+    --color-accent-blue: #55A630;      /* Leaf Green (replaces blue for primary) */
+    --color-accent-green: #55A630;
+    --color-accent-red: #E07A5F;       /* Terracotta */
+    --color-accent-yellow: #FFD700;    /* Solar Gold */
+
+    /* Borders: Thin & Light */
+    --color-border-primary: rgba(85, 166, 48, 0.2);
+    --color-border-secondary: rgba(85, 166, 48, 0.1);
+    --color-border-active: var(--color-accent-green);
+
+    /* Geometry: Organic & Rounded */
+    --border-radius-sm: 4px;
+    --border-radius-md: 8px;
+    --border-radius-lg: 16px; /* Very rounded corners */
+    --border-width-medium: 1px;
+    --border-width-thick: 2px;
+    
+    /* Transitions: Fluid & Natural */
+    --transition-fast: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-normal: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/** 3. GLOBAL STYLES & BACKGROUND **/
+
+body {
+    background: #f0fdf4; /* Very light green background */
+    background: linear-gradient(135deg, #f0fdf4, #e6f7ff);
+    font-family: var(--font-family-body);
+}
+
+/* Soft, airy shadows for depth */
+.card, .modal-content, .dialog, .accordion, .panel, .toast, .dropdown-menu, .navbar {
+    box-shadow: 0 10px 30px rgba(67, 124, 113, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    background: var(--color-bg-secondary);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+}
+
+/** 4. COMPONENT-SPECIFIC STYLING **/
+
+/* Headers & Dividers */
+.card-header, .panel-header, .modal-header, .dialog-header, hr {
+    border-color: var(--color-border-primary);
+}
+
+/* Buttons */
+.btn {
+    box-shadow: 0 2px 5px rgba(67, 124, 113, 0.1);
+}
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(67, 124, 113, 0.15);
+}
+.btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 5px rgba(67, 124, 113, 0.1);
+}
+.btn.btn-primary { /* Primary buttons are green */
+    background-color: var(--color-accent-green);
+    border-color: var(--color-accent-green);
+    color: var(--color-text-inverse);
+}
+.btn.btn-primary:hover {
+    background-color: #4A912A;
+    border-color: #4A912A;
+}
+
+/* Forms */
+.form-input, .form-textarea, .form-select {
+    background-color: #fff;
+    border-color: var(--color-border-primary);
+}
+.form-input:focus, .form-textarea:focus, .form-select:focus {
+    box-shadow: 0 0 0 3px rgba(85, 166, 48, 0.2);
+    border-color: var(--color-accent-green);
+}
+/* Smooth Switch */
+.form-switch input[type="checkbox"] {
+    border-radius: 999px;
+}
+.form-switch input[type="checkbox"]::before {
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+/* Navigation & Modals */
+.navbar, .sidebar {
+    box-shadow: 0 4px 20px rgba(67, 124, 113, 0.08);
+}
+.nav-pills .nav-link.active {
+    background-color: var(--color-accent-green);
+}
+.modal.show .modal-dialog, .dialog-overlay.show .dialog {
+    animation: bloom-in var(--transition-normal);
+}
+.modal-backdrop, .dialog-overlay {
+    background-color: rgba(240, 253, 244, 0.5);
+    backdrop-filter: blur(4px);
+}
+
+/* Progress */
+.progress {
+    border-radius: 999px;
+    background-color: var(--color-bg-tertiary);
+}
+.progress-bar {
+    border-radius: 999px;
+    background: linear-gradient(90deg, #55A630, #84fab0);
+}

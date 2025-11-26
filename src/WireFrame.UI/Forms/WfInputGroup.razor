@@ -1,0 +1,61 @@
+@inherits BaseComponent
+
+<div class="form-group @ContainerClass">
+    @if (!string.IsNullOrEmpty(Label))
+    {
+        <label class="form-label">@Label</label>
+    }
+
+    <div class="input-group">
+        @if (PrependContent != null || !string.IsNullOrEmpty(PrependText))
+        {
+            <div class="input-group-prepend">
+                <span class="input-group-text">
+                    @if (PrependContent != null)
+                    {
+                        @PrependContent
+                    }
+                    else
+                    {
+                        @PrependText
+                    }
+                </span>
+            </div>
+        }
+
+        @ChildContent
+
+        @if (AppendContent != null || !string.IsNullOrEmpty(AppendText))
+        {
+            <div class="input-group-append">
+                <span class="input-group-text">
+                    @if (AppendContent != null)
+                    {
+                        @AppendContent
+                    }
+                    else
+                    {
+                        @AppendText
+                    }
+                </span>
+            </div>
+        }
+    </div>
+
+    @if (!string.IsNullOrEmpty(HelpText))
+    {
+        <small class="form-help">@HelpText</small>
+    }
+</div>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public RenderFragment? PrependContent { get; set; }
+    [Parameter] public RenderFragment? AppendContent { get; set; }
+    [Parameter] public string? PrependText { get; set; }
+    [Parameter] public string? AppendText { get; set; }
+    [Parameter] public string? Label { get; set; }
+    [Parameter] public string? HelpText { get; set; }
+    [Parameter] public string ContainerClass { get; set; } = "";
+    
+}

@@ -1,0 +1,325 @@
+@page "/components/daterangepicker"
+
+<PageTitle>Date Range Picker - WireFrameUI</PageTitle>
+
+<h1>Date Range Picker</h1>
+<p>A date range selection component with dual calendar view for selecting start and end dates.</p>
+
+<WfDivider />
+
+<WfContainer>
+    <div class="mb-xl">
+        <h2>Basic Date Range Picker</h2>
+        <div class="example-box">
+            <WfRow Gap="WfRow.GapSize.Medium">
+                <WfColumn Md="6">
+                    <WfDateRangePicker Label="Select Date Range" 
+                                       @bind-StartDate="startDate" 
+                                       @bind-EndDate="endDate" />
+                </WfColumn>
+                <WfColumn Md="6">
+                    <WfDateRangePicker Label="Travel Dates" 
+                                       @bind-StartDate="travelStart" 
+                                       @bind-EndDate="travelEnd"
+                                       Placeholder="Choose your travel dates" />
+                </WfColumn>
+            </WfRow>
+            @if (startDate.HasValue && endDate.HasValue)
+            {
+                <p class="mt-md">
+                    Selected range: <strong>@startDate.Value.ToString("MMM dd, yyyy")</strong> to 
+                    <strong>@endDate.Value.ToString("MMM dd, yyyy")</strong>
+                    (@((endDate.Value - startDate.Value).Days + 1) days)
+                </p>
+            }
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfDateRangePicker Label="Select Date Range" 
+                   @@bind-StartDate="startDate" 
+                   @@bind-EndDate="endDate" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Date Range Picker Sizes</h2>
+        <div class="example-box">
+            <WfRow Gap="WfRow.GapSize.Small">
+                <WfColumn Span="12">
+                    <WfDateRangePicker Label="Small Date Range Picker" 
+                                       Size="WfDateRangePicker.PickerSize.Small" 
+                                       @bind-StartDate="smallStart" 
+                                       @bind-EndDate="smallEnd" />
+                </WfColumn>
+                <WfColumn Span="12">
+                    <WfDateRangePicker Label="Medium Date Range Picker" 
+                                       Size="WfDateRangePicker.PickerSize.Medium" 
+                                       @bind-StartDate="mediumStart" 
+                                       @bind-EndDate="mediumEnd" />
+                </WfColumn>
+                <WfColumn Span="12">
+                    <WfDateRangePicker Label="Large Date Range Picker" 
+                                       Size="WfDateRangePicker.PickerSize.Large" 
+                                       @bind-StartDate="largeStart" 
+                                       @bind-EndDate="largeEnd" />
+                </WfColumn>
+            </WfRow>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfDateRangePicker Label="Small" 
+                   Size="WfDateRangePicker.PickerSize.Small" 
+                   @@bind-StartDate="start" 
+                   @@bind-EndDate="end" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Custom Display Format</h2>
+        <div class="example-box">
+            <WfRow Gap="WfRow.GapSize.Medium">
+                <WfColumn Md="6">
+                    <WfDateRangePicker Label="US Format" 
+                                       @bind-StartDate="usStart"
+                                       @bind-EndDate="usEnd"
+                                       DisplayFormat="MM/dd/yyyy" />
+                </WfColumn>
+                <WfColumn Md="6">
+                    <WfDateRangePicker Label="ISO Format" 
+                                       @bind-StartDate="isoStart"
+                                       @bind-EndDate="isoEnd"
+                                       DisplayFormat="yyyy-MM-dd" />
+                </WfColumn>
+            </WfRow>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfDateRangePicker Label="US Format" 
+                   DisplayFormat="MM/dd/yyyy" 
+                   @@bind-StartDate="start" 
+                   @@bind-EndDate="end" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Date Range Restrictions</h2>
+        <div class="example-box">
+            <WfRow Gap="WfRow.GapSize.Medium">
+                <WfColumn Md="6">
+                    <WfDateRangePicker Label="Future Dates Only" 
+                                       @bind-StartDate="futureStart"
+                                       @bind-EndDate="futureEnd"
+                                       MinDate="DateTime.Today"
+                                       HelpText="Select dates from today onwards" />
+                </WfColumn>
+                <WfColumn Md="6">
+                    <WfDateRangePicker Label="Past Dates Only" 
+                                       @bind-StartDate="pastStart"
+                                       @bind-EndDate="pastEnd"
+                                       MaxDate="DateTime.Today"
+                                       HelpText="Select dates up to today" />
+                </WfColumn>
+                <WfColumn Span="12">
+                    <WfDateRangePicker Label="This Year Only" 
+                                       @bind-StartDate="yearStart"
+                                       @bind-EndDate="yearEnd"
+                                       MinDate="new DateTime(DateTime.Today.Year, 1, 1)"
+                                       MaxDate="new DateTime(DateTime.Today.Year, 12, 31)"
+                                       HelpText="@($"Select dates in {DateTime.Today.Year}")" />
+                </WfColumn>
+            </WfRow>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfDateRangePicker Label="Future Dates Only" 
+                   MinDate="DateTime.Today" 
+                   @@bind-StartDate="start" 
+                   @@bind-EndDate="end" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Quick Selection Presets</h2>
+        <div class="example-box">
+            <WfDateRangePicker Label="Report Period" 
+                              @bind-StartDate="reportStart"
+                              @bind-EndDate="reportEnd"
+                              HelpText="Use 'This Month' or 'Last Month' buttons for quick selection" />
+            @if (reportStart.HasValue && reportEnd.HasValue)
+            {
+                <div class="mt-md">
+                    <p><strong>Selected Period:</strong> @reportStart.Value.ToString("MMM dd") - @reportEnd.Value.ToString("MMM dd, yyyy")</p>
+                    <p><strong>Duration:</strong> @((reportEnd.Value - reportStart.Value).Days + 1) days</p>
+                </div>
+            }
+        </div>
+        <WfCard>
+            <pre><code>
+&lt;WfDateRangePicker Label="Report Period" 
+                   @@bind-StartDate="start" 
+                   @@bind-EndDate="end" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Validation States</h2>
+        <div class="example-box">
+            <WfRow Gap="WfRow.GapSize.Small">
+                <WfColumn Span="12">
+                    <WfDateRangePicker Label="Valid Date Range" 
+                                       State="WfDateRangePicker.ValidationState.Valid" 
+                                       StartDate="DateTime.Today"
+                                       EndDate="DateTime.Today.AddDays(7)"
+                                       HelpText="Date range is valid!" />
+                </WfColumn>
+                <WfColumn Span="12">
+                    <WfDateRangePicker Label="Invalid Date Range" 
+                                       State="WfDateRangePicker.ValidationState.Invalid" 
+                                       ErrorMessage="Please select a valid date range" />
+                </WfColumn>
+                <WfColumn Span="12">
+                    <WfDateRangePicker Label="Required Date Range" 
+                                       @bind-StartDate="requiredStart"
+                                       @bind-EndDate="requiredEnd"
+                                       Required="true"
+                                       HelpText="Both dates are required" />
+                </WfColumn>
+            </WfRow>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfDateRangePicker Label="Valid Range" 
+                   State="WfDateRangePicker.ValidationState.Valid" 
+                   HelpText="Looks good!" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Disabled State</h2>
+        <div class="example-box">
+            <WfDateRangePicker Label="Disabled Date Range Picker" 
+                              StartDate="DateTime.Today" 
+                              EndDate="DateTime.Today.AddDays(7)"
+                              Disabled="true" />
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfDateRangePicker Label="Disabled" 
+                   Disabled="true" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Complete Form Example</h2>
+        <WfCard Title="Campaign Scheduler" Accent="true">
+            <WfRow Gap="WfRow.GapSize.Medium">
+                <WfColumn Span="12">
+                    <WfInput Label="Campaign Name" @bind-Value="formData.CampaignName" Required="true" />
+                </WfColumn>
+                <WfColumn Span="12">
+                    <WfDateRangePicker Label="Campaign Duration" 
+                                       @bind-StartDate="formData.CampaignStart"
+                                       @bind-EndDate="formData.CampaignEnd"
+                                       MinDate="DateTime.Today"
+                                       Required="true"
+                                       HelpText="Select the start and end dates for your campaign" />
+                </WfColumn>
+                <WfColumn Md="6">
+                    <WfDateRangePicker Label="Promotion Period" 
+                                       @bind-StartDate="formData.PromoStart"
+                                       @bind-EndDate="formData.PromoEnd"
+                                       MinDate="formData.CampaignStart ?? DateTime.Today"
+                                       MaxDate="formData.CampaignEnd"
+                                       HelpText="Must be within campaign duration" />
+                </WfColumn>
+                <WfColumn Md="6">
+                    <WfSelect Label="Target Audience" @bind-Value="formData.Audience">
+                        <option value="">Select audience</option>
+                        <option value="all">All Users</option>
+                        <option value="new">New Users</option>
+                        <option value="active">Active Users</option>
+                    </WfSelect>
+                </WfColumn>
+                <WfColumn Span="12">
+                    <WfTextarea Label="Campaign Description" 
+                               @bind-Value="formData.Description" 
+                               Rows="3" />
+                </WfColumn>
+                <WfColumn Span="12">
+                    <WfButton Variant="WfButton.ButtonVariant.Primary" Filled="true" OnClick="ScheduleCampaign">
+                        Schedule Campaign
+                    </WfButton>
+                </WfColumn>
+            </WfRow>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Parameters</h2>
+        <WfCard Title="WfDateRangePicker">
+            <ul>
+                <li><code>StartDate</code> (DateTime?) - Start date value</li>
+                <li><code>StartDateChanged</code> (EventCallback&lt;DateTime?&gt;) - Callback when start date changes</li>
+                <li><code>EndDate</code> (DateTime?) - End date value</li>
+                <li><code>EndDateChanged</code> (EventCallback&lt;DateTime?&gt;) - Callback when end date changes</li>
+                <li><code>Label</code> (string) - Label text</li>
+                <li><code>Placeholder</code> (string) - Placeholder text (default: "Select date range")</li>
+                <li><code>HelpText</code> (string) - Help text below the picker</li>
+                <li><code>ErrorMessage</code> (string) - Error message text</li>
+                <li><code>Required</code> (bool) - Marks field as required</li>
+                <li><code>Disabled</code> (bool) - Disables the picker</li>
+                <li><code>MinDate</code> (DateTime?) - Minimum selectable date</li>
+                <li><code>MaxDate</code> (DateTime?) - Maximum selectable date</li>
+                <li><code>DisplayFormat</code> (string) - Date display format (default: "MM/dd/yyyy")</li>
+                <li><code>Size</code> (PickerSize enum) - Picker size (Small, Medium, Large)</li>
+                <li><code>State</code> (ValidationState enum) - Validation state (None, Valid, Invalid)</li>
+                <li><code>ContainerClass</code> (string) - Additional CSS classes for container</li>
+                <li><code>AdditionalAttributes</code> - Pass-through attributes</li>
+            </ul>
+            <div class="mt-md">
+                <strong>Note:</strong> The component automatically displays two calendars side by side 
+                for intuitive range selection. Built-in quick selection buttons ("This Month", "Last Month") 
+                provide convenient preset ranges.
+            </div>
+        </WfCard>
+    </div>
+</WfContainer>
+
+@code {
+    private DateTime? startDate;
+    private DateTime? endDate;
+    private DateTime? travelStart;
+    private DateTime? travelEnd;
+    private DateTime? smallStart;
+    private DateTime? smallEnd;
+    private DateTime? mediumStart = DateTime.Today;
+    private DateTime? mediumEnd = DateTime.Today.AddDays(7);
+    private DateTime? largeStart;
+    private DateTime? largeEnd;
+    private DateTime? usStart;
+    private DateTime? usEnd;
+    private DateTime? isoStart;
+    private DateTime? isoEnd;
+    private DateTime? futureStart;
+    private DateTime? futureEnd;
+    private DateTime? pastStart;
+    private DateTime? pastEnd;
+    private DateTime? yearStart;
+    private DateTime? yearEnd;
+    private DateTime? reportStart;
+    private DateTime? reportEnd;
+    private DateTime? requiredStart;
+    private DateTime? requiredEnd;
+
+    private FormData formData = new();
+
+    private void ScheduleCampaign()
+    {
+        
+    }
+
+    private class FormData
+    {
+        public string CampaignName { get; set; } = "";
+        public DateTime? CampaignStart { get; set; }
+        public DateTime? CampaignEnd { get; set; }
+        public DateTime? PromoStart { get; set; }
+        public DateTime? PromoEnd { get; set; }
+        public string Audience { get; set; } = "";
+        public string Description { get; set; } = "";
+    }
+}

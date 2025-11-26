@@ -1,0 +1,40 @@
+@inherits BaseComponent
+
+<div class="@CssClass" @attributes="FilteredAttributes">
+    @ChildContent
+</div>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public int? Span { get; set; }
+    [Parameter] public int? Xs { get; set; }
+    [Parameter] public int? Sm { get; set; }
+    [Parameter] public int? Md { get; set; }
+    [Parameter] public int? Lg { get; set; }
+    [Parameter] public int? Xl { get; set; }
+    [Parameter] public int? MobileSpan { get; set; }
+    
+
+    protected override string GetCssClass()
+    {
+        var classes = new List<string>();
+
+        if (Span.HasValue)
+        {
+            classes.Add($"col-{Span.Value}");
+        }
+        else if (!Xs.HasValue && !Sm.HasValue && !Md.HasValue && !Lg.HasValue && !Xl.HasValue)
+        {
+            classes.Add("col");
+        }
+
+        if (Xs.HasValue) classes.Add($"col-xs-{Xs.Value}");
+        if (Sm.HasValue) classes.Add($"col-sm-{Sm.Value}");
+        if (Md.HasValue) classes.Add($"col-md-{Md.Value}");
+        if (Lg.HasValue) classes.Add($"col-lg-{Lg.Value}");
+        if (Xl.HasValue) classes.Add($"col-xl-{Xl.Value}");
+        if (MobileSpan.HasValue) classes.Add($"col-mobile-{MobileSpan.Value}");
+
+        return string.Join(" ", classes);
+    }
+}

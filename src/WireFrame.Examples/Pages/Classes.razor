@@ -1,0 +1,311 @@
+@page "/components/classes"
+
+<PageTitle>Utility Classes - WireFrameUI</PageTitle>
+
+<h1>Utility Classes</h1>
+<p>Pre-defined CSS utility classes for rapid prototyping and styling.</p>
+
+<WfDivider />
+
+<WfContainer>
+    <div class="mb-xl">
+        <h2>Spacing Utilities</h2>
+        <WfCard Title="Margin Classes">
+            <div style="margin-bottom: var(--spacing-md);">
+                <p style="margin-bottom: var(--spacing-sm); color: var(--color-text-secondary);">
+                    Apply margins to any element using these utility classes.
+                </p>
+            </div>
+            <h4 style="margin-bottom: var(--spacing-sm);">All Sides</h4>
+            <ul style="margin-bottom: var(--spacing-md);">
+                <li><code>.m-0</code> - Remove all margins</li>
+                <li><code>.m-xs</code> - 0.25rem (4px) margin</li>
+                <li><code>.m-sm</code> - 0.5rem (8px) margin</li>
+                <li><code>.m-md</code> - 1rem (16px) margin</li>
+                <li><code>.m-lg</code> - 1.5rem (24px) margin</li>
+                <li><code>.m-xl</code> - 2rem (32px) margin</li>
+            </ul>
+            <h4 style="margin-bottom: var(--spacing-sm);">Individual Sides</h4>
+            <ul>
+                <li><code>.mt-{size}</code> - Margin top</li>
+                <li><code>.mb-{size}</code> - Margin bottom</li>
+                <li><code>.ml-{size}</code> - Margin left</li>
+                <li><code>.mr-{size}</code> - Margin right</li>
+                <li><code>.ml-auto</code> - Auto left margin</li>
+                <li><code>.mr-auto</code> - Auto right margin</li>
+            </ul>
+        </WfCard>
+        <WfCard Title="Padding Classes">
+            <h4 style="margin-bottom: var(--spacing-sm);">All Sides</h4>
+            <ul style="margin-bottom: var(--spacing-md);">
+                <li><code>.p-0</code> - Remove all padding</li>
+                <li><code>.p-xs</code> - 0.25rem (4px) padding</li>
+                <li><code>.p-sm</code> - 0.5rem (8px) padding</li>
+                <li><code>.p-md</code> - 1rem (16px) padding</li>
+                <li><code>.p-lg</code> - 1.5rem (24px) padding</li>
+                <li><code>.p-xl</code> - 2rem (32px) padding</li>
+            </ul>
+            <h4 style="margin-bottom: var(--spacing-sm);">Individual Sides</h4>
+            <ul>
+                <li><code>.pt-{size}</code> - Padding top</li>
+                <li><code>.pb-{size}</code> - Padding bottom</li>
+                <li><code>.pl-{size}</code> - Padding left</li>
+                <li><code>.pr-{size}</code> - Padding right</li>
+            </ul>
+        </WfCard>
+        <div class="example-box">
+            <div class="p-lg" style="background-color: var(--color-bg-secondary); border: 2px solid var(--color-border-primary);">
+                <p class="m-0">This div has .p-lg class applied</p>
+            </div>
+            <div class="mt-lg mb-md" style="background-color: var(--color-bg-secondary); border: 2px solid var(--color-border-primary); padding: var(--spacing-md);">
+                <p class="m-0">This div has .mt-lg and .mb-md classes</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Text Utilities</h2>
+        <WfCard Title="Text Alignment">
+            <ul>
+                <li><code>.text-left</code> - Left align text</li>
+                <li><code>.text-center</code> - Center align text</li>
+                <li><code>.text-right</code> - Right align text</li>
+            </ul>
+        </WfCard>
+        <WfCard Title="Text Sizes">
+            <ul>
+                <li><code>.text-xs</code> - 0.75rem (12px)</li>
+                <li><code>.text-sm</code> - 0.875rem (14px)</li>
+                <li><code>.text-base</code> - 1rem (16px)</li>
+                <li><code>.text-lg</code> - 1.125rem (18px)</li>
+                <li><code>.text-xl</code> - 1.25rem (20px)</li>
+            </ul>
+        </WfCard>
+        <WfCard Title="Font Weights">
+            <ul>
+                <li><code>.text-normal</code> - Normal weight (400)</li>
+                <li><code>.text-medium</code> - Medium weight (500)</li>
+                <li><code>.text-semibold</code> - Semibold weight (600)</li>
+                <li><code>.text-bold</code> - Bold weight (700)</li>
+            </ul>
+        </WfCard>
+        <WfCard Title="Text Colors">
+            <ul>
+                <li><code>.text-primary</code> - Primary text color</li>
+                <li><code>.text-secondary</code> - Secondary text color</li>
+                <li><code>.text-tertiary</code> - Tertiary text color</li>
+                <li><code>.text-blue</code> - Blue accent color</li>
+                <li><code>.text-green</code> - Green accent color</li>
+                <li><code>.text-orange</code> - Orange accent color</li>
+                <li><code>.text-red</code> - Red accent color</li>
+                <li><code>.text-purple</code> - Purple accent color</li>
+                <li><code>.text-yellow</code> - Yellow accent color</li>
+            </ul>
+        </WfCard>
+        <WfCard Title="Text Transform">
+            <ul>
+                <li><code>.text-uppercase</code> - Transform to uppercase</li>
+                <li><code>.text-lowercase</code> - Transform to lowercase</li>
+                <li><code>.text-capitalize</code> - Capitalize first letter</li>
+            </ul>
+        </WfCard>
+        <WfCard Title="Text Utilities">
+            <ul>
+                <li><code>.text-truncate</code> - Truncate text with ellipsis</li>
+            </ul>
+        </WfCard>
+        <div class="example-box">
+            <p class="text-center text-lg text-blue">Center aligned, large, blue text</p>
+            <p class="text-right text-semibold">Right aligned, semibold text</p>
+            <p class="text-uppercase text-sm">Uppercase small text</p>
+            <div style="width: 200px;">
+                <p class="text-truncate">This is a very long text that will be truncated with an ellipsis</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Background Utilities</h2>
+        <WfCard Title="Background Colors">
+            <ul>
+                <li><code>.bg-primary</code> - Primary background color</li>
+                <li><code>.bg-secondary</code> - Secondary background color</li>
+                <li><code>.bg-tertiary</code> - Tertiary background color</li>
+            </ul>
+        </WfCard>
+        <div class="example-box">
+            <div class="bg-primary p-md mb-sm">
+                <p class="m-0">Primary background</p>
+            </div>
+            <div class="bg-secondary p-md mb-sm">
+                <p class="m-0">Secondary background</p>
+            </div>
+            <div class="bg-tertiary p-md">
+                <p class="m-0">Tertiary background</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Border Utilities</h2>
+        <WfCard Title="Border Classes">
+            <ul>
+                <li><code>.border</code> - Add border on all sides</li>
+                <li><code>.border-top</code> - Add top border</li>
+                <li><code>.border-right</code> - Add right border</li>
+                <li><code>.border-bottom</code> - Add bottom border</li>
+                <li><code>.border-left</code> - Add left border</li>
+                <li><code>.border-0</code> - Remove all borders</li>
+            </ul>
+        </WfCard>
+        <div class="example-box">
+            <div class="border p-md mb-md">
+                <p class="m-0">Element with border on all sides</p>
+            </div>
+            <div class="border-bottom p-md">
+                <p class="m-0">Element with bottom border only</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Display & Position</h2>
+        <WfCard Title="Display Utilities">
+            <ul>
+                <li><code>.d-none</code> - Hide element</li>
+                <li><code>.d-block</code> - Display as block</li>
+                <li><code>.d-inline</code> - Display as inline</li>
+                <li><code>.d-inline-block</code> - Display as inline-block</li>
+                <li><code>.d-flex</code> - Display as flex</li>
+            </ul>
+        </WfCard>
+        <WfCard Title="Position Utilities">
+            <ul>
+                <li><code>.position-static</code> - Static position</li>
+                <li><code>.position-relative</code> - Relative position</li>
+                <li><code>.position-absolute</code> - Absolute position</li>
+                <li><code>.position-fixed</code> - Fixed position</li>
+                <li><code>.position-sticky</code> - Sticky position</li>
+            </ul>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Width & Height</h2>
+        <WfCard Title="Width Classes">
+            <ul>
+                <li><code>.w-25</code> - Width 25%</li>
+                <li><code>.w-50</code> - Width 50%</li>
+                <li><code>.w-75</code> - Width 75%</li>
+                <li><code>.w-100</code> - Width 100%</li>
+                <li><code>.w-auto</code> - Width auto</li>
+            </ul>
+        </WfCard>
+        <WfCard Title="Height Classes">
+            <ul>
+                <li><code>.h-25</code> - Height 25%</li>
+                <li><code>.h-50</code> - Height 50%</li>
+                <li><code>.h-75</code> - Height 75%</li>
+                <li><code>.h-100</code> - Height 100%</li>
+                <li><code>.h-auto</code> - Height auto</li>
+            </ul>
+        </WfCard>
+        <div class="example-box">
+            <div class="w-50 bg-secondary p-md mb-md">
+                <p class="m-0">This div is 50% width</p>
+            </div>
+            <div class="w-100 bg-tertiary p-md">
+                <p class="m-0">This div is 100% width</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Grid System Classes</h2>
+        <WfCard Title="Container Classes">
+            <ul>
+                <li><code>.container</code> - Fixed-width container (max-width: 1200px)</li>
+                <li><code>.container-fluid</code> - Full-width container</li>
+            </ul>
+        </WfCard>
+        <WfCard Title="Row Classes">
+            <ul>
+                <li><code>.row</code> - Standard flexbox row</li>
+                <li><code>.row-gap-sm</code> - Row with small gap</li>
+                <li><code>.row-gap-md</code> - Row with medium gap</li>
+                <li><code>.row-gap-lg</code> - Row with large gap</li>
+                <li><code>.row-gap-xl</code> - Row with extra large gap</li>
+                <li><code>.row-no-gutters</code> - Row without gutters</li>
+            </ul>
+        </WfCard>
+        <WfCard Title="Column Classes">
+            <ul>
+                <li><code>.col</code> - Auto-width column</li>
+                <li><code>.col-1</code> through <code>.col-12</code> - Fixed-width columns (12-column grid)</li>
+                <li><code>.col-xs-{n}</code> - Extra small breakpoint columns</li>
+                <li><code>.col-sm-{n}</code> - Small breakpoint columns</li>
+                <li><code>.col-md-{n}</code> - Medium breakpoint columns</li>
+                <li><code>.col-lg-{n}</code> - Large breakpoint columns</li>
+                <li><code>.col-xl-{n}</code> - Extra large breakpoint columns</li>
+            </ul>
+        </WfCard>
+        <div class="example-box">
+            <div class="row">
+                <div class="col-6">
+                    <div class="bg-secondary p-md">
+                        <p class="m-0">.col-6</p>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="bg-tertiary p-md">
+                        <p class="m-0">.col-6</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-xl">
+        <h2>CSS Variables</h2>
+        <WfCard Title="Color Variables">
+            <ul style="margin-bottom: var(--spacing-md);">
+                <li><code>--color-bg-primary</code> - Primary background</li>
+                <li><code>--color-bg-secondary</code> - Secondary background</li>
+                <li><code>--color-bg-tertiary</code> - Tertiary background</li>
+                <li><code>--color-text-primary</code> - Primary text</li>
+                <li><code>--color-text-secondary</code> - Secondary text</li>
+                <li><code>--color-text-tertiary</code> - Tertiary text</li>
+                <li><code>--color-border-primary</code> - Primary border</li>
+                <li><code>--color-accent-blue</code> - Blue accent</li>
+                <li><code>--color-accent-green</code> - Green accent</li>
+                <li><code>--color-accent-orange</code> - Orange accent</li>
+                <li><code>--color-accent-red</code> - Red accent</li>
+                <li><code>--color-accent-purple</code> - Purple accent</li>
+                <li><code>--color-accent-yellow</code> - Yellow accent</li>
+            </ul>
+        </WfCard>
+        <WfCard Title="Spacing Variables">
+            <ul>
+                <li><code>--spacing-xs</code> - 0.25rem (4px)</li>
+                <li><code>--spacing-sm</code> - 0.5rem (8px)</li>
+                <li><code>--spacing-md</code> - 1rem (16px)</li>
+                <li><code>--spacing-lg</code> - 1.5rem (24px)</li>
+                <li><code>--spacing-xl</code> - 2rem (32px)</li>
+                <li><code>--spacing-2xl</code> - 3rem (48px)</li>
+                <li><code>--spacing-3xl</code> - 4rem (64px)</li>
+            </ul>
+        </WfCard>
+        <WfCard Title="Typography Variables">
+            <ul>
+                <li><code>--font-size-xs</code> - 0.75rem (12px)</li>
+                <li><code>--font-size-sm</code> - 0.875rem (14px)</li>
+                <li><code>--font-size-base</code> - 1rem (16px)</li>
+                <li><code>--font-size-lg</code> - 1.125rem (18px)</li>
+                <li><code>--font-size-xl</code> - 1.25rem (20px)</li>
+                <li><code>--font-size-2xl</code> - 1.5rem (24px)</li>
+                <li><code>--font-size-3xl</code> - 1.875rem (30px)</li>
+                <li><code>--font-size-4xl</code> - 2.25rem (36px)</li>
+            </ul>
+        </WfCard>
+    </div>
+</WfContainer>

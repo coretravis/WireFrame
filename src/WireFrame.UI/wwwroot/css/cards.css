@@ -1,0 +1,315 @@
+/**
+ * Wireframe UI Framework
+ * Cards Component
+ */
+
+/*   BASE CARD   */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg-primary);
+  border: var(--border-width-thin) solid var(--color-border-primary);
+  transition: border-color var(--transition-fast);
+}
+
+.card:hover {
+  border-color: var(--color-border-active);
+}
+
+/*   CARD SECTIONS   */
+.card-header {
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-bottom: var(--border-width-thin) solid var(--color-border-primary);
+}
+
+.card-body {
+  flex: 1 1 auto;
+  padding: var(--spacing-lg);
+}
+
+.card-footer {
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-top: var(--border-width-thin) solid var(--color-border-primary);
+}
+
+/*   CARD HEADER VARIATIONS   */
+.card-header-primary {
+  background-color: transparent;
+  border-bottom-color: var(--color-accent-blue);
+  color: var(--color-accent-blue);
+}
+
+.card-header-success {
+  background-color: transparent;
+  border-bottom-color: var(--color-accent-green);
+  color: var(--color-accent-green);
+}
+
+.card-header-warning {
+  background-color: transparent;
+  border-bottom-color: var(--color-accent-yellow);
+  color: var(--color-accent-yellow);
+}
+
+.card-header-error {
+  background-color: transparent;
+  border-bottom-color: var(--color-accent-red);
+  color: var(--color-accent-red);
+}
+
+/*   CARD TITLE & TEXT   */
+.card-title {
+  margin-bottom: var(--spacing-sm);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  color: var(--color-text-primary);
+}
+
+.card-subtitle {
+  margin-top: calc(var(--spacing-sm) * -1);
+  margin-bottom: var(--spacing-sm);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.card-text {
+  margin-bottom: var(--spacing-md);
+  color: var(--color-text-primary);
+}
+
+.card-text:last-child {
+  margin-bottom: 0;
+}
+
+/*   CARD IMAGE   */
+.card-img {
+  width: 100%;
+  height: auto;
+  border-bottom: var(--border-width-thin) solid var(--color-border-primary);
+}
+
+.card-img-top {
+  width: 100%;
+  height: auto;
+  border-bottom: var(--border-width-thin) solid var(--color-border-primary);
+}
+
+.card-img-bottom {
+  width: 100%;
+  height: auto;
+  border-top: var(--border-width-thin) solid var(--color-border-primary);
+}
+
+/*   CARD VARIANTS   */
+.card-bordered {
+  border-width: var(--border-width-medium);
+}
+
+.card-accent {
+  border-left: var(--border-width-thick) solid var(--color-accent-blue);
+}
+
+.card-accent-green {
+  border-left: var(--border-width-thick) solid var(--color-accent-green);
+}
+
+.card-accent-orange {
+  border-left: var(--border-width-thick) solid var(--color-accent-orange);
+}
+
+.card-accent-red {
+  border-left: var(--border-width-thick) solid var(--color-accent-red);
+}
+
+.card-accent-purple {
+  border-left: var(--border-width-thick) solid var(--color-accent-purple);
+}
+
+/*   CARD ELEVATED   */
+.card-elevated {
+  background-color: var(--color-bg-secondary);
+}
+
+/*   HORIZONTAL CARD   */
+.card-horizontal {
+  flex-direction: row;
+}
+
+.card-horizontal .card-img {
+  width: 200px;
+  height: auto;
+  border-bottom: none;
+  border-right: var(--border-width-thin) solid var(--color-border-primary);
+}
+
+.card-horizontal .card-body {
+  flex: 1;
+}
+
+/*   CARD LINK   */
+.card-link {
+  color: var(--color-accent-blue);
+  text-decoration: none;
+  margin-right: var(--spacing-md);
+  transition: color var(--transition-fast);
+}
+
+.card-link:hover {
+  color: var(--color-text-primary);
+  text-decoration: underline;
+}
+
+.card-link:last-child {
+  margin-right: 0;
+}
+
+/*   CLICKABLE CARD   */
+.card-clickable {
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.card-clickable:hover {
+  border-color: var(--color-text-primary);
+  transform: translateY(-2px);
+}
+
+.card-clickable:active {
+  transform: translateY(0);
+}
+
+/*   CARD GROUP   */
+.card-group {
+  display: flex;
+  flex-flow: row wrap;
+}
+
+.card-group > .card {
+  flex: 1 0 0%;
+  margin-bottom: 0;
+}
+
+.card-group > .card:not(:first-child) {
+  border-left: 0;
+}
+
+/*   CARD DECK   */
+.card-deck {
+  display: flex;
+  flex-direction: row;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+}
+
+.card-deck .card {
+  flex: 1 0 0%;
+}
+
+/*   CARD COLUMNS   */
+.card-columns {
+  column-count: 3;
+  column-gap: var(--spacing-lg);
+}
+
+.card-columns .card {
+  display: inline-block;
+  width: 100%;
+  margin-bottom: var(--spacing-lg);
+  break-inside: avoid;
+}
+
+/*   CARD LIST   */
+.card-list {
+  margin-bottom: 0;
+}
+
+.card-list-item {
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-bottom: var(--border-width-thin) solid var(--color-border-primary);
+  transition: background-color var(--transition-fast);
+}
+
+.card-list-item:last-child {
+  border-bottom: none;
+}
+
+.card-list-item:hover {
+  background-color: var(--color-bg-secondary);
+}
+
+.card-list-item-clickable {
+  cursor: pointer;
+}
+
+/*   CARD WITH ICON   */
+.card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: var(--spacing-md);
+  border: var(--border-width-medium) solid var(--color-border-primary);
+  color: var(--color-text-primary);
+}
+
+.card-icon-sm {
+  width: 2rem;
+  height: 2rem;
+  margin-bottom: var(--spacing-sm);
+}
+
+.card-icon-lg {
+  width: 4rem;
+  height: 4rem;
+  margin-bottom: var(--spacing-lg);
+}
+
+.card-icon-primary {
+  border-color: var(--color-accent-blue);
+  color: var(--color-accent-blue);
+}
+
+.card-icon-success {
+  border-color: var(--color-accent-green);
+  color: var(--color-accent-green);
+}
+
+.card-icon-warning {
+  border-color: var(--color-accent-yellow);
+  color: var(--color-accent-yellow);
+}
+
+.card-icon-error {
+  border-color: var(--color-accent-red);
+  color: var(--color-accent-red);
+}
+
+/*   RESPONSIVE ADJUSTMENTS   */
+@media (max-width: 768px) {
+  .card-horizontal {
+    flex-direction: column;
+  }
+  
+  .card-horizontal .card-img {
+    width: 100%;
+    border-right: none;
+    border-bottom: var(--border-width-thin) solid var(--color-border-primary);
+  }
+  
+  .card-columns {
+    column-count: 1;
+  }
+  
+  .card-deck {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 1024px) {
+  .card-columns {
+    column-count: 2;
+  }
+}

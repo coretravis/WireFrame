@@ -1,0 +1,204 @@
+/**
+ * Wireframe UI Framework
+ * Date Picker Component
+ */
+
+/*   DATE PICKER CONTAINER   */
+.date-picker {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+/*   DATE PICKER INPUT   */
+.date-picker-input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.date-picker-input {
+  padding-right: calc(var(--spacing-xl) + var(--spacing-md));
+  cursor: pointer;
+}
+
+.date-picker-icon {
+  position: absolute;
+  right: var(--spacing-md);
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  font-size: var(--font-size-lg);
+}
+
+/*   DATE PICKER BACKDROP   */
+.date-picker-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: calc(var(--z-index-dropdown) - 1);
+  background: transparent;
+}
+
+/*   DATE PICKER PANEL   */
+.date-picker-panel {
+  position: absolute;
+  top: calc(100% + var(--spacing-xs));
+  left: 0;
+  z-index: var(--z-index-dropdown);
+  min-width: 320px;
+  padding: var(--spacing-md);
+  background-color: var(--color-bg-primary);
+  border: var(--border-width-medium) solid var(--color-border-primary);
+  animation: dropdown-fade-in var(--transition-fast);
+}
+
+/*   DATE PICKER HEADER   */
+.date-picker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-md);
+  gap: var(--spacing-sm);
+}
+
+.date-picker-header-text {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  flex: 1;
+  justify-content: center;
+}
+
+.date-picker-select {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-size: var(--font-size-sm);
+  background-color: var(--color-bg-secondary);
+  border: var(--border-width-thin) solid var(--color-border-primary);
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.date-picker-nav {
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-xl);
+  line-height: 1;
+}
+
+/*   DATE PICKER CALENDAR   */
+.date-picker-calendar {
+  margin-bottom: var(--spacing-md);
+}
+
+.date-picker-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--spacing-xs);
+  margin-bottom: var(--spacing-sm);
+}
+
+.date-picker-weekday {
+  text-align: center;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-tertiary);
+  padding: var(--spacing-xs);
+}
+
+.date-picker-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--spacing-xs);
+}
+
+.date-picker-day {
+  aspect-ratio: 1;
+  padding: var(--spacing-xs);
+  font-size: var(--font-size-sm);
+  background-color: transparent;
+  border: var(--border-width-thin) solid transparent;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.date-picker-day:hover:not(:disabled) {
+  background-color: var(--color-bg-secondary);
+  border-color: var(--color-border-primary);
+}
+
+.date-picker-day:disabled {
+  color: var(--color-text-tertiary);
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.date-picker-day.other-month {
+  color: var(--color-text-tertiary);
+  opacity: 0.4;
+}
+
+.date-picker-day.today {
+  border-color: var(--color-accent-blue);
+  font-weight: var(--font-weight-bold);
+}
+
+.date-picker-day.selected {
+  background-color: var(--color-accent-blue);
+  border-color: var(--color-accent-blue);
+  color: var(--color-text-inverse);
+  font-weight: var(--font-weight-bold);
+}
+
+/*   DATE PICKER FOOTER   */
+.date-picker-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  padding-top: var(--spacing-md);
+  border-top: var(--border-width-thin) solid var(--color-border-primary);
+}
+
+/*   SIZES   */
+.date-picker-sm .date-picker-panel {
+  min-width: 280px;
+}
+
+.date-picker-sm .date-picker-day {
+  font-size: var(--font-size-xs);
+}
+
+.date-picker-lg .date-picker-panel {
+  min-width: 360px;
+}
+
+.date-picker-lg .date-picker-day {
+  font-size: var(--font-size-base);
+}
+
+/*   VALIDATION STATES   */
+.date-picker-valid .date-picker-input {
+  border-color: var(--color-accent-green);
+}
+
+.date-picker-invalid .date-picker-input {
+  border-color: var(--color-accent-red);
+}
+
+/*   ANIMATIONS   */
+@keyframes dropdown-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

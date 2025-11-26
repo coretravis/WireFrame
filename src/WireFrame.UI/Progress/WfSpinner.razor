@@ -1,0 +1,55 @@
+@inherits BaseComponent
+
+@if (Type == SpinnerType.Spinner)
+{
+    <div class="@CssClass" @attributes="AdditionalAttributes"></div>
+}
+else if (Type == SpinnerType.LoadingDots)
+{
+    <div class="loading-dots" @attributes="AdditionalAttributes">
+        <span class="loading-dot"></span>
+        <span class="loading-dot"></span>
+        <span class="loading-dot"></span>
+    </div>
+}
+else if (Type == SpinnerType.LoadingBars)
+{
+    <div class="loading-bars" @attributes="AdditionalAttributes">
+        <span class="loading-bar"></span>
+        <span class="loading-bar"></span>
+        <span class="loading-bar"></span>
+    </div>
+}
+
+@code {
+    [Parameter] public SpinnerType Type { get; set; } = SpinnerType.Spinner;
+    [Parameter] public SpinnerSize Size { get; set; } = SpinnerSize.Medium;
+    [Parameter] public SpinnerVariant Variant { get; set; } = SpinnerVariant.Primary;
+    
+    protected override string GetCssClass()
+    {
+        var classes = new List<string> { "spinner" };
+
+        classes.Add(Size switch
+        {
+            SpinnerSize.Small => "spinner-sm",
+            SpinnerSize.Large => "spinner-lg",
+            SpinnerSize.ExtraLarge => "spinner-xl",
+            _ => ""
+        });
+
+        classes.Add(Variant switch
+        {
+            SpinnerVariant.Success => "spinner-success",
+            SpinnerVariant.Warning => "spinner-warning",
+            SpinnerVariant.Error => "spinner-error",
+            _ => ""
+        });
+
+        return string.Join(" ", classes.Where(c => !string.IsNullOrEmpty(c)));
+    }
+
+    public enum SpinnerType { Spinner, LoadingDots, LoadingBars }
+    public enum SpinnerSize { Small, Medium, Large, ExtraLarge }
+    public enum SpinnerVariant { Primary, Success, Warning, Error }
+}

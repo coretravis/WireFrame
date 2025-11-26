@@ -1,0 +1,225 @@
+/**
+ * Wireframe UI Framework
+ * Carousel Component
+ */
+
+/*   CAROUSEL CONTAINER   */
+.carousel {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--color-bg-primary);
+  border: var(--border-width-thin) solid var(--color-border-primary);
+}
+
+/*   CAROUSEL VIEWPORT   */
+.carousel-viewport {
+  width: 100%;
+  overflow: hidden;
+}
+
+/*   CAROUSEL TRACK   */
+.carousel-track {
+  display: flex;
+  transition: transform var(--transition-slow);
+  will-change: transform;
+}
+
+/*   CAROUSEL ITEM   */
+.carousel-item {
+  flex: 0 0 100%;
+  padding: var(--spacing-md);
+  box-sizing: border-box;
+}
+
+.carousel-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: var(--border-width-thin) solid var(--color-border-primary);
+}
+
+/*   CAROUSEL CONTROLS   */
+.carousel-control {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  background-color: var(--color-bg-secondary);
+  border: var(--border-width-medium) solid var(--color-border-primary);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+  z-index: 10;
+}
+
+.carousel-control:hover:not(:disabled) {
+  background-color: var(--color-bg-tertiary);
+  border-color: var(--color-accent-blue);
+  color: var(--color-accent-blue);
+}
+
+.carousel-control:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.carousel-control-prev {
+  left: var(--spacing-md);
+}
+
+.carousel-control-next {
+  right: var(--spacing-md);
+}
+
+.carousel-control-icon {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+}
+
+/*   CAROUSEL INDICATORS   */
+.carousel-indicators {
+  position: absolute;
+  bottom: var(--spacing-md);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: var(--spacing-sm);
+  z-index: 10;
+}
+
+.carousel-indicator {
+  width: 12px;
+  height: 12px;
+  background-color: var(--color-bg-secondary);
+  border: var(--border-width-medium) solid var(--color-border-primary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  padding: 0;
+}
+
+.carousel-indicator:hover {
+  border-color: var(--color-accent-blue);
+}
+
+.carousel-indicator.active {
+  background-color: var(--color-accent-blue);
+  border-color: var(--color-accent-blue);
+}
+
+/*   CAROUSEL SIZES   */
+.carousel-sm {
+  min-height: 200px;
+}
+
+.carousel-sm .carousel-item {
+  padding: var(--spacing-sm);
+}
+
+.carousel-md {
+  min-height: 300px;
+}
+
+.carousel-lg {
+  min-height: 400px;
+}
+
+.carousel-lg .carousel-item {
+  padding: var(--spacing-lg);
+}
+
+.carousel-xl {
+  min-height: 500px;
+}
+
+.carousel-xl .carousel-item {
+  padding: var(--spacing-xl);
+}
+
+/*   CAROUSEL CONTENT STYLES   */
+.carousel-item-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.carousel-item-title {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-md);
+}
+
+.carousel-item-description {
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+  max-width: 600px;
+}
+
+/*   RESPONSIVE   */
+@media (max-width: 768px) {
+  .carousel-control {
+    width: 36px;
+    height: 36px;
+  }
+
+  .carousel-control-prev {
+    left: var(--spacing-sm);
+  }
+
+  .carousel-control-next {
+    right: var(--spacing-sm);
+  }
+
+  .carousel-control-icon {
+    font-size: var(--font-size-xl);
+  }
+
+  .carousel-indicators {
+    bottom: var(--spacing-sm);
+  }
+
+  .carousel-indicator {
+    width: 10px;
+    height: 10px;
+  }
+
+  .carousel-item {
+    padding: var(--spacing-sm);
+  }
+
+  .carousel-item-title {
+    font-size: var(--font-size-lg);
+  }
+
+  .carousel-item-description {
+    font-size: var(--font-size-sm);
+  }
+}
+
+@media (max-width: 480px) {
+  .carousel-sm {
+    min-height: 150px;
+  }
+
+  .carousel-md {
+    min-height: 200px;
+  }
+
+  .carousel-lg {
+    min-height: 300px;
+  }
+
+  .carousel-xl {
+    min-height: 350px;
+  }
+}

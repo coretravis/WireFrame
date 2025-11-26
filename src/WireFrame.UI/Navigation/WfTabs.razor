@@ -1,0 +1,146 @@
+@inherits BaseComponent
+
+<CascadingValue Value="this">
+    @ChildContent
+</CascadingValue>
+
+<div class="@GetWrapperClass()" @attributes="AdditionalAttributes">
+    <ul class="@GetNavClass()">
+        @for (int i = 0; i < _tabItems.Count; i++)
+        {
+            var index = i;
+            var tab = _tabItems[i];
+            <li class="nav-item">
+                <button type="button"
+                        class="@GetTabClass(index)"
+                        disabled="@tab.Disabled"
+                        @onclick="() => SetActiveTab(index)">
+                    @tab.Title
+                </button>
+            </li>
+        }
+    </ul>
+    
+    <div class="tab-content">
+        @for (int i = 0; i < _tabItems.Count; i++)
+        {
+            var index = i;
+            var tab = _tabItems[i];
+            <div class="@GetPanelClass(index)">
+                @tab.ChildContent
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public TabStyle Style { get; set; } = TabStyle.Tabs;
+    [Parameter] public bool Vertical { get; set; }
+    [Parameter] public bool Fill { get; set; }
+    [Parameter] public bool Justified { get; set; }
+    [Parameter] public int ActiveIndex { get; set; } = 0;
+    [Parameter] public EventCallback<int> ActiveIndexChanged { get; set; }
+    
+    private int _activeIndex = 0;
+    private readonly List<WfTabItem> _tabItems = new();
+
+    protected override void OnInitialized()
+    {
+        _activeIndex = ActiveIndex;
+    }
+
+    protected override void OnParametersSet()
+    {
+        if (_activeIndex != ActiveIndex)
+        {
+            _activeIndex = ActiveIndex;
+        }
+    }
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+        {
+            StateHasChanged();
+        }
+    }
+
+    internal void AddTab(WfTabItem tabItem)
+    {
+        _tabItems.Add(tabItem);
+        StateHasChanged();
+    }
+
+    internal void RemoveTab(WfTabItem tabItem)
+    {
+        _tabItems.Remove(tabItem);
+        StateHasChanged();
+    }
+
+    private async Task SetActiveTab(int index)
+    {
+        if (_tabItems[index].Disabled)
+            return;
+
+        _activeIndex = index;
+        await ActiveIndexChanged.InvokeAsync(index);
+        StateHasChanged();
+    }
+
+    private string GetWrapperClass()
+    {
+        var classes = new List<string>();
+        
+        if (Vertical)
+            classes.Add("wf-tabs-vertical");
+        
+        return string.Join(" ", classes);
+    }
+
+    private string GetNavClass()
+    {
+        var classes = new List<string> { "nav" };
+        
+        classes.Add(Style switch
+        {
+            TabStyle.Tabs => "nav-tabs",
+            TabStyle.Pills => "nav-pills",
+            _ => "nav-tabs"
+        });
+
+        if (Fill) classes.Add("nav-fill");
+        if (Justified) classes.Add("nav-justified");
+        
+        return string.Join(" ", classes);
+    }
+
+    private string GetTabClass(int index)
+    {
+        var classes = new List<string> { "nav-link" };
+        
+        if (_activeIndex == index)
+            classes.Add("active");
+            
+        if (_tabItems[index].Disabled)
+            classes.Add("disabled");
+        
+        return string.Join(" ", classes);
+    }
+
+    private string GetPanelClass(int index)
+    {
+        var classes = new List<string> { "tab-pane" };
+        
+        if (_activeIndex == index)
+            classes.Add("active");
+        
+        return string.Join(" ", classes);
+    }
+
+    public enum TabStyle 
+    { 
+        Tabs, 
+        Pills 
+    }
+}

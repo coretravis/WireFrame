@@ -1,0 +1,213 @@
+﻿@inherits LayoutComponentBase
+@inject NavigationManager Navigation
+
+<div class="docs-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="docs-sidebar @(IsSidebarOpen ? "open" : "")">
+        <div class="docs-sidebar-header">
+            <a href="/" class="docs-logo">
+                <h2>WireFrameUI</h2>
+                <span class="docs-version">v1.0</span>
+            </a>
+        </div>
+
+        <nav class="docs-nav">
+            @foreach (var sectionX in NavSections)
+            {
+                <div class="docs-nav-section">
+                    <h4>@sectionX.Title</h4>
+                    @foreach (var link in sectionX.Links)
+                    {
+                        <a href="@link.Path" class="@GetActiveClass(link.Path)" @onclick="() => NavigateTo(link.Path)">
+                            @link.Title
+                        </a>
+                    }
+                </div>
+            }
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="docs-main">
+        <header class="docs-header">
+            <button class="docs-sidebar-toggle" @onclick="ToggleSidebar" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="docs-header-actions">
+                <ThemePicker />
+                <WfLink Href="https://github.com/coretravis/wireframeui" External="true">
+                    <WfIcon Category="WfIcon.IconCategory.Brands" Name="BrandGithub" /> GitHub
+                </WfLink>
+            </div>
+        </header>
+
+        <main class="docs-content">
+            @Body
+        </main>
+
+        <footer class="docs-footer">
+            <p>&copy; @DateTime.Now.Year WireFrameUI. Built with Blazor & WireFrameUI components.</p>
+        </footer>
+    </div>
+</div>
+
+<!-- Backdrop for mobile sidebar -->
+@if (IsSidebarOpen)
+{
+    <div class="docs-sidebar-backdrop" @onclick="ToggleSidebar"></div>
+}
+
+<WfDialog />
+<WfToast Position="ToastPosition.TopRight" />
+
+@code {
+    private bool IsSidebarOpen { get; set; }
+
+    private void ToggleSidebar()
+    {
+        IsSidebarOpen = !IsSidebarOpen;
+    }
+
+    private void NavigateTo(string url)
+    {
+        Navigation.NavigateTo(url);
+        IsSidebarOpen = false; // Close sidebar on mobile after navigation
+    }
+
+    private string GetActiveClass(string path)
+    {
+        var currentPath = Navigation.ToBaseRelativePath(Navigation.Uri);
+
+        if (path == "/")
+            return string.IsNullOrEmpty(currentPath) ? "active" : "";
+
+        return currentPath.StartsWith(path.TrimStart('/'), StringComparison.OrdinalIgnoreCase) ? "active" : "";
+    }
+
+    private List<NavSection> NavSections = new List<NavSection>
+    {
+        new NavSection
+        {
+            Title = "Getting Started",
+            Links = new List<NavLinkItem>
+            {
+                new NavLinkItem { Path = "/", Title = "Overview" },
+                new NavLinkItem { Path = "/installation", Title = "Installation" },
+            }
+        },
+        new NavSection
+        {
+            Title = "Layout",
+            Links = new List<NavLinkItem>
+            {
+                new NavLinkItem { Path = "/components/container", Title = "Container & Grid" },
+                new NavLinkItem { Path = "/components/grid-system", Title = "Grid System" },
+            }
+        },
+        new NavSection
+        {
+            Title = "Components",
+            Links = new List<NavLinkItem>
+            {
+                new NavLinkItem { Path = "/components/buttons", Title = "Buttons" },
+                new NavLinkItem { Path = "/components/forms", Title = "Forms" },
+                new NavLinkItem { Path = "/components/cards", Title = "Cards" },
+                new NavLinkItem { Path = "/components/alerts", Title = "Alerts" },
+                new NavLinkItem { Path = "/components/badges", Title = "Badges" },
+                new NavLinkItem { Path = "/components/tables", Title = "Tables" },
+            }
+        },
+                new NavSection
+        {
+            Title = "Pickers",
+            Links = new List<NavLinkItem>
+            {
+                new NavLinkItem { Path = "/components/colorpicker", Title = "Color Picker" },
+                new NavLinkItem { Path = "/components/datepicker", Title = "Date Picker" },
+                new NavLinkItem { Path = "/components/daterangepicker", Title = "Date Range Picker" },
+                new NavLinkItem { Path = "/components/timepicker", Title = "Time Picker" }
+            }
+        },
+        new NavSection
+        {
+            Title = "Navigation",
+            Links = new List<NavLinkItem>
+            {
+                new NavLinkItem { Path = "/components/navbar", Title = "Navbar" },
+                new NavLinkItem { Path = "/components/breadcrumb", Title = "Breadcrumb" },
+                new NavLinkItem { Path = "/components/tabs", Title = "Tabs" },
+                new NavLinkItem { Path = "/components/pagination", Title = "Pagination" },
+                new NavLinkItem { Path = "/components/dropdown", Title = "Dropdown" },
+            }
+        },
+        new NavSection
+        {
+            Title = "Interactive",
+            Links = new List<NavLinkItem>
+            {
+                new NavLinkItem { Path = "/components/modals", Title = "Modals" },
+                new NavLinkItem { Path = "/components/accordion", Title = "Accordion" },
+                new NavLinkItem { Path = "/components/toast", Title = "Toast" },
+                new NavLinkItem { Path = "/components/dialogs", Title = "Dialogs" },
+            }
+        },
+        new NavSection
+        {
+            Title = "Progress",
+            Links = new List<NavLinkItem>
+            {
+                new NavLinkItem { Path = "/components/progress", Title = "Progress Bars" },
+                new NavLinkItem { Path = "/components/spinner", Title = "Spinner" },
+                new NavLinkItem { Path = "/components/skeleton", Title = "Skeleton" },
+            }
+        },
+        new NavSection
+        {
+            Title = "Media",
+            Links = new List<NavLinkItem>
+            {
+                new NavLinkItem { Path = "/components/carousel", Title = "Carousel" },
+                new NavLinkItem { Path = "/components/thumbnails", Title = "Thumbnails" },
+            }
+        },
+        new NavSection
+        {
+            Title = "Charts",
+            Links = new List<NavLinkItem>
+            {
+                new NavLinkItem { Path = "/components/charts", Title = "Data Visualization" },
+            }
+        },
+        new NavSection
+        {
+            Title = "Icons",
+            Links = new List<NavLinkItem>
+            {
+                new NavLinkItem { Path = "/components/icons", Title = "WireFrame Icons" },
+            }
+        },
+        new NavSection
+        {
+            Title = "Utilities",
+            Links = new List<NavLinkItem>
+            {
+                new NavLinkItem { Path = "/components/utilities", Title = "Divider & Link" },
+                new NavLinkItem { Path = "/components/classes", Title = "Utility Classes" }
+            }
+        },
+    };
+
+    private class NavSection
+    {
+        public string Title { get; set; }
+        public List<NavLinkItem> Links { get; set; } = new();
+    }
+
+    private class NavLinkItem
+    {
+        public string Path { get; set; }
+        public string Title { get; set; }
+    }
+}

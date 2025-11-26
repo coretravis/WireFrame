@@ -1,0 +1,361 @@
+@page "/components/timepicker"
+
+<PageTitle>Time Picker - WireFrameUI</PageTitle>
+
+<h1>Time Picker</h1>
+<p>A time selection component with support for 12-hour/24-hour formats and quick time presets.</p>
+
+<WfDivider />
+
+<WfContainer>
+    <div class="mb-xl">
+        <h2>Basic Time Picker</h2>
+        <div class="example-box">
+            <WfRow Gap="WfRow.GapSize.Medium">
+                <WfColumn Md="6">
+                    <WfTimePicker Label="Meeting Time" @bind-SelectedTime="selectedTime" />
+                </WfColumn>
+                <WfColumn Md="6">
+                    <WfTimePicker Label="Appointment" @bind-SelectedTime="appointmentTime" Placeholder="Choose a time" />
+                </WfColumn>
+            </WfRow>
+            @if (selectedTime.HasValue)
+            {
+                <p class="mt-md">Selected time: <strong>@FormatTime(selectedTime.Value)</strong></p>
+            }
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfTimePicker Label="Meeting Time" 
+              @@bind-SelectedTime="selectedTime" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Time Picker Sizes</h2>
+        <div class="example-box">
+            <WfRow Gap="WfRow.GapSize.Small">
+                <WfColumn Span="12">
+                    <WfTimePicker Label="Small Time Picker" 
+                                  Size="WfTimePicker.PickerSize.Small" 
+                                  @bind-SelectedTime="smallTime" />
+                </WfColumn>
+                <WfColumn Span="12">
+                    <WfTimePicker Label="Medium Time Picker" 
+                                  Size="WfTimePicker.PickerSize.Medium" 
+                                  @bind-SelectedTime="mediumTime" />
+                </WfColumn>
+                <WfColumn Span="12">
+                    <WfTimePicker Label="Large Time Picker" 
+                                  Size="WfTimePicker.PickerSize.Large" 
+                                  @bind-SelectedTime="largeTime" />
+                </WfColumn>
+            </WfRow>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfTimePicker Label="Small" 
+              Size="WfTimePicker.PickerSize.Small" 
+              @@bind-SelectedTime="time" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>12-Hour vs 24-Hour Format</h2>
+        <div class="example-box">
+            <WfRow Gap="WfRow.GapSize.Medium">
+                <WfColumn Md="6">
+                    <WfTimePicker Label="12-Hour Format" 
+                                  @bind-SelectedTime="time12h"
+                                  Use24Hour="false"
+                                  HelpText="AM/PM format" />
+                </WfColumn>
+                <WfColumn Md="6">
+                    <WfTimePicker Label="24-Hour Format" 
+                                  @bind-SelectedTime="time24h"
+                                  Use24Hour="true"
+                                  HelpText="Military time format" />
+                </WfColumn>
+            </WfRow>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfTimePicker Label="12-Hour Format" 
+              Use24Hour="false" 
+              @@bind-SelectedTime="time" /&gt;
+
+&lt;WfTimePicker Label="24-Hour Format" 
+              Use24Hour="true" 
+              @@bind-SelectedTime="time" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>With Seconds</h2>
+        <div class="example-box">
+            <WfRow Gap="WfRow.GapSize.Medium">
+                <WfColumn Md="6">
+                    <WfTimePicker Label="Precise Time (12h)" 
+                                  @bind-SelectedTime="preciseTime12"
+                                  ShowSeconds="true"
+                                  Use24Hour="false" />
+                </WfColumn>
+                <WfColumn Md="6">
+                    <WfTimePicker Label="Precise Time (24h)" 
+                                  @bind-SelectedTime="preciseTime24"
+                                  ShowSeconds="true"
+                                  Use24Hour="true" />
+                </WfColumn>
+            </WfRow>
+            @if (preciseTime12.HasValue)
+            {
+                <p class="mt-md">12h format: <strong>@preciseTime12.Value.ToString(@"hh\:mm\:ss")</strong></p>
+            }
+            @if (preciseTime24.HasValue)
+            {
+                <p class="mt-md">24h format: <strong>@preciseTime24.Value.ToString(@"hh\:mm\:ss")</strong></p>
+            }
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfTimePicker Label="Precise Time" 
+              ShowSeconds="true" 
+              @@bind-SelectedTime="time" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Minute Step Intervals</h2>
+        <div class="example-box">
+            <WfRow Gap="WfRow.GapSize.Medium">
+                <WfColumn Md="6">
+                    <WfTimePicker Label="5-Minute Intervals" 
+                                  @bind-SelectedTime="time5min"
+                                  MinuteStep="5"
+                                  HelpText="Minutes increment by 5" />
+                </WfColumn>
+                <WfColumn Md="6">
+                    <WfTimePicker Label="15-Minute Intervals" 
+                                  @bind-SelectedTime="time15min"
+                                  MinuteStep="15"
+                                  HelpText="Quarter-hour intervals" />
+                </WfColumn>
+            </WfRow>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfTimePicker Label="5-Minute Intervals" 
+              MinuteStep="5" 
+              @@bind-SelectedTime="time" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Quick Time Presets</h2>
+        <div class="example-box">
+            <WfTimePicker Label="Business Hours" 
+                         @bind-SelectedTime="businessTime"
+                         HelpText="Use preset buttons: 9:00 AM, 12:00 PM, 3:00 PM, 6:00 PM" />
+            @if (businessTime.HasValue)
+            {
+                <p class="mt-md">Selected: <strong>@FormatTime(businessTime.Value)</strong></p>
+            }
+        </div>
+        <WfCard>
+            <pre><code>
+&lt;WfTimePicker Label="Business Hours" 
+              @@bind-SelectedTime="time" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Validation States</h2>
+        <div class="example-box">
+            <WfRow Gap="WfRow.GapSize.Small">
+                <WfColumn Span="12">
+                    <WfTimePicker Label="Valid Time" 
+                                  State="WfTimePicker.ValidationState.Valid" 
+                                  SelectedTime="new TimeSpan(9, 0, 0)" 
+                                  HelpText="Time is valid!" />
+                </WfColumn>
+                <WfColumn Span="12">
+                    <WfTimePicker Label="Invalid Time" 
+                                  State="WfTimePicker.ValidationState.Invalid" 
+                                  ErrorMessage="Please select a valid time" />
+                </WfColumn>
+                <WfColumn Span="12">
+                    <WfTimePicker Label="Required Time" 
+                                  @bind-SelectedTime="requiredTime"
+                                  Required="true"
+                                  HelpText="This field is required" />
+                </WfColumn>
+            </WfRow>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfTimePicker Label="Valid Time" 
+              State="WfTimePicker.ValidationState.Valid" 
+              HelpText="Looks good!" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Disabled State</h2>
+        <div class="example-box">
+            <WfTimePicker Label="Disabled Time Picker" 
+                          SelectedTime="new TimeSpan(14, 30, 0)" 
+                          Disabled="true" />
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfTimePicker Label="Disabled" 
+              Disabled="true" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Complete Form Example</h2>
+        <WfCard Title="Schedule Appointment" Accent="true">
+            <WfRow Gap="WfRow.GapSize.Medium">
+                <WfColumn Span="12">
+                    <WfInput Label="Patient Name" @bind-Value="formData.PatientName" Required="true" />
+                </WfColumn>
+                <WfColumn Md="6">
+                    <WfDatePicker Label="Appointment Date" 
+                                  @bind-SelectedDate="formData.AppointmentDate"
+                                  MinDate="DateTime.Today"
+                                  Required="true" />
+                </WfColumn>
+                <WfColumn Md="6">
+                    <WfTimePicker Label="Appointment Time" 
+                                  @bind-SelectedTime="formData.AppointmentTime"
+                                  MinuteStep="15"
+                                  Required="true"
+                                  HelpText="15-minute intervals" />
+                </WfColumn>
+                <WfColumn Md="6">
+                    <WfTimePicker Label="Duration" 
+                                  @bind-SelectedTime="formData.Duration"
+                                  MinuteStep="15"
+                                  Use24Hour="true"
+                                  HelpText="Expected appointment duration" />
+                </WfColumn>
+                <WfColumn Md="6">
+                    <WfSelect Label="Appointment Type" @bind-Value="formData.AppointmentType">
+                        <option value="">Select type</option>
+                        <option value="consultation">Consultation</option>
+                        <option value="followup">Follow-up</option>
+                        <option value="checkup">Check-up</option>
+                    </WfSelect>
+                </WfColumn>
+                <WfColumn Span="12">
+                    <WfTextarea Label="Notes" 
+                               @bind-Value="formData.Notes" 
+                               Rows="3"
+                               Placeholder="Additional information..." />
+                </WfColumn>
+                <WfColumn Span="12">
+                    <WfCheckbox Label="Send reminder notification" @bind-Checked="formData.SendReminder" />
+                </WfColumn>
+                <WfColumn Span="12">
+                    <WfButton Variant="WfButton.ButtonVariant.Primary" Filled="true" OnClick="BookAppointment">
+                        Book Appointment
+                    </WfButton>
+                </WfColumn>
+            </WfRow>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Combined Date and Time Example</h2>
+        <WfCard Title="Event Scheduler">
+            <WfRow Gap="WfRow.GapSize.Medium">
+                <WfColumn Md="6">
+                    <WfDatePicker Label="Event Date" @bind-SelectedDate="eventDate" />
+                </WfColumn>
+                <WfColumn Md="6">
+                    <WfTimePicker Label="Event Time" 
+                                  @bind-SelectedTime="eventTime"
+                                  MinuteStep="5" />
+                </WfColumn>
+            </WfRow>
+            @if (eventDate.HasValue && eventTime.HasValue)
+            {
+                <div class="mt-md p-3" style="background: var(--color-bg-secondary); border-radius: 8px;">
+                    <strong>Complete Event DateTime:</strong><br />
+                    @GetFullDateTime(eventDate.Value, eventTime.Value).ToString("dddd, MMMM dd, yyyy 'at' h:mm tt")
+                </div>
+            }
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Parameters</h2>
+        <WfCard Title="WfTimePicker">
+            <ul>
+                <li><code>SelectedTime</code> (TimeSpan?) - Selected time value</li>
+                <li><code>SelectedTimeChanged</code> (EventCallback&lt;TimeSpan?&gt;) - Callback when time changes</li>
+                <li><code>Label</code> (string) - Label text</li>
+                <li><code>Placeholder</code> (string) - Placeholder text (default: "Select time")</li>
+                <li><code>HelpText</code> (string) - Help text below the picker</li>
+                <li><code>ErrorMessage</code> (string) - Error message text</li>
+                <li><code>Required</code> (bool) - Marks field as required</li>
+                <li><code>Disabled</code> (bool) - Disables the picker</li>
+                <li><code>Use24Hour</code> (bool) - Use 24-hour format instead of 12-hour with AM/PM</li>
+                <li><code>ShowSeconds</code> (bool) - Display and allow selection of seconds</li>
+                <li><code>MinuteStep</code> (int) - Minute increment step (default: 1)</li>
+                <li><code>Size</code> (PickerSize enum) - Picker size (Small, Medium, Large)</li>
+                <li><code>State</code> (ValidationState enum) - Validation state (None, Valid, Invalid)</li>
+                <li><code>ContainerClass</code> (string) - Additional CSS classes for container</li>
+                <li><code>AdditionalAttributes</code> - Pass-through attributes</li>
+            </ul>
+            <div class="mt-md">
+                <strong>Note:</strong> The component includes built-in quick selection buttons for common 
+                business hours (9 AM, 12 PM, 3 PM, 6 PM) and a "Now" button to select the current time.
+            </div>
+        </WfCard>
+    </div>
+</WfContainer>
+
+@code {
+    private TimeSpan? selectedTime = new TimeSpan(14, 30, 0);
+    private TimeSpan? appointmentTime;
+    private TimeSpan? smallTime;
+    private TimeSpan? mediumTime = new TimeSpan(9, 0, 0);
+    private TimeSpan? largeTime;
+    private TimeSpan? time12h = new TimeSpan(14, 30, 0);
+    private TimeSpan? time24h = new TimeSpan(14, 30, 0);
+    private TimeSpan? preciseTime12 = new TimeSpan(10, 25, 45);
+    private TimeSpan? preciseTime24 = new TimeSpan(14, 30, 30);
+    private TimeSpan? time5min;
+    private TimeSpan? time15min;
+    private TimeSpan? businessTime;
+    private TimeSpan? requiredTime;
+    private DateTime? eventDate;
+    private TimeSpan? eventTime;
+
+    private FormData formData = new();
+
+    private string FormatTime(TimeSpan time)
+    {
+        var hours = time.Hours;
+        var minutes = time.Minutes;
+        var period = hours >= 12 ? "PM" : "AM";
+        var displayHour = hours == 0 ? 12 : (hours > 12 ? hours - 12 : hours);
+        return $"{displayHour}:{minutes:D2} {period}";
+    }
+
+    private DateTime GetFullDateTime(DateTime date, TimeSpan time)
+    {
+        return date.Date.Add(time);
+    }
+
+    private void BookAppointment()
+    {
+        
+    }
+
+    private class FormData
+    {
+        public string PatientName { get; set; } = "";
+        public DateTime? AppointmentDate { get; set; }
+        public TimeSpan? AppointmentTime { get; set; }
+        public TimeSpan? Duration { get; set; }
+        public string AppointmentType { get; set; } = "";
+        public string Notes { get; set; } = "";
+        public bool SendReminder { get; set; } = true;
+    }
+}

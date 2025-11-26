@@ -1,0 +1,33 @@
+@inherits BaseComponent
+
+<div class="thumbnail-list-item" @attributes="FilteredAttributes">
+    @if (!string.IsNullOrEmpty(ImageUrl))
+    {
+        <div class="thumbnail-list-img">
+            <img src="@ImageUrl" alt="@Alt" />
+        </div>
+    }
+    
+    <div class="thumbnail-list-content">
+        @if (!string.IsNullOrEmpty(Title))
+        {
+            <h4>@Title</h4>
+        }
+        @if (ChildContent != null)
+        {
+            @ChildContent
+        }
+        else if (!string.IsNullOrEmpty(Description))
+        {
+            <p class="text-secondary">@Description</p>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public string? ImageUrl { get; set; }
+    [Parameter] public string? Alt { get; set; }
+    [Parameter] public string? Title { get; set; }
+    [Parameter] public string? Description { get; set; }    
+}

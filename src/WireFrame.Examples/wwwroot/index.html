@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WireFrame UI Docs</title>
+    <base href="/" />
+    <link rel="icon" type="image/png" href="favicon-16.png" />
+    <link rel="stylesheet" href="_content/WireFrame.UI/css/bundle.css">
+    <link href="css/app.css" rel="stylesheet" />
+</head>
+
+<body>
+    <div id="app">
+        <div class="loading-center">
+            <img src="img/wireframe-logo.png" />
+        </div>
+    </div>
+
+    <div id="blazor-error-ui">
+
+    </div>
+    <script src="_framework/blazor.webassembly.js"></script>
+    <script>
+        // todo: i should add a theme list page that shows all theme file names for easy reference or download
+        window.themeManager = {
+            setTheme: function (themeFile) {
+                let existing = document.getElementById('theme-stylesheet');
+                if (!existing) {
+                    existing = document.createElement('link');
+                    existing.id = 'theme-stylesheet';
+                    existing.rel = 'stylesheet';
+                    document.head.appendChild(existing);
+                }
+                existing.href = "css/" + themeFile;
+                localStorage.setItem('selectedTheme', themeFile);
+            },
+            getTheme: function () {
+                return localStorage.getItem('selectedTheme');
+            }
+        };
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,183 @@
+/**
+ * Wireframe UI Framework
+ * Digital Brutalism Theme
+ */
+
+/** 1. CORE VARIABLE OVERRIDES **/
+:root {
+    /* Typography: System Monospace */
+    --font-family-sans: "Courier New", Courier, monospace;
+    --font-family-body: "Courier New", Courier, monospace;
+    --font-family-mono: "Courier New", Courier, monospace;
+
+    /* Color Palette: Black & White */
+    --color-bg-primary: #FFFFFF;
+    --color-bg-secondary: #F0F0F0; /* A very light gray for hover */
+    --color-bg-tertiary: #E0E0E0;
+
+    --color-text-primary: #000000;
+    --color-text-secondary: #000000;
+    --color-text-tertiary: #000000;
+    --color-text-inverse: #FFFFFF;
+
+    /* Accents: Stark Yellow, used ONLY for focus/active states */
+    --color-accent-blue: #000000; /* Default "accent" is black */
+    --color-accent-green: #000000;
+    --color-accent-red: #000000;
+    --color-accent-yellow: #FFFF00; /* The ONLY true accent, for focus */
+    --color-accent-orange: #000000;
+    --color-accent-purple: #000000;
+
+    /* Borders: Thick & Black */
+    --color-border-primary: #000000;
+    --color-border-secondary: #000000;
+    --color-border-active: #000000;
+
+    /* Geometry: Hard Angles */
+    --border-radius-sm: 0;
+    --border-radius-md: 0;
+    --border-radius-lg: 0;
+    --border-width-medium: 2px;
+    --border-width-thick: 4px;
+    
+    /* NO TRANSITIONS */
+    --transition-fast: none !important;
+    --transition-normal: none !important;
+    --transition-slow: none !important;
+}
+
+/** 2. GLOBAL STYLES & RESETS **/
+
+body {
+    background-color: var(--color-bg-primary);
+    font-family: var(--font-family-body);
+}
+
+/* Disable all animations and transitions globally */
+*, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+}
+
+/* Hard offset shadow for a layered, pop-out effect */
+.card, .modal-content, .dialog, .accordion, .panel, .toast, .dropdown-menu, .btn {
+    box-shadow: 4px 4px 0 #000;
+    border: 2px solid #000;
+}
+.card:hover, .panel:hover {
+    transform: none; /* No movement on hover */
+}
+.btn:active {
+    transform: translate(4px, 4px);
+    box-shadow: none;
+}
+
+/** 3. COMPONENT-SPECIFIC STYLING **/
+
+/* Containers */
+.card-header, .panel-header, .modal-header, .dialog-header {
+    background-color: transparent;
+    border-bottom: 2px solid #000;
+}
+
+/* Buttons */
+.btn {
+    text-transform: uppercase;
+    font-weight: 700;
+}
+.btn:hover {
+    background-color: var(--color-bg-secondary);
+}
+.btn-primary, .btn-success, .btn-error {
+    background-color: #fff;
+    color: #000;
+    border-color: #000;
+}
+.btn-primary:hover, .btn-success:hover, .btn-error:hover {
+    background-color: #000;
+    color: #fff;
+}
+.btn-filled.btn-primary {
+    background-color: #000;
+    color: #fff;
+}
+.btn-filled.btn-primary:hover {
+    background-color: #fff;
+    color: #000;
+}
+
+/* Forms */
+.form-input, .form-textarea, .form-select {
+    border: 2px solid #000;
+    background-color: var(--color-bg-primary);
+}
+.form-input:focus, .form-textarea:focus, .form-select:focus {
+    outline: 2px solid var(--color-accent-yellow);
+    outline-offset: 2px;
+    box-shadow: none;
+    border-color: #000;
+}
+.form-checkbox input[type="checkbox"]:checked {
+    background-color: #000;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='%23ffffff' stroke-width='3' d='M2 6l3 3 5-5'/%3E%3C/svg%3E");
+}
+.form-radio input[type="radio"]:checked {
+    background-image: radial-gradient(circle, #000 40%, transparent 45%);
+}
+
+/* Navigation */
+.navbar {
+    border-bottom: 2px solid #000;
+}
+.nav-link.active {
+    font-weight: 700;
+    border: 2px solid #000;
+    color: #000;
+}
+.nav-tabs .nav-link.active {
+    border-width: 2px 2px 0 2px;
+    border-bottom-color: transparent;
+    background-color: var(--color-bg-primary);
+    position: relative;
+    bottom: -2px; /* Connects with content area */
+}
+.tab-content {
+    border: 2px solid #000;
+    padding: 1rem;
+}
+
+/* Alerts & Tables */
+.alert {
+    background-color: transparent;
+    border: 2px solid #000;
+    color: #000;
+}
+.alert-error {
+    background-color: var(--color-accent-yellow);
+}
+.table {
+    border: 2px solid #000;
+}
+.table > thead > tr > th {
+    border-bottom: 4px double #000;
+}
+
+/* Progress & Spinners */
+.progress {
+    border: 2px solid #000;
+    padding: 2px;
+    background: #fff;
+}
+.progress-bar {
+    background: #000;
+}
+.progress-bar-striped {
+    background-image: none; /* No decorative patterns */
+}
+.spinner {
+    border-style: solid;
+    border-top-color: #000;
+    border-left-color: #000;
+    border-right-color: #000;
+    border-bottom-color: transparent;
+}

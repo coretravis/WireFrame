@@ -1,0 +1,261 @@
+/**
+ * Wireframe UI Framework
+ * Glassmorphism Theme
+
+
+/** 1. THEME FOUNDATION **/
+
+/* A vibrant background is essential for the glass effect to be noticeable */
+body {
+    background: linear-gradient(135deg, #4a00e0, #8e2de2, #00c6ff);
+    background-attachment: fixed; /* Crucial for the blur effect to work on scroll */
+}
+
+:root {
+    /* Core Color & Background Overrides */
+    /* Glass backgrounds: We use semi-transparent dark shades for better text contrast */
+    --glass-bg-primary: rgba(30, 30, 45, 0.5);
+    --glass-bg-secondary: rgba(45, 45, 60, 0.6);
+    --glass-bg-tertiary: rgba(60, 60, 75, 0.7);
+    --glass-bg-hover: rgba(45, 45, 60, 0.75);
+
+    /* Glowing borders */
+    --glass-border-primary: rgba(255, 255, 255, 0.15);
+    --glass-border-secondary: rgba(255, 255, 255, 0.1);
+    --glass-border-active: rgba(255, 255, 255, 0.3);
+    
+    /* Brighter text for better readability on a dark, blurry background */
+    --color-text-primary: #f0f0f0;
+    --color-text-secondary: rgba(240, 240, 240, 0.7);
+    --color-text-tertiary: rgba(240, 240, 240, 0.5);
+    --color-text-inverse: #1a1a1a;
+
+    /* Accent colors remain vibrant for calls to action */
+    --color-accent-blue: #58a6ff;
+    --color-accent-green: #56d364;
+    --color-accent-red: #f87171;
+    --color-accent-yellow: #fdd835;
+
+    /* Border & Sizing Adjustments */
+    --border-width-thin: 1px;
+    --border-width-medium: 1px; /* Thinner borders for a more delicate look */
+    --border-width-thick: 2px;
+}
+
+
+/** 2. GLOBAL COMPONENT STYLES **/
+
+/* Master class for all glass-effect containers */
+.card, .modal-content, .dialog, .accordion, .panel, .toast, .dropdown-menu, .navbar, .sidebar, .richtext-container, .table-container, .datatable-wrapper {
+    background: var(--glass-bg-primary);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: var(--border-width-medium) solid var(--glass-border-primary);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+    border-radius: var(--border-radius-lg);
+}
+
+/* Hover effect for glass components */
+.card:hover, .panel:hover {
+    border-color: var(--glass-border-active);
+    background: var(--glass-bg-hover);
+}
+
+
+/** 3. COMPONENT-SPECIFIC OVERRIDES **/
+
+/* Layout */
+.navbar, .sidebar {
+    border-radius: 0;
+}
+.navbar-fixed-top, .navbar-sticky-top, .sidebar-mobile-drawer {
+    background: rgba(30, 30, 45, 0.7); /* More opaque for readability */
+}
+
+/* Accordions & Panels */
+.accordion, .panel {
+    border: var(--border-width-thin) solid var(--glass-border-primary);
+}
+.accordion-item, .panel-header, .panel-footer, .accordion-body {
+    background-color: transparent !important;
+    border-color: var(--glass-border-secondary) !important;
+}
+.accordion-button:hover, .panel-collapsible .panel-header:hover {
+    background: var(--glass-bg-secondary) !important;
+}
+.accordion-button:not(.collapsed) {
+    background: transparent !important;
+    color: var(--color-accent-blue);
+    border-left-color: var(--color-accent-blue) !important;
+}
+.accordion-button::after {
+    filter: brightness(2);
+}
+
+/* Alerts & Toasts */
+.alert {
+    background: var(--glass-bg-secondary);
+    border: 1px solid var(--glass-border-primary);
+    border-left-width: 3px;
+    border-radius: var(--border-radius-md);
+}
+.alert-filled.alert-primary { background-color: rgba(88, 166, 255, 0.2); border-color: rgba(88, 166, 255, 0.5); color: #fff; }
+.alert-filled.alert-success { background-color: rgba(86, 211, 100, 0.2); border-color: rgba(86, 211, 100, 0.5); color: #fff; }
+.alert-filled.alert-warning { background-color: rgba(253, 216, 53, 0.2); border-color: rgba(253, 216, 53, 0.5); color: #fff; }
+.alert-filled.alert-error { background-color: rgba(248, 113, 113, 0.2); border-color: rgba(248, 113, 113, 0.5); color: #fff; }
+
+.toast {
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+.toast-header, .toast-body {
+    background: transparent;
+    border-color: var(--glass-border-secondary);
+}
+
+/* Buttons */
+.btn {
+    background: transparent;
+    border: 1px solid var(--glass-border-active);
+    color: var(--color-text-primary);
+    transition: all 0.2s ease;
+}
+.btn:hover {
+    background: var(--glass-bg-hover);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: translateY(-1px);
+}
+.btn-primary.btn-filled, .btn-success.btn-filled, .btn-warning.btn-filled, .btn-error.btn-filled {
+    color: var(--color-text-inverse);
+    border-width: 1px;
+}
+.btn-primary.btn-filled:hover {
+    background: transparent;
+    color: var(--color-accent-blue);
+    border-color: var(--color-accent-blue);
+}
+.btn-success.btn-filled:hover { background: transparent; color: var(--color-accent-green); border-color: var(--color-accent-green); }
+.btn-error.btn-filled:hover { background: transparent; color: var(--color-accent-red); border-color: var(--color-accent-red); }
+
+/* Forms */
+.form-input, .form-textarea, .form-select {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--glass-border-secondary);
+    color: var(--color-text-primary);
+}
+.form-input::placeholder, .form-textarea::placeholder {
+    color: var(--color-text-tertiary);
+}
+.form-input:focus, .form-textarea:focus, .form-select:focus {
+    background: rgba(0, 0, 0, 0.3);
+    border-color: var(--color-accent-blue);
+    box-shadow: none;
+}
+.input-group-text {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--glass-border-secondary);
+}
+
+/* Checkbox, Radio, Switch */
+.form-checkbox input[type="checkbox"], .form-radio input[type="radio"], .form-switch input[type="checkbox"] {
+    background-color: rgba(0, 0, 0, 0.2);
+    border-color: var(--glass-border-secondary);
+}
+.form-switch input[type="checkbox"]::before {
+    background-color: var(--color-text-tertiary);
+}
+
+/* Dropdowns */
+.dropdown-item:hover, .dropdown-item:focus {
+    background-color: var(--glass-bg-secondary);
+}
+
+/* Modals & Dialogs */
+.modal-backdrop, .dialog-overlay {
+    background-color: rgba(10, 10, 20, 0.3);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+.modal-header, .modal-footer, .dialog-header, .dialog-footer {
+    background: transparent;
+    border-color: var(--glass-border-secondary);
+}
+
+/* Tables */
+.table {
+    border-collapse: separate; /* Required for border-radius on rows */
+    border-spacing: 0;
+}
+.table > :not(caption) > * > * {
+    background-color: transparent;
+    border-color: var(--glass-border-secondary);
+}
+.table > thead > tr > th {
+    background: rgba(255, 255, 255, 0.1);
+}
+.table-striped > tbody > tr:nth-of-type(odd) {
+    background-color: rgba(255, 255, 255, 0.03);
+}
+.table-hover > tbody > tr:hover {
+    background-color: rgba(255, 255, 255, 0.07);
+}
+
+/* Progress & Spinners */
+.progress {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--glass-border-secondary);
+    border-radius: var(--border-radius-lg);
+}
+.progress-bar {
+    border-radius: var(--border-radius-lg);
+}
+.spinner {
+    border-color: var(--glass-border-primary);
+    border-top-color: var(--color-accent-blue);
+}
+
+/* Rich Text Editor */
+.richtext-toolbar {
+    background: var(--glass-bg-secondary);
+    border-bottom: 1px solid var(--glass-border-primary);
+}
+.richtext-editor {
+    background: transparent;
+}
+.richtext-btn:hover {
+    background-color: var(--glass-bg-tertiary);
+    border-color: var(--glass-border-primary);
+}
+
+/* Charts */
+.chart {
+    border-radius: var(--border-radius-lg);
+}
+.chart-header, .chart-legend {
+    background-color: transparent;
+    border-color: var(--glass-border-secondary);
+}
+.bar-chart-bar-container {
+    background-color: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--glass-border-secondary);
+}
+
+/* Carousel */
+.carousel {
+    border-radius: var(--border-radius-lg);
+}
+.carousel-control {
+    background: var(--glass-bg-secondary);
+    border: 1px solid var(--glass-border-primary);
+}
+.carousel-control:hover:not(:disabled) {
+    background: var(--glass-bg-hover);
+    border-color: var(--glass-border-active);
+}
+.carousel-indicator {
+    background: var(--glass-bg-tertiary);
+    border-color: var(--glass-border-primary);
+}
+.carousel-indicator.active {
+    background-color: var(--color-accent-blue);
+    border-color: var(--color-accent-blue);
+}

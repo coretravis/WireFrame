@@ -1,0 +1,62 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+
+	<PropertyGroup>
+		<TargetFramework>net9.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+
+		<!-- Trim & Optimize Aggressively -->
+		<PublishTrimmed>true</PublishTrimmed>
+		<TrimMode>link</TrimMode>
+		
+		<!-- “link” = remove everything unused -->
+		<!--<PublishAot Condition="'$(Configuration)'=='Release' and '$(IsPublishing)'=='true'">true</PublishAot>-->
+		<!-- WebAssembly AOT compile -->
+		<!--<RunAOTCompilation>true</RunAOTCompilation>-->
+
+		<!-- Optimize for smallest output -->
+		<BlazorEnableCompression>true</BlazorEnableCompression>
+		<BlazorWebAssemblyEnableLinking>true</BlazorWebAssemblyEnableLinking>
+		<InvariantGlobalization>true</InvariantGlobalization>
+		
+		
+		<!-- remove unused culture data -->
+		<DebugType>none</DebugType>
+		<EmitSourceMapping>false</EmitSourceMapping>
+		<Deterministic>true</Deterministic>
+		<Optimize>true</Optimize>
+
+		<!-- Show trimming warnings -->
+		<SuppressTrimAnalysisWarnings>false</SuppressTrimAnalysisWarnings>
+		<TrimAnalysisLevel>full</TrimAnalysisLevel>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="9.0.8" />
+		<PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="9.0.8" PrivateAssets="all" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\WireFrame.UI.Icons\WireFrame.UI.Icons.csproj" />
+		<ProjectReference Include="..\WireFrame.UI\WireFrame.UI.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<TrimmerRootDescriptor Include="Linker.xml" />
+	</ItemGroup>
+
+	<!-- Precompress static assets at publish time -->
+	<Target Name="PrecompressStaticAssets" AfterTargets="Publish">
+		<ItemGroup>
+			<StaticFiles Include="$(PublishDir)wwwroot\**\*" Exclude="$(PublishDir)wwwroot\**\*.gz;$(PublishDir)wwwroot\**\*.br" />
+		</ItemGroup>
+
+		<!-- Gzip compression -->
+		<Exec Command="dotnet tool install --global DotNetCompress --version 4.0.0" Condition="!Exists('$(USERPROFILE)\.dotnet\tools\dotnet-compress')" />
+		<Exec Command="DotNetCompress gzip &quot;$(PublishDir)wwwroot&quot;" />
+
+		<!-- Brotli compression -->
+		<Exec Command="DotNetCompress brotli &quot;$(PublishDir)wwwroot&quot;" />
+	</Target>
+
+</Project>

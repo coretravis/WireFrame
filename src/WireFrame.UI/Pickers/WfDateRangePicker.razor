@@ -1,0 +1,404 @@
+@inherits BaseComponent
+
+<div class="form-group @ContainerClass">
+    @if (!string.IsNullOrEmpty(Label))
+    {
+        <label class="form-label @(Required ? "form-label-required" : "")" for="@Id">@Label</label>
+    }
+
+    <div class="date-range-picker @CssClass">
+        <div class="date-range-picker-input-wrapper">
+            <input id="@Id"
+                   type="text"
+                   class="form-input date-range-picker-input"
+                   value="@GetDisplayValue()"
+                   placeholder="@Placeholder"
+                   disabled="@Disabled"
+                   readonly="true"
+                   @onfocus="OpenPicker"
+                   @attributes="FilteredAttributes" />
+            <span class="date-range-picker-icon">📅</span>
+        </div>
+
+        @if (IsPickerOpen)
+        {
+            <div class="date-range-picker-backdrop" @onclick="ClosePicker"></div>
+            <div class="date-range-picker-panel">
+                <div class="date-range-picker-calendars">
+                    @* Start Date Calendar *@
+                    <div class="date-range-calendar">
+                        <div class="date-range-picker-header">
+                            <button type="button" class="btn btn-icon date-range-picker-nav" @onclick="PreviousStartMonth">‹</button>
+                            <div class="date-range-picker-header-text">
+                                <select class="date-range-picker-select" @bind="StartMonth">
+                                    @for (int i = 1; i <= 12; i++)
+                                    {
+                                        <option value="@i">@(new DateTime(2000, i, 1).ToString("MMMM"))</option>
+                                    }
+                                </select>
+                                <select class="date-range-picker-select" @bind="StartYear">
+                                    @for (int year = MinYear; year <= MaxYear; year++)
+                                    {
+                                        <option value="@year">@year</option>
+                                    }
+                                </select>
+                            </div>
+                            <button type="button" class="btn btn-icon date-range-picker-nav" @onclick="NextStartMonth">›</button>
+                        </div>
+
+                        <div class="date-range-picker-calendar">
+                            <div class="date-range-picker-weekdays">
+                                @foreach (var day in new[] { "Su", "Mo", "Tu", "We", "Th", "Fr", "Sa" })
+                                {
+                                    <div class="date-range-picker-weekday">@day</div>
+                                }
+                            </div>
+                            <div class="date-range-picker-days">
+                                @foreach (var date in GetStartCalendarDays())
+                                {
+                                    <button type="button"
+                                            class="date-range-picker-day @GetDayClass(date, true)"
+                                            disabled="@(!IsDateInMonth(date, StartMonth, StartYear) || IsDateDisabled(date))"
+                                            @onclick="() => SelectDate(date)">
+                                        @date.Day
+                                    </button>
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    @* End Date Calendar *@
+                    <div class="date-range-calendar">
+                        <div class="date-range-picker-header">
+                            <button type="button" class="btn btn-icon date-range-picker-nav" @onclick="PreviousEndMonth">‹</button>
+                            <div class="date-range-picker-header-text">
+                                <select class="date-range-picker-select" @bind="EndMonth">
+                                    @for (int i = 1; i <= 12; i++)
+                                    {
+                                        <option value="@i">@(new DateTime(2000, i, 1).ToString("MMMM"))</option>
+                                    }
+                                </select>
+                                <select class="date-range-picker-select" @bind="EndYear">
+                                    @for (int year = MinYear; year <= MaxYear; year++)
+                                    {
+                                        <option value="@year">@year</option>
+                                    }
+                                </select>
+                            </div>
+                            <button type="button" class="btn btn-icon date-range-picker-nav" @onclick="NextEndMonth">›</button>
+                        </div>
+
+                        <div class="date-range-picker-calendar">
+                            <div class="date-range-picker-weekdays">
+                                @foreach (var day in new[] { "Su", "Mo", "Tu", "We", "Th", "Fr", "Sa" })
+                                {
+                                    <div class="date-range-picker-weekday">@day</div>
+                                }
+                            </div>
+                            <div class="date-range-picker-days">
+                                @foreach (var date in GetEndCalendarDays())
+                                {
+                                    <button type="button"
+                                            class="date-range-picker-day @GetDayClass(date, false)"
+                                            disabled="@(!IsDateInMonth(date, EndMonth, EndYear) || IsDateDisabled(date))"
+                                            @onclick="() => SelectDate(date)">
+                                        @date.Day
+                                    </button>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="date-range-picker-footer">
+                    <button type="button" class="btn btn-sm" @onclick="SelectThisMonth">This Month</button>
+                    <button type="button" class="btn btn-sm" @onclick="SelectLastMonth">Last Month</button>
+                    <button type="button" class="btn btn-sm" @onclick="ClearDates">Clear</button>
+                </div>
+            </div>
+        }
+    </div>
+
+    @if (!string.IsNullOrEmpty(HelpText))
+    {
+        <small class="form-help">@HelpText</small>
+    }
+
+    @if (!string.IsNullOrEmpty(ErrorMessage))
+    {
+        <small class="form-error">@ErrorMessage</small>
+    }
+</div>
+
+@code {
+    [Parameter] public DateTime? StartDate { get; set; }
+    [Parameter] public EventCallback<DateTime?> StartDateChanged { get; set; }
+    [Parameter] public DateTime? EndDate { get; set; }
+    [Parameter] public EventCallback<DateTime?> EndDateChanged { get; set; }
+    [Parameter] public string? Label { get; set; }
+    [Parameter] public string? Placeholder { get; set; } = "Select date range";
+    [Parameter] public string? HelpText { get; set; }
+    [Parameter] public string? ErrorMessage { get; set; }
+    [Parameter] public bool Required { get; set; }
+    [Parameter] public bool Disabled { get; set; }
+    [Parameter] public DateTime? MinDate { get; set; }
+    [Parameter] public DateTime? MaxDate { get; set; }
+    [Parameter] public string DisplayFormat { get; set; } = "MM/dd/yyyy";
+    [Parameter] public PickerSize Size { get; set; } = PickerSize.Medium;
+    [Parameter] public ValidationState State { get; set; } = ValidationState.None;
+    [Parameter] public string ContainerClass { get; set; } = "";
+    
+    private string Id { get; set; } = Guid.NewGuid().ToString("N");
+    private bool IsPickerOpen { get; set; }
+    private bool IsSelectingStart { get; set; } = true;
+    private int StartMonth { get; set; }
+    private int StartYear { get; set; }
+    private int EndMonth { get; set; }
+    private int EndYear { get; set; }
+    private int MinYear => MinDate?.Year ?? DateTime.Now.Year - 100;
+    private int MaxYear => MaxDate?.Year ?? DateTime.Now.Year + 100;
+
+    protected override void OnInitialized()
+    {
+        var today = DateTime.Today;
+        StartMonth = StartDate?.Month ?? today.Month;
+        StartYear = StartDate?.Year ?? today.Year;
+        
+        var nextMonth = today.AddMonths(1);
+        EndMonth = EndDate?.Month ?? nextMonth.Month;
+        EndYear = EndDate?.Year ?? nextMonth.Year;
+    }
+
+    protected override string GetCssClass()
+    {
+        var classes = new List<string>();
+
+        classes.Add(Size switch
+        {
+            PickerSize.Small => "date-range-picker-sm",
+            PickerSize.Large => "date-range-picker-lg",
+            _ => ""
+        });
+
+        classes.Add(State switch
+        {
+            ValidationState.Valid => "date-range-picker-valid",
+            ValidationState.Invalid => "date-range-picker-invalid",
+            _ => ""
+        });
+
+        if (IsPickerOpen) classes.Add("open");
+
+        return string.Join(" ", classes.Where(c => !string.IsNullOrEmpty(c)));
+    }
+
+    private string GetDisplayValue()
+    {
+        if (StartDate.HasValue && EndDate.HasValue)
+        {
+            return $"{StartDate.Value.ToString(DisplayFormat)} - {EndDate.Value.ToString(DisplayFormat)}";
+        }
+        else if (StartDate.HasValue)
+        {
+            return StartDate.Value.ToString(DisplayFormat);
+        }
+        return "";
+    }
+
+    private void OpenPicker()
+    {
+        if (!Disabled)
+        {
+            IsPickerOpen = true;
+            IsSelectingStart = !StartDate.HasValue;
+        }
+    }
+
+    private void ClosePicker()
+    {
+        IsPickerOpen = false;
+    }
+
+    private void PreviousStartMonth()
+    {
+        if (StartMonth == 1)
+        {
+            StartMonth = 12;
+            StartYear--;
+        }
+        else
+        {
+            StartMonth--;
+        }
+    }
+
+    private void NextStartMonth()
+    {
+        if (StartMonth == 12)
+        {
+            StartMonth = 1;
+            StartYear++;
+        }
+        else
+        {
+            StartMonth++;
+        }
+    }
+
+    private void PreviousEndMonth()
+    {
+        if (EndMonth == 1)
+        {
+            EndMonth = 12;
+            EndYear--;
+        }
+        else
+        {
+            EndMonth--;
+        }
+    }
+
+    private void NextEndMonth()
+    {
+        if (EndMonth == 12)
+        {
+            EndMonth = 1;
+            EndYear++;
+        }
+        else
+        {
+            EndMonth++;
+        }
+    }
+
+    private async Task SelectDate(DateTime date)
+    {
+        if (IsDateDisabled(date))
+            return;
+
+        if (IsSelectingStart || !StartDate.HasValue)
+        {
+            StartDate = date;
+            await StartDateChanged.InvokeAsync(StartDate);
+            IsSelectingStart = false;
+            
+            if (EndDate.HasValue && EndDate < StartDate)
+            {
+                EndDate = null;
+                await EndDateChanged.InvokeAsync(EndDate);
+            }
+        }
+        else
+        {
+            if (date >= StartDate)
+            {
+                EndDate = date;
+                await EndDateChanged.InvokeAsync(EndDate);
+                IsPickerOpen = false;
+            }
+            else
+            {
+                EndDate = StartDate;
+                StartDate = date;
+                await StartDateChanged.InvokeAsync(StartDate);
+                await EndDateChanged.InvokeAsync(EndDate);
+                IsPickerOpen = false;
+            }
+        }
+    }
+
+    private async Task SelectThisMonth()
+    {
+        var today = DateTime.Today;
+        StartDate = new DateTime(today.Year, today.Month, 1);
+        EndDate = StartDate.Value.AddMonths(1).AddDays(-1);
+        await StartDateChanged.InvokeAsync(StartDate);
+        await EndDateChanged.InvokeAsync(EndDate);
+        IsPickerOpen = false;
+    }
+
+    private async Task SelectLastMonth()
+    {
+        var lastMonth = DateTime.Today.AddMonths(-1);
+        StartDate = new DateTime(lastMonth.Year, lastMonth.Month, 1);
+        EndDate = StartDate.Value.AddMonths(1).AddDays(-1);
+        await StartDateChanged.InvokeAsync(StartDate);
+        await EndDateChanged.InvokeAsync(EndDate);
+        IsPickerOpen = false;
+    }
+
+    private async Task ClearDates()
+    {
+        StartDate = null;
+        EndDate = null;
+        await StartDateChanged.InvokeAsync(StartDate);
+        await EndDateChanged.InvokeAsync(EndDate);
+        IsSelectingStart = true;
+        IsPickerOpen = false;
+    }
+
+    private List<DateTime> GetStartCalendarDays()
+    {
+        return GetCalendarDays(StartYear, StartMonth);
+    }
+
+    private List<DateTime> GetEndCalendarDays()
+    {
+        return GetCalendarDays(EndYear, EndMonth);
+    }
+
+    private List<DateTime> GetCalendarDays(int year, int month)
+    {
+        var firstDayOfMonth = new DateTime(year, month, 1);
+        var startDate = firstDayOfMonth.AddDays(-(int)firstDayOfMonth.DayOfWeek);
+        var days = new List<DateTime>();
+
+        for (int i = 0; i < 42; i++)
+        {
+            days.Add(startDate.AddDays(i));
+        }
+
+        return days;
+    }
+
+    private bool IsDateInMonth(DateTime date, int month, int year)
+    {
+        return date.Month == month && date.Year == year;
+    }
+
+    private bool IsDateDisabled(DateTime date)
+    {
+        if (MinDate.HasValue && date < MinDate.Value.Date)
+            return true;
+        if (MaxDate.HasValue && date > MaxDate.Value.Date)
+            return true;
+        return false;
+    }
+
+    private string GetDayClass(DateTime date, bool isStartCalendar)
+    {
+        var classes = new List<string>();
+        var month = isStartCalendar ? StartMonth : EndMonth;
+        var year = isStartCalendar ? StartYear : EndYear;
+
+        if (!IsDateInMonth(date, month, year))
+            classes.Add("other-month");
+
+        if (StartDate.HasValue && date.Date == StartDate.Value.Date)
+            classes.Add("selected-start");
+
+        if (EndDate.HasValue && date.Date == EndDate.Value.Date)
+            classes.Add("selected-end");
+
+        if (StartDate.HasValue && EndDate.HasValue && date > StartDate.Value && date < EndDate.Value)
+            classes.Add("in-range");
+
+        if (date.Date == DateTime.Today)
+            classes.Add("today");
+
+        return string.Join(" ", classes);
+    }
+
+    public enum PickerSize { Small, Medium, Large }
+    public enum ValidationState { None, Valid, Invalid }
+}

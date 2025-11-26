@@ -1,0 +1,110 @@
+@inherits BaseComponent
+
+@if (IsOpen)
+{
+    <div class="dropdown-backdrop" @onclick="Close"></div>
+}
+
+<div class="@GetContainerClass()" @attributes="FilteredAttributes">
+    <button class="@GetButtonClass()" 
+            type="button" 
+            @onclick="Toggle"
+            @onclick:stopPropagation="true">
+        @if (ButtonContent != null)
+        {
+            @ButtonContent
+        }
+        else if (!string.IsNullOrEmpty(ButtonText))
+        {
+            @ButtonText
+        }
+        @if (ShowCaret)
+        {
+            <span class="dropdown-caret">▼</span>
+        }
+    </button>
+
+    <div class="@GetMenuClass()" @onclick:stopPropagation="true">
+        <CascadingValue Value="this">
+            @ChildContent
+        </CascadingValue>
+    </div>
+</div>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public RenderFragment? ButtonContent { get; set; }
+    [Parameter] public string? ButtonText { get; set; }
+    [Parameter] public ButtonVariant Variant { get; set; } = ButtonVariant.Default;
+    [Parameter] public DropdownDirection Direction { get; set; } = DropdownDirection.Down;
+    [Parameter] public DropdownAlignment Alignment { get; set; } = DropdownAlignment.Left;
+    [Parameter] public bool ShowCaret { get; set; } = false;
+    [Parameter] public bool MobileBottomSheet { get; set; }
+    
+    private bool IsOpen { get; set; }
+
+    private string GetContainerClass()
+    {
+        var classes = new List<string> { "dropdown" };
+
+        classes.Add(Direction switch
+        {
+            DropdownDirection.Up => "dropup",
+            DropdownDirection.Start => "dropstart",
+            DropdownDirection.End => "dropend",
+            _ => ""
+        });
+
+        if (IsOpen) classes.Add("dropdown-open");
+
+        return string.Join(" ", classes.Where(c => !string.IsNullOrEmpty(c)));
+    }
+
+    private string GetButtonClass()
+    {
+        var classes = new List<string> { "btn", "dropdown-toggle" };
+
+        classes.Add(Variant switch
+        {
+            ButtonVariant.Primary => "btn-primary",
+            ButtonVariant.Success => "btn-success",
+            ButtonVariant.Warning => "btn-warning",
+            ButtonVariant.Error => "btn-error",
+            _ => ""
+        });
+
+        return string.Join(" ", classes.Where(c => !string.IsNullOrEmpty(c)));
+    }
+
+    private string GetMenuClass()
+    {
+        var classes = new List<string> { "dropdown-menu" };
+
+        classes.Add(Alignment switch
+        {
+            DropdownAlignment.Right => "dropdown-menu-right",
+            DropdownAlignment.Center => "dropdown-menu-center",
+            _ => ""
+        });
+
+        if (IsOpen) classes.Add("show");
+        if (MobileBottomSheet) classes.Add("dropdown-mobile-bottom");
+
+        return string.Join(" ", classes.Where(c => !string.IsNullOrEmpty(c)));
+    }
+
+    private void Toggle()
+    {
+        IsOpen = !IsOpen;
+    }
+
+    public void Close()
+    {
+        IsOpen = false;
+        StateHasChanged();
+    }
+
+    public enum ButtonVariant { Default, Primary, Success, Warning, Error }
+    public enum DropdownDirection { Down, Up, Start, End }
+    public enum DropdownAlignment { Left, Right, Center }
+}

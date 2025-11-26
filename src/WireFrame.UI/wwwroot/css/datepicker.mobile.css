@@ -1,0 +1,36 @@
+/**
+ * Wireframe UI Framework
+ * Date Picker Component - Mobile
+ */
+
+@media (max-width: 768px) {
+  /*   DATE PICKER PANEL   */
+  .date-picker-panel {
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    min-width: auto;
+    max-width: none;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    animation: slide-up var(--transition-normal);
+  }
+
+  /*   DATE PICKER HEADER   */
+  .date-picker-header-text {
+    flex-direction: column;
+  }
+
+  /*   ANIMATIONS   */
+  @keyframes slide-up {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+}

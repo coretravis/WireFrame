@@ -1,0 +1,38 @@
+@inherits BaseComponent
+
+<div class="form-radio @ContainerClass" @attributes="FilteredAttributes">
+    <input type="radio"
+           id="@Id"
+           name="@Name"
+           value="@Value"
+           checked="@IsChecked"
+           disabled="@Disabled"
+           @onchange="HandleChange" />
+    @if (!string.IsNullOrEmpty(Label))
+    {
+        <label for="@Id">@Label</label>
+    }
+    @if (ChildContent != null)
+    {
+        <label for="@Id">@ChildContent</label>
+    }
+</div>
+
+@code {
+    [Parameter] public string? Value { get; set; }
+    [Parameter] public string? SelectedValue { get; set; }
+    [Parameter] public EventCallback<string> SelectedValueChanged { get; set; }
+    [Parameter] public string? Name { get; set; }
+    [Parameter] public string? Label { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public bool Disabled { get; set; }
+    [Parameter] public string ContainerClass { get; set; } = "";
+    
+    private string Id { get; set; } = Guid.NewGuid().ToString("N");
+    private bool IsChecked => Value == SelectedValue;
+
+    private async Task HandleChange(ChangeEventArgs e)
+    {
+        await SelectedValueChanged.InvokeAsync(Value);
+    }
+}

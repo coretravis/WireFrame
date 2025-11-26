@@ -1,0 +1,15 @@
+@inherits BaseComponent
+
+@if (Vertical)
+{
+    <div class="divider-vertical @CssClass" @attributes="FilteredAttributes"></div>
+}
+else
+{
+    <hr class="@ExtraClass" @attributes="FilteredAttributes" />
+}
+
+@code {
+    [Parameter] public bool Vertical { get; set; }
+    [Parameter] public string ExtraClass { get; set; } = "";    
+}

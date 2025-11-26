@@ -1,0 +1,149 @@
+/**
+ * Wireframe UI Framework
+ * Holographic Glitch Theme
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Teko:wght@500;700&display=swap');
+
+/** 1. ANIMATION DEFINITIONS **/
+@keyframes flicker { 0%, 100% { opacity: 1; } 50% { opacity: 0.8; } }
+@keyframes glitch-fast { 0%, 100% { transform: translate(0, 0); } 20% { transform: translate(-2px, 1px); } 40% { transform: translate(1px, -1px); } 60% { transform: translate(-1px, 2px); } 80% { transform: translate(2px, -2px); } }
+@keyframes scanline-sweep { 0% { transform: translateY(-10%); } 100% { transform: translateY(110%); } }
+
+/** 2. CORE VARIABLE OVERRIDES **/
+:root {
+    /* Typography: Condensed & Futuristic */
+    --font-family-sans: 'Teko', sans-serif;
+    --font-family-headings: 'Teko', sans-serif;
+    --font-family-body: 'Teko', sans-serif;
+
+    /* Color Palette: Digital Void & Holograms */
+    --color-bg-primary: #010409;
+    --color-bg-secondary: rgba(10, 20, 40, 0.5);
+    --color-bg-tertiary: rgba(20, 30, 60, 0.6);
+
+    --color-text-primary: #E6F7FF;
+    --color-text-secondary: rgba(230, 247, 255, 0.7);
+    --color-text-tertiary: rgba(230, 247, 255, 0.5);
+
+    /* Accents: Neon Cyan & Magenta */
+    --color-accent-blue: #00FFFF;  /* Cyan */
+    --color-accent-red: #FF00FF;   /* Magenta */
+    --color-accent-green: #39FF14; /* Lime */
+    --color-accent-yellow: #FFFF00;
+
+    /* Borders: Removed, replaced by glows & clip-paths */
+    --color-border-primary: transparent;
+    --color-border-secondary: transparent;
+    --color-border-active: transparent;
+    --border-width-medium: 1px;
+    --border-radius-sm: 0; --border-radius-md: 0; --border-radius-lg: 0;
+    
+    /* Transitions: Abrupt & Digital */
+    --transition-fast: 100ms linear;
+    --transition-normal: 200ms linear;
+}
+
+/** 3. GLOBAL STYLES & HOLOGRAPHIC EFFECT **/
+
+body {
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    font-family: var(--font-family-body);
+    font-size: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    text-shadow: 0 0 3px var(--color-accent-blue), 0 0 8px rgba(0, 255, 255, 0.3);
+}
+
+/* Animated Scanline */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5%;
+    background: linear-gradient(to bottom, rgba(0, 255, 255, 0), rgba(0, 255, 255, 0.2) 50%, rgba(0, 255, 255, 0));
+    opacity: 0.5;
+    z-index: 9999;
+    pointer-events: none;
+    animation: scanline-sweep 8s linear infinite;
+}
+
+/* Glitch & Chromatic Aberration */
+.glitch-text:hover {
+    animation: glitch-fast 0.5s infinite;
+    text-shadow: 2px 0 0 var(--color-accent-red), -2px 0 0 var(--color-accent-blue);
+}
+.card:hover, .btn:hover { animation: glitch-fast 1s infinite alternate; }
+
+/* Angular Geometry */
+.card, .modal-content, .dialog, .accordion, .panel, .toast, .dropdown-menu, .btn, .form-input, .alert, .table {
+    clip-path: polygon(0 8px, 8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px));
+    border: 1px solid var(--color-accent-blue);
+    box-shadow: 0 0 15px var(--color-accent-blue), inset 0 0 5px rgba(0, 255, 255, 0.5);
+    background: var(--color-bg-secondary);
+}
+
+/** 4. COMPONENT-SPECIFIC STYLING **/
+
+/* Buttons */
+.btn:active { transform: scale(0.98); }
+.btn-primary {
+    --glow-color: var(--color-accent-blue);
+    animation: glow-pulse 3s infinite;
+}
+.btn-error {
+    --glow-color: var(--color-accent-red);
+    animation: glow-pulse 3s infinite;
+}
+
+/* Forms */
+.form-input, .form-textarea, .form-select {
+    background: transparent;
+    text-shadow: 0 0 3px var(--color-accent-blue);
+}
+.form-input:focus, .form-textarea:focus, .form-select:focus {
+    outline: none;
+    background: var(--color-bg-tertiary);
+    box-shadow: 0 0 15px var(--color-accent-blue), inset 0 0 10px rgba(0, 255, 255, 0.5);
+}
+.form-checkbox input[type="checkbox"]:checked {
+    background-color: var(--color-accent-blue);
+    box-shadow: 0 0 10px var(--color-accent-blue);
+}
+
+/* Navigation & Pagers */
+.navbar { background: var(--color-bg-secondary); }
+.nav-link.active { color: var(--color-accent-red); text-shadow: 0 0 8px var(--color-accent-red); }
+.nav-tabs .nav-link.active, .nav-underline .nav-link.active { border-bottom-color: var(--color-accent-red); }
+.page-item.active .page-link { background: var(--color-accent-blue); color: #000; text-shadow: none; }
+
+/* Tables & Accordions */
+.table > thead > tr > th { background-color: var(--color-bg-secondary); }
+.accordion-button:not(.collapsed) { background-color: var(--color-bg-secondary); }
+
+/* Alerts & Toasts */
+.alert, .toast { background: var(--color-bg-secondary); }
+.alert-error, .toast-error { border-color: var(--color-accent-red); box-shadow: 0 0 15px var(--color-accent-red); }
+
+/* Progress & Spinner */
+.progress { background: transparent; border: 1px solid var(--color-accent-blue); padding: 2px; }
+.progress-bar { background: var(--color-accent-blue); }
+.spinner {
+    border: none;
+    background: conic-gradient(from 0deg, transparent, var(--color-accent-blue));
+    border-radius: 50%;
+    animation: gear-rotate 1s linear infinite; /* Using gear-rotate for continuous spin */
+}
+
+/* Media: Carousel, Thumbnails */
+.carousel, .thumbnail { background: transparent; }
+.carousel-control { background: var(--color-bg-secondary); }
+.carousel-indicator.active { background-color: var(--color-accent-red); }
+
+/* Other Components */
+.badge-filled { background-color: var(--color-accent-blue); color: #000; text-shadow: none; }
+.richtext-toolbar { background: var(--color-bg-secondary); }
+.modal-backdrop, .dialog-overlay { background: rgba(1, 4, 9, 0.7); backdrop-filter: blur(4px); }

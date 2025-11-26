@@ -1,0 +1,396 @@
+/**
+ * Wireframe UI Framework
+ * Mobile Tooltips - Responsive tooltips, popovers, and callouts
+ */
+
+@media (max-width: 768px) {
+  
+  /*   TOOLTIP   */
+  .tooltip {
+    /* Position tooltips at bottom center on mobile for better visibility */
+    position: fixed;
+    bottom: var(--spacing-lg);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: var(--z-index-tooltip);
+  }
+
+  .tooltip-inner {
+    max-width: calc(100vw - var(--spacing-xl));
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: var(--font-size-sm);
+  }
+
+  /*   TOOLTIP ARROW   */
+  /* Hide arrows on mobile for cleaner appearance */
+  .tooltip-arrow {
+    display: none;
+  }
+
+  /*   TOOLTIP POSITIONS   */
+  /* Override all positioning for mobile */
+  .tooltip-top,
+  .tooltip-right,
+  .tooltip-bottom,
+  .tooltip-left {
+    position: fixed;
+    bottom: var(--spacing-lg);
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0;
+  }
+
+  /*   POPOVER   */
+  .popover {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-width: calc(100vw - var(--spacing-xl));
+    max-height: 80vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    z-index: var(--z-index-popover);
+  }
+
+  /*   POPOVER ARROW   */
+  /* Hide arrows on mobile */
+  .popover-arrow {
+    display: none;
+  }
+
+  /*   POPOVER POSITIONS   */
+  /* Center all popovers on mobile */
+  .popover-top,
+  .popover-right,
+  .popover-bottom,
+  .popover-left {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+  }
+
+  .popover-top > .popover-arrow,
+  .popover-right > .popover-arrow,
+  .popover-bottom > .popover-arrow,
+  .popover-left > .popover-arrow {
+    display: none;
+  }
+
+  /*   POPOVER HEADER   */
+  .popover-header {
+    padding: var(--spacing-md);
+    font-size: var(--font-size-base);
+    position: sticky;
+    top: 0;
+    background-color: var(--color-bg-primary);
+    z-index: 1;
+  }
+
+  /*   POPOVER BODY   */
+  .popover-body {
+    padding: var(--spacing-md);
+    font-size: var(--font-size-base);
+  }
+
+  /*   POPOVER FOOTER   */
+  .popover-footer {
+    padding: var(--spacing-md);
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    position: sticky;
+    bottom: 0;
+    background-color: var(--color-bg-primary);
+  }
+
+  .popover-footer > * {
+    width: 100%;
+  }
+
+  /*   POPOVER BACKDROP   */
+  .popover-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: calc(var(--z-index-popover) - 1);
+  }
+
+  /*   HELPER TEXT   */
+  .helper-text {
+    width: 1.25rem;
+    height: 1.25rem;
+    line-height: 1.25rem;
+    font-size: 11px;
+    min-width: 32px;
+    min-height: 32px;
+  }
+
+  /*   CALLOUT   */
+  .callout {
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .callout-title {
+    font-size: var(--font-size-base);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  /*   HINT/TIP   */
+  .hint::after {
+    position: fixed;
+    bottom: var(--spacing-lg);
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: calc(100vw - var(--spacing-xl));
+    white-space: normal;
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: var(--font-size-sm);
+  }
+
+  /*   INFO BOX   */
+  .info-box {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+  }
+
+  .info-box-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .info-box-title {
+    font-size: var(--font-size-base);
+  }
+
+  /*   TOUCH-OPTIMIZED POPOVER   */
+  .popover-mobile-fullscreen {
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    transform: none;
+    max-width: 100%;
+    max-height: 100%;
+    border: none;
+  }
+
+  .popover-mobile-fullscreen .popover-header {
+    padding-top: max(var(--spacing-md), env(safe-area-inset-top));
+  }
+
+  .popover-mobile-fullscreen .popover-footer {
+    padding-bottom: max(var(--spacing-md), env(safe-area-inset-bottom));
+  }
+
+  /*   BOTTOM SHEET POPOVER   */
+  .popover-bottom-sheet {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    transform: none;
+    max-width: 100%;
+    max-height: 80vh;
+  }
+
+  .popover-bottom-sheet .popover-header::before {
+    content: '';
+    position: absolute;
+    top: var(--spacing-sm);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 4px;
+    background-color: var(--color-border-primary);
+    border-radius: 2px;
+  }
+
+  .popover-bottom-sheet .popover-header {
+    padding-top: var(--spacing-lg);
+  }
+
+  /*   TOOLTIP AS SNACKBAR   */
+  .tooltip-snackbar {
+    position: fixed;
+    bottom: var(--spacing-lg);
+    left: var(--spacing-md);
+    right: var(--spacing-md);
+    transform: none;
+  }
+
+  .tooltip-snackbar .tooltip-inner {
+    width: 100%;
+    max-width: 100%;
+    padding: var(--spacing-md);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-md);
+  }
+
+  /*   ANIMATIONS   */
+  @keyframes tooltip-slide-up {
+    from {
+      transform: translate(-50%, 20px);
+      opacity: 0;
+    }
+    to {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+  }
+
+  .tooltip.show {
+    animation: tooltip-slide-up var(--transition-normal);
+  }
+
+  @keyframes popover-fade-scale {
+    from {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+  }
+
+  .popover.show {
+    animation: popover-fade-scale var(--transition-normal);
+  }
+}
+
+/*   SMALL MOBILE (max-width: 480px)   */
+@media (max-width: 480px) {
+  .tooltip {
+    bottom: var(--spacing-md);
+  }
+
+  .tooltip-inner {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: 12px;
+    max-width: calc(100vw - var(--spacing-lg));
+  }
+
+  .popover {
+    max-width: calc(100vw - var(--spacing-lg));
+  }
+
+  .popover-header,
+  .popover-body,
+  .popover-footer {
+    padding: var(--spacing-sm);
+  }
+
+  .popover-header {
+    font-size: var(--font-size-sm);
+  }
+
+  .popover-body {
+    font-size: var(--font-size-sm);
+  }
+
+  .callout {
+    padding: var(--spacing-sm);
+  }
+
+  .callout-title {
+    font-size: var(--font-size-sm);
+  }
+
+  .info-box {
+    padding: var(--spacing-sm);
+  }
+
+  .info-box-icon {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .info-box-title {
+    font-size: var(--font-size-sm);
+  }
+
+  .helper-text {
+    width: 1rem;
+    height: 1rem;
+    line-height: 1rem;
+    font-size: 10px;
+  }
+
+  .tooltip-snackbar {
+    bottom: var(--spacing-md);
+    left: var(--spacing-sm);
+    right: var(--spacing-sm);
+  }
+
+  .tooltip-snackbar .tooltip-inner {
+    padding: var(--spacing-sm);
+  }
+}
+
+/*   LANDSCAPE MODE   */
+@media (max-height: 500px) and (orientation: landscape) {
+  .tooltip {
+    bottom: var(--spacing-sm);
+  }
+
+  .popover {
+    max-height: 90vh;
+  }
+
+  .popover-bottom-sheet {
+    max-height: 70vh;
+  }
+
+  .popover-header,
+  .popover-body,
+  .popover-footer {
+    padding: var(--spacing-sm);
+  }
+}
+
+/*   SAFE AREA ADJUSTMENTS   */
+@media (max-width: 768px) {
+  .tooltip {
+    bottom: max(var(--spacing-lg), env(safe-area-inset-bottom));
+  }
+
+  .tooltip-snackbar {
+    bottom: max(var(--spacing-lg), env(safe-area-inset-bottom));
+  }
+
+  .popover-bottom-sheet {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/*   ACCESSIBILITY   */
+@media (max-width: 768px) {
+  /* Ensure tooltips and popovers are touch-dismissible */
+  .tooltip,
+  .popover {
+    touch-action: manipulation;
+  }
+
+  /* Better focus visibility */
+  .helper-text:focus {
+    outline-width: 3px;
+    outline-offset: 2px;
+  }
+}
+
+/*   REDUCED MOTION   */
+@media (prefers-reduced-motion: reduce) {
+  .tooltip.show,
+  .popover.show {
+    animation: none;
+  }
+}

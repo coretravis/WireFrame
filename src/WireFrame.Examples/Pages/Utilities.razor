@@ -1,0 +1,156 @@
+@page "/components/utilities"
+
+<PageTitle>Utilities - WireFrameUI</PageTitle>
+
+<h1>Utility Components</h1>
+<p>Helper components for common UI patterns.</p>
+
+<WfDivider />
+
+<WfContainer>
+    <div class="mb-xl">
+        <h2>Divider</h2>
+        <div class="example-box">
+            <p>Content above divider</p>
+            <WfDivider />
+            <p>Content below divider</p>
+        </div>
+        <WfCard>
+            <pre><code>&lt;p&gt;Content above&lt;/p&gt;
+&lt;WfDivider /&gt;
+&lt;p&gt;Content below&lt;/p&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Link</h2>
+        <div class="example-box">
+            <div style="display: flex; flex-direction: column; gap: var(--spacing-sm);">
+                <WfLink Href="#">Default Link</WfLink>
+                <WfLink Href="#" Underline="true">Underlined Link</WfLink>
+                <WfLink Href="#" Bold="true">Bold Link</WfLink>
+                <WfLink Href="#" Disabled="true">Disabled Link</WfLink>
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfLink Href="#"&gt;Default Link&lt;/WfLink&gt;
+&lt;WfLink Href="#" Underline="true"&gt;Underlined&lt;/WfLink&gt;
+&lt;WfLink Href="#" Bold="true"&gt;Bold&lt;/WfLink&gt;
+&lt;WfLink Href="#" Disabled="true"&gt;Disabled&lt;/WfLink&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Spinner</h2>
+        <div class="example-box">
+            <div style="display: flex; gap: var(--spacing-lg); align-items: center;">
+                <div>
+                    <p style="margin-bottom: var(--spacing-sm); color: var(--color-text-secondary);">Small</p>
+                    <WfSpinner Size="WfSpinner.SpinnerSize.Small" />
+                </div>
+                <div>
+                    <p style="margin-bottom: var(--spacing-sm); color: var(--color-text-secondary);">Medium</p>
+                    <WfSpinner Size="WfSpinner.SpinnerSize.Medium" />
+                </div>
+                <div>
+                    <p style="margin-bottom: var(--spacing-sm); color: var(--color-text-secondary);">Large</p>
+                    <WfSpinner Size="WfSpinner.SpinnerSize.Large" />
+                </div>
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfSpinner Size="WfSpinner.SpinnerSize.Small" /&gt;
+&lt;WfSpinner Size="WfSpinner.SpinnerSize.Medium" /&gt;
+&lt;WfSpinner Size="WfSpinner.SpinnerSize.Large" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Spinner Variants</h2>
+        <div class="example-box">
+            <div style="display: flex; gap: var(--spacing-lg); align-items: center;">
+                <div>
+                    <p style="margin-bottom: var(--spacing-sm); color: var(--color-text-secondary);">Primary</p>
+                    <WfSpinner Variant="WfSpinner.SpinnerVariant.Primary" />
+                </div>
+                <div>
+                    <p style="margin-bottom: var(--spacing-sm); color: var(--color-text-secondary);">Success</p>
+                    <WfSpinner Variant="WfSpinner.SpinnerVariant.Success" />
+                </div>
+                <div>
+                    <p style="margin-bottom: var(--spacing-sm); color: var(--color-text-secondary);">Warning</p>
+                    <WfSpinner Variant="WfSpinner.SpinnerVariant.Warning" />
+                </div>
+                <div>
+                    <p style="margin-bottom: var(--spacing-sm); color: var(--color-text-secondary);">Error</p>
+                    <WfSpinner Variant="WfSpinner.SpinnerVariant.Error" />
+                </div>
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfSpinner Variant="WfSpinner.SpinnerVariant.Primary" /&gt;
+&lt;WfSpinner Variant="WfSpinner.SpinnerVariant.Success" /&gt;
+&lt;WfSpinner Variant="WfSpinner.SpinnerVariant.Warning" /&gt;
+&lt;WfSpinner Variant="WfSpinner.SpinnerVariant.Error" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Spinner with Label</h2>
+        <div class="example-box">
+            <div style="display: flex; align-items: center; gap: var(--spacing-sm);">
+                <WfSpinner />
+                <span>Loading content...</span>
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>&lt;div style="display: flex; align-items: center; gap: var(--spacing-sm);"&gt;
+    &lt;WfSpinner /&gt;
+    &lt;span&gt;Loading content...&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Button with Spinner</h2>
+        <div class="example-box">
+            <WfButton Variant="WfButton.ButtonVariant.Primary" Filled="true" Loading="true">
+                Loading
+            </WfButton>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfButton Variant="WfButton.ButtonVariant.Primary" 
+          Filled="true" 
+          Loading="true"&gt;
+    Loading
+&lt;/WfButton&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Parameters</h2>
+        <WfCard Title="WfDivider">
+            <ul>
+                <li><code>AdditionalAttributes</code> - Pass-through attributes</li>
+            </ul>
+        </WfCard>
+        <WfCard Title="WfLink">
+            <ul>
+                <li><code>Href</code> (string) - Link destination URL</li>
+                <li><code>Target</code> (string) - Link target (_blank, _self, etc.)</li>
+                <li><code>Underline</code> (bool) - Always show underline</li>
+                <li><code>Bold</code> (bool) - Bold text weight</li>
+                <li><code>Disabled</code> (bool) - Disable link</li>
+                <li><code>ChildContent</code> (RenderFragment) - Link content</li>
+                <li><code>AdditionalAttributes</code> - Pass-through attributes</li>
+            </ul>
+        </WfCard>
+        <WfCard Title="WfSpinner">
+            <ul>
+                <li><code>Size</code> (SpinnerSize enum) - Spinner size (Small, Medium, Large)</li>
+                <li><code>Variant</code> (SpinnerVariant enum) - Spinner color (Default, Primary, Success, Warning, Error)</li>
+                <li><code>AdditionalAttributes</code> - Pass-through attributes</li>
+            </ul>
+        </WfCard>
+    </div>
+</WfContainer>

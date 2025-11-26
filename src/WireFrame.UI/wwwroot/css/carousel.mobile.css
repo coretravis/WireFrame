@@ -1,0 +1,114 @@
+/**
+ * Wireframe UI Framework
+ * Carousel Component - Mobile Styles
+ */
+
+@media (max-width: 768px) {
+  .carousel {
+    border-width: var(--border-width-thin);
+  }
+
+  .carousel-control {
+    width: 36px;
+    height: 36px;
+  }
+
+  .carousel-control-prev {
+    left: var(--spacing-sm);
+  }
+
+  .carousel-control-next {
+    right: var(--spacing-sm);
+  }
+
+  .carousel-control-icon {
+    font-size: var(--font-size-xl);
+  }
+
+  .carousel-indicators {
+    bottom: var(--spacing-sm);
+    gap: var(--spacing-xs);
+  }
+
+  .carousel-indicator {
+    width: 10px;
+    height: 10px;
+  }
+
+  .carousel-item {
+    padding: var(--spacing-sm);
+  }
+
+  .carousel-item-title {
+    font-size: var(--font-size-lg);
+  }
+
+  .carousel-item-description {
+    font-size: var(--font-size-sm);
+  }
+
+  .carousel-sm {
+    min-height: 150px;
+  }
+
+  .carousel-md {
+    min-height: 200px;
+  }
+
+  .carousel-lg {
+    min-height: 300px;
+  }
+
+  .carousel-xl {
+    min-height: 350px;
+  }
+}
+
+@media (max-width: 480px) {
+  .carousel-control {
+    width: 32px;
+    height: 32px;
+  }
+
+  .carousel-control-icon {
+    font-size: var(--font-size-lg);
+  }
+
+  .carousel-sm {
+    min-height: 120px;
+  }
+
+  .carousel-md {
+    min-height: 150px;
+  }
+
+  .carousel-lg {
+    min-height: 250px;
+  }
+
+  .carousel-xl {
+    min-height: 300px;
+  }
+
+  .carousel-item-title {
+    font-size: var(--font-size-base);
+  }
+
+  .carousel-item-description {
+    font-size: var(--font-size-xs);
+  }
+}
+
+/* Touch-friendly enhancements */
+@media (hover: none) and (pointer: coarse) {
+  .carousel-control {
+    width: 44px;
+    height: 44px;
+  }
+
+  .carousel-indicator {
+    width: 12px;
+    height: 12px;
+    margin: var(--spacing-xs);
+  }
+}

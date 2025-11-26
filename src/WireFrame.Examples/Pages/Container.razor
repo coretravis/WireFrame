@@ -1,0 +1,161 @@
+@page "/components/container"
+
+<PageTitle>Container & Grid - WireFrameUI</PageTitle>
+
+<h1>Container & Grid System</h1>
+<p>Responsive layout components for building structured page layouts.</p>
+
+<WfDivider />
+
+<WfContainer>
+    <div class="mb-xl">
+        <h2>WfContainer</h2>
+        <p>Responsive container with optional fluid layout.</p>
+        
+        <h3>Example: Fixed Container</h3>
+        <div class="example-box">
+            <WfContainer>
+                <WfCard>
+                    <p>This content is in a fixed-width container with automatic centering.</p>
+                </WfCard>
+            </WfContainer>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfContainer&gt;
+    &lt;WfCard&gt;
+        &lt;p&gt;Fixed-width content&lt;/p&gt;
+    &lt;/WfCard&gt;
+&lt;/WfContainer&gt;</code></pre>
+        </WfCard>
+
+        <h3 class="mt-md">Example: Fluid Container</h3>
+        <div class="example-box">
+            <WfContainer Fluid="true">
+                <WfCard>
+                    <p>This content spans the full width.</p>
+                </WfCard>
+            </WfContainer>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfContainer Fluid="true"&gt;
+    &lt;WfCard&gt;
+        &lt;p&gt;Full width content&lt;/p&gt;
+    &lt;/WfCard&gt;
+&lt;/WfContainer&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2 class="mt-md">WfRow & WfColumn</h2>
+        <p>12-column grid system with flexible spacing options.</p>
+        
+        <h3>Example: Basic Grid</h3>
+        <div class="example-box">
+            <WfContainer>
+                <WfRow Gap="WfRow.GapSize.Medium">
+                    <WfColumn Span="4">
+                        <WfCard Accent="true">
+                            <p>Column 1 (4 units)</p>
+                        </WfCard>
+                    </WfColumn>
+                    <WfColumn Span="4">
+                        <WfCard Accent="true">
+                            <p>Column 2 (4 units)</p>
+                        </WfCard>
+                    </WfColumn>
+                    <WfColumn Span="4">
+                        <WfCard Accent="true">
+                            <p>Column 3 (4 units)</p>
+                        </WfCard>
+                    </WfColumn>
+                </WfRow>
+            </WfContainer>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfRow Gap="WfRow.GapSize.Medium"&gt;
+    &lt;WfColumn Span="4"&gt;
+        &lt;WfCard&gt;Column 1&lt;/WfCard&gt;
+    &lt;/WfColumn&gt;
+    &lt;WfColumn Span="4"&gt;
+        &lt;WfCard&gt;Column 2&lt;/WfCard&gt;
+    &lt;/WfColumn&gt;
+    &lt;WfColumn Span="4"&gt;
+        &lt;WfCard&gt;Column 3&lt;/WfCard&gt;
+    &lt;/WfColumn&gt;
+&lt;/WfRow&gt;</code></pre>
+        </WfCard>
+
+        <h3 class="mt-md">Example: Responsive Columns</h3>
+        <div class="example-box">
+            <WfContainer>
+                <WfRow Gap="WfRow.GapSize.Medium">
+                    <WfColumn Xs="12" Md="8">
+                        <WfCard Accent="true">
+                            <p>Main Content (Full width on mobile, 8 units on desktop)</p>
+                        </WfCard>
+                    </WfColumn>
+                    <WfColumn Xs="12" Md="4">
+                        <WfCard Accent="true">
+                            <p>Sidebar (Full width on mobile, 4 units on desktop)</p>
+                        </WfCard>
+                    </WfColumn>
+                </WfRow>
+            </WfContainer>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfRow Gap="WfRow.GapSize.Medium"&gt;
+    &lt;WfColumn Xs="12" Md="8"&gt;
+        &lt;WfCard&gt;Main Content&lt;/WfCard&gt;
+    &lt;/WfColumn&gt;
+    &lt;WfColumn Xs="12" Md="4"&gt;
+        &lt;WfCard&gt;Sidebar&lt;/WfCard&gt;
+    &lt;/WfColumn&gt;
+&lt;/WfRow&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2 class="mt-md">Gap Sizes</h2>
+        <p>Available gap sizes for row spacing:</p>
+        <WfRow Gap="WfRow.GapSize.Small">
+            <WfColumn Span="12">
+                <WfCard>
+                    <ul>
+                        <li><code>None</code> - No gap</li>
+                        <li><code>Small</code> - 0.5rem spacing</li>
+                        <li><code>Medium</code> - 1rem spacing</li>
+                        <li><code>Large</code> - 1.5rem spacing</li>
+                        <li><code>ExtraLarge</code> - 2rem spacing</li>
+                    </ul>
+                </WfCard>
+            </WfColumn>
+        </WfRow>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Parameters</h2>
+        <WfCard Title="WfContainer">
+            <ul>
+                <li><code>Fluid</code> (bool) - Full width container</li>
+                <li><code>ChildContent</code> (RenderFragment) - Content</li>
+                <li><code>AdditionalAttributes</code> - Pass-through attributes</li>
+            </ul>
+        </WfCard>
+        <WfCard Title="WfRow" class="mt-md">
+            <ul>
+                <li><code>Gap</code> (GapSize enum) - Spacing between columns</li>
+                <li><code>NoGutters</code> (bool) - Remove all gutters</li>
+                <li><code>ChildContent</code> (RenderFragment) - Columns</li>
+                <li><code>AdditionalAttributes</code> - Pass-through attributes</li>
+            </ul>
+        </WfCard>
+        <WfCard Title="WfColumn" class="mt-md">
+            <ul>
+                <li><code>Span</code> (int 1-12) - Column width (all breakpoints)</li>
+                <li><code>Xs, Sm, Md, Lg, Xl</code> (int 1-12) - Responsive widths</li>
+                <li><code>ChildContent</code> (RenderFragment) - Content</li>
+                <li><code>AdditionalAttributes</code> - Pass-through attributes</li>
+            </ul>
+        </WfCard>
+    </div>
+</WfContainer>

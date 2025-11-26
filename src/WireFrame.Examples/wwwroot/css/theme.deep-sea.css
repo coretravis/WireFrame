@@ -1,0 +1,190 @@
+/**
+ * Wireframe UI Framework
+ * Deep Sea Bioluminescence Theme
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap');
+
+/** 1. ANIMATION DEFINITIONS **/
+@keyframes marine-snow {
+    0% { transform: translateY(-100vh) scale(0.5); }
+    100% { transform: translateY(100vh) scale(0.8); }
+}
+@keyframes glow-pulse {
+    0%, 100% { box-shadow: 0 0 12px 2px var(--glow-color); }
+    50% { box-shadow: 0 0 24px 6px var(--glow-color); }
+}
+
+/** 2. CORE VARIABLE OVERRIDES **/
+:root {
+    /* Typography: Light & Ethereal Sans-Serif */
+    --font-family-sans: 'Inter', sans-serif;
+    --font-family-headings: 'Inter', sans-serif;
+    --font-family-body: 'Inter', sans-serif;
+
+    /* Color Palette: Deep Ocean & Bioluminescence */
+    --color-bg-primary: #03071E;
+    --color-bg-secondary: #08112e;
+    --color-bg-tertiary: #101c42;
+
+    --color-text-primary: #E0FFFF;     /* Light Cyan */
+    --color-text-secondary: rgba(224, 255, 255, 0.6);
+    --color-text-tertiary: rgba(224, 255, 255, 0.4);
+
+    /* Accents: Glowing Aqua, Green, and Yellow */
+    --color-accent-blue: #48D1CC;      /* Aqua */
+    --color-accent-green: #98FB98;     /* Pale Ethereal Green */
+    --color-accent-yellow: #F0E68C;    /* Ghostly Yellow */
+    --color-accent-red: #FF6B6B;       /* Coral Red */
+
+    /* Borders: Replaced with Glows */
+    --color-border-primary: transparent;
+    --color-border-secondary: transparent;
+    --color-border-active: var(--color-accent-blue);
+
+    /* Geometry: Organic & Rounded */
+    --border-radius-sm: 4px;
+    --border-radius-md: 12px;
+    --border-radius-lg: 24px;
+    --border-width-medium: 0;
+    
+    /* Transitions: Slow & Fluid */
+    --transition-fast: 300ms ease;
+    --transition-normal: 500ms ease;
+    --transition-slow: 800ms ease;
+}
+
+/** 3. GLOBAL STYLES & BACKGROUND **/
+
+body {
+    background-color: var(--color-bg-primary);
+    font-weight: 300;
+    color: var(--color-text-secondary);
+    text-shadow: 0 0 5px rgba(72, 209, 204, 0.2);
+}
+
+/* Floating "Marine Snow" Particles */
+/* Add a <div id="marine-snow"></div> inside your layout for this effect */
+#marine-snow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 500;
+    color: var(--color-text-primary);
+    text-shadow: 0 0 8px var(--color-accent-blue);
+}
+
+/* Global Glow Effect */
+.card, .modal-content, .dialog, .accordion, .panel, .toast, .dropdown-menu, .navbar, .chart, .richtext-container {
+    background: rgba(8, 17, 46, 0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(72, 209, 204, 0.2);
+    box-shadow: 0 0 20px rgba(72, 209, 204, 0.1);
+}
+
+/** 4. COMPONENT-SPECIFIC STYLING **/
+
+/* Headers & Dividers */
+.card-header, .panel-header, .modal-header, .dialog-header, .toast-header, hr {
+    border: none;
+    border-bottom: 1px solid rgba(72, 209, 204, 0.2);
+}
+
+/* Buttons */
+.btn {
+    box-shadow: 0 0 10px 0 var(--color-accent-blue);
+    border: 1px solid var(--color-accent-blue);
+    background: transparent;
+    color: var(--color-accent-blue);
+    font-weight: 400;
+}
+.btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px 4px var(--color-accent-blue);
+}
+.btn.btn-filled.btn-primary {
+    background: var(--color-accent-blue);
+    color: var(--color-text-inverse);
+}
+
+/* Forms */
+.form-input, .form-textarea, .form-select {
+    background: rgba(3, 7, 30, 0.8);
+    border: 1px solid transparent;
+    box-shadow: inset 0 0 8px rgba(72, 209, 204, 0.3);
+}
+.form-input:focus, .form-textarea:focus, .form-select:focus {
+    border-color: var(--color-accent-blue);
+    box-shadow: 0 0 10px var(--color-accent-blue);
+}
+
+/* Badges & Tags */
+.badge {
+    border-radius: 999px;
+    border: 1px solid currentColor;
+    text-shadow: 0 0 3px currentColor;
+}
+.badge-filled.badge-primary {
+    background-color: var(--color-accent-blue);
+    color: var(--color-text-inverse);
+    text-shadow: none;
+    border: none;
+}
+
+/* Accordions & Navigation */
+.accordion-button:not(.collapsed) {
+    background-color: transparent;
+}
+.nav-link.active, .sidebar-link.active {
+    color: var(--color-accent-blue);
+    text-shadow: 0 0 8px var(--color-accent-blue);
+}
+.nav-tabs .nav-link.active, .nav-underline .nav-link.active {
+    border-bottom-color: var(--color-accent-blue);
+}
+
+/* Tables & Pagers */
+.table > thead > tr > th {
+    border-bottom: 2px solid var(--color-accent-blue);
+    text-shadow: 0 0 5px var(--color-accent-blue);
+}
+.table-hover > tbody > tr:hover { background: rgba(72, 209, 204, 0.05); }
+.page-item.active .page-link {
+    background-color: var(--color-accent-blue);
+    color: var(--color-text-inverse);
+    box-shadow: 0 0 10px var(--color-accent-blue);
+}
+
+/* Progress & Spinners */
+.progress { background: rgba(3, 7, 30, 0.8); border-radius: 999px; }
+.progress-bar { background: var(--color-accent-blue); --glow-color: var(--color-accent-blue); animation: glow-pulse 3s infinite; }
+.spinner {
+    border-color: rgba(72, 209, 204, 0.2);
+    border-top-color: var(--color-accent-blue);
+    border-right-color: var(--color-accent-blue);
+    filter: drop-shadow(0 0 3px var(--color-accent-blue));
+}
+
+/* Media: Carousel & Thumbnails */
+.carousel, .thumbnail {
+    box-shadow: 0 0 20px rgba(72, 209, 204, 0.1);
+}
+.carousel-control {
+    background: rgba(8, 17, 46, 0.7);
+    border: 1px solid rgba(72, 209, 204, 0.3);
+}
+.carousel-indicator.active { background-color: var(--color-accent-blue); }
+
+/* Modals & Overlays */
+.modal-backdrop, .dialog-overlay {
+    background: rgba(3, 7, 30, 0.6);
+    backdrop-filter: blur(5px);
+}

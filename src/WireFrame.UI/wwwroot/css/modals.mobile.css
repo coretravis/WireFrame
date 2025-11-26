@@ -1,0 +1,239 @@
+/**
+ * Wireframe UI Framework
+ * Mobile Modals - Full-screen and bottom-sheet modal patterns
+ */
+
+@media (max-width: 768px) {
+  
+  /*   MODAL DIALOG   */
+  .modal-dialog {
+    margin: 0;
+    max-width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .modal-dialog-centered {
+    align-items: center;
+  }
+
+  /*   MODAL CONTENT   */
+  .modal-content {
+    width: 100%;
+    max-height: 90vh;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+  }
+
+  /* Full-screen modal on mobile by default */
+  .modal-dialog-fullscreen-mobile .modal-content {
+    height: 100vh;
+    max-height: 100vh;
+    border: none;
+  }
+
+  /*   MODAL HEADER   */
+  .modal-header {
+    padding: var(--spacing-md);
+    position: sticky;
+    top: 0;
+    background-color: var(--color-bg-primary);
+    z-index: 1;
+  }
+
+  .modal-title {
+    font-size: var(--font-size-lg);
+  }
+
+  /*   MODAL BODY   */
+  .modal-body {
+    padding: var(--spacing-md);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /*   MODAL FOOTER   */
+  .modal-footer {
+    padding: var(--spacing-md);
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    position: sticky;
+    bottom: 0;
+    background-color: var(--color-bg-primary);
+  }
+
+  .modal-footer > * {
+    width: 100%;
+  }
+
+  /* Keep horizontal if specified */
+  .modal-footer-horizontal {
+    flex-direction: row;
+  }
+
+  .modal-footer-horizontal > * {
+    flex: 1;
+    width: auto;
+  }
+
+  /*   MODAL SIZES   */
+  /* All modals become full-width on mobile */
+  .modal-sm,
+  .modal-lg,
+  .modal-xl {
+    max-width: 100%;
+  }
+
+  /*   BOTTOM SHEET MODAL   */
+  .modal-bottom-sheet .modal-dialog {
+    align-items: flex-end;
+    margin: 0;
+  }
+
+  .modal-bottom-sheet .modal-content {
+    max-height: 80vh;
+    border-radius: 0;
+    border-top: var(--border-width-medium) solid var(--color-border-primary);
+  }
+
+  /* Bottom sheet handle */
+  .modal-bottom-sheet .modal-header::before {
+    content: '';
+    position: absolute;
+    top: var(--spacing-sm);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 4px;
+    background-color: var(--color-border-primary);
+    border-radius: 2px;
+  }
+
+  .modal-bottom-sheet .modal-header {
+    padding-top: var(--spacing-lg);
+  }
+
+  /*   CLOSE BUTTON   */
+  .btn-close {
+    width: 32px;
+    height: 32px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /*   MODAL SCROLLABLE   */
+  .modal-dialog-scrollable {
+    max-height: 100vh;
+  }
+
+  .modal-dialog-scrollable .modal-content {
+    max-height: 100vh;
+  }
+
+  .modal-dialog-scrollable .modal-body {
+    overflow-y: auto;
+  }
+
+  /*   MODAL ANIMATIONS   */
+  @keyframes modal-slide-up {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  .modal.show .modal-dialog {
+    animation: modal-slide-up var(--transition-normal);
+  }
+
+  /*   MODAL BACKDROP   */
+  .modal-backdrop {
+    background-color: rgba(0, 0, 0, 0.7);
+  }
+
+  /*   SAFE AREA ADJUSTMENTS   */
+  .modal-header {
+    padding-top: max(var(--spacing-md), env(safe-area-inset-top));
+  }
+
+  .modal-footer {
+    padding-bottom: max(var(--spacing-md), env(safe-area-inset-bottom));
+  }
+
+  /*   SWIPE TO DISMISS   */
+  .modal-swipeable {
+    touch-action: pan-y;
+  }
+
+  /*   FULL HEIGHT MODAL   */
+  .modal-full-height .modal-dialog {
+    height: 100vh;
+    min-height: 100vh;
+  }
+
+  .modal-full-height .modal-content {
+    height: 100vh;
+    border: none;
+  }
+}
+
+/*   SMALL MOBILE (max-width: 480px)   */
+@media (max-width: 480px) {
+  .modal-header,
+  .modal-body,
+  .modal-footer {
+    padding: var(--spacing-sm);
+  }
+
+  .modal-title {
+    font-size: var(--font-size-base);
+  }
+
+  .btn-close {
+    width: 28px;
+    height: 28px;
+  }
+
+  .modal-bottom-sheet .modal-content {
+    max-height: 85vh;
+  }
+}
+
+/*   LANDSCAPE MODE   */
+@media (max-height: 500px) and (orientation: landscape) {
+  .modal-content {
+    max-height: 100vh;
+  }
+
+  .modal-bottom-sheet .modal-content {
+    max-height: 95vh;
+  }
+
+  .modal-header,
+  .modal-body,
+  .modal-footer {
+    padding: var(--spacing-sm);
+  }
+}
+
+/*   ACCESSIBILITY   */
+@media (max-width: 768px) {
+  /* Ensure modals are scrollable */
+  .modal-body {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Better focus visibility */
+  .modal-content:focus-within {
+    outline: none;
+  }
+
+  .btn-close:focus {
+    outline-width: 3px;
+    outline-offset: 2px;
+  }
+}

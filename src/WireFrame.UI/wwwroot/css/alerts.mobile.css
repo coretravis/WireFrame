@@ -1,0 +1,234 @@
+/**
+ * Wireframe UI Framework
+ * Mobile Alerts - Responsive alerts and notifications
+ */
+
+@media (max-width: 768px) {
+  
+  /*   BASE ALERT   */
+  .alert {
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+    font-size: var(--font-size-base);
+  }
+
+  /*   ALERT HEADING   */
+  .alert-heading {
+    font-size: var(--font-size-base);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  /*   DISMISSIBLE ALERT   */
+  .alert-dismissible {
+    padding-right: calc(var(--spacing-md) + 44px);
+  }
+
+  .alert-dismissible .btn-close {
+    top: var(--spacing-sm);
+    right: var(--spacing-sm);
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /*   ALERT WITH ICON   */
+  .alert-with-icon {
+    flex-direction: row;
+    gap: var(--spacing-sm);
+  }
+
+  .alert-icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+
+  /*   TOAST CONTAINER   */
+  .toast-container {
+    padding: var(--spacing-sm);
+    max-width: 100%;
+  }
+
+  .toast-container-top-right,
+  .toast-container-bottom-right {
+    right: 0;
+    left: auto;
+  }
+
+  .toast-container-top-left,
+  .toast-container-bottom-left {
+    left: 0;
+    right: auto;
+  }
+
+  .toast-container-top-center,
+  .toast-container-bottom-center {
+    left: 0;
+    right: 0;
+    transform: none;
+    padding: var(--spacing-sm);
+  }
+
+  /*   TOAST   */
+  .toast {
+    max-width: 100%;
+    width: 100%;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .toast-header {
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  .toast-body {
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  .toast-title {
+    font-size: var(--font-size-base);
+  }
+
+  .toast .btn-close {
+    min-width: 32px;
+    min-height: 32px;
+  }
+
+  /*   BANNER ALERTS   */
+  .alert-banner {
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: var(--font-size-sm);
+  }
+
+  .alert-banner-top {
+    position: fixed;
+    top: 0;
+    z-index: var(--z-index-fixed);
+  }
+
+  .alert-banner-bottom {
+    position: fixed;
+    bottom: 0;
+    z-index: var(--z-index-fixed);
+  }
+
+  /* Add padding when banner is active */
+  body.alert-banner-top-active {
+    padding-top: 60px;
+  }
+
+  body.alert-banner-bottom-active {
+    padding-bottom: 60px;
+  }
+
+  /*   NOTIFICATION BADGES   */
+  .notification-dot {
+    width: 10px;
+    height: 10px;
+    top: -2px;
+    right: -2px;
+  }
+
+  .notification-count {
+    min-width: 20px;
+    height: 20px;
+    font-size: 11px;
+    top: -8px;
+    right: -8px;
+  }
+
+  /*   STACKED ALERTS   */
+  .alert-stack {
+    position: fixed;
+    top: var(--spacing-md);
+    right: var(--spacing-md);
+    left: var(--spacing-md);
+    z-index: var(--z-index-tooltip);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    pointer-events: none;
+  }
+
+  .alert-stack .alert {
+    pointer-events: auto;
+    margin-bottom: 0;
+  }
+
+  /*   SWIPE TO DISMISS   */
+  .toast-swipeable {
+    touch-action: pan-y;
+    position: relative;
+  }
+
+  /*   SAFE AREA ADJUSTMENTS   */
+  .alert-banner-top {
+    padding-top: max(var(--spacing-sm), env(safe-area-inset-top));
+  }
+
+  .alert-banner-bottom {
+    padding-bottom: max(var(--spacing-sm), env(safe-area-inset-bottom));
+  }
+
+  .toast-container-top-right,
+  .toast-container-top-left,
+  .toast-container-top-center {
+    top: max(var(--spacing-md), env(safe-area-inset-top));
+  }
+
+  .toast-container-bottom-right,
+  .toast-container-bottom-left,
+  .toast-container-bottom-center {
+    bottom: max(var(--spacing-md), env(safe-area-inset-bottom));
+  }
+}
+
+/*   SMALL MOBILE (max-width: 480px)   */
+@media (max-width: 480px) {
+  .alert {
+    padding: var(--spacing-sm);
+    font-size: var(--font-size-sm);
+  }
+
+  .alert-heading {
+    font-size: var(--font-size-sm);
+  }
+
+  .alert-dismissible {
+    padding-right: calc(var(--spacing-sm) + 40px);
+  }
+
+  .alert-banner {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: 12px;
+  }
+
+  .toast {
+    font-size: var(--font-size-sm);
+  }
+
+  .toast-header,
+  .toast-body {
+    padding: var(--spacing-xs) var(--spacing-sm);
+  }
+
+  .alert-stack {
+    top: var(--spacing-sm);
+    right: var(--spacing-sm);
+    left: var(--spacing-sm);
+  }
+}
+
+/*   LANDSCAPE MODE   */
+@media (max-height: 500px) and (orientation: landscape) {
+  .alert {
+    padding: var(--spacing-sm);
+  }
+
+  .toast-container {
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+
+  .alert-banner {
+    padding: var(--spacing-xs) var(--spacing-sm);
+  }
+}

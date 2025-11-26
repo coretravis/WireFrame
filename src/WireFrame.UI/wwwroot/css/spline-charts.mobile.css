@@ -1,0 +1,156 @@
+/**
+ * Wireframe UI Framework
+ * Mobile Spline Charts - Touch-friendly and mobile optimizations
+ */
+
+@media (max-width: 768px) {
+  
+  /*   BASE CHART   */
+  .chart {
+    padding: var(--spacing-md);
+  }
+
+  /*   CHART HEADER   */
+  .chart-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-xs);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .chart-title {
+    font-size: var(--font-size-base);
+  }
+
+  .chart-subtitle {
+    font-size: var(--font-size-xs);
+  }
+
+  /*   SPLINE CHART   */
+  .spline-chart {
+    height: 150px;
+    gap: 2px;
+  }
+
+  /*   CHART DATA POINTS   */
+  .spline-chart-bar::before {
+    width: 8px;
+    height: 8px;
+    /* Always show on mobile for better visibility */
+    opacity: 1;
+  }
+
+  /*   CHART SIZES   */
+  .chart-sm .spline-chart {
+    height: 120px;
+  }
+
+  .chart-lg .spline-chart {
+    height: 200px;
+  }
+
+  .chart-xl .spline-chart {
+    height: 250px;
+  }
+
+  /*   LINE CHART   */
+  .line-chart {
+    height: 150px;
+  }
+
+  .line-chart-line {
+    height: 3px; /* Thicker line for mobile */
+  }
+
+  /*   CHART LABELS   */
+  .chart-labels {
+    font-size: 0.625rem;
+    margin-top: var(--spacing-xs);
+  }
+
+  .chart-label {
+    /* Hide some labels on small screens */
+    display: none;
+  }
+
+  .chart-label:nth-child(odd) {
+    display: block;
+  }
+
+  /*   CHART Y-AXIS   */
+  .chart-y-axis {
+    font-size: 0.625rem;
+    left: calc(var(--spacing-md) * -1);
+  }
+
+  /*   CHART LEGEND   */
+  .chart-legend {
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-md);
+    padding-top: var(--spacing-sm);
+  }
+
+  .chart-legend-item {
+    font-size: var(--font-size-xs);
+    gap: var(--spacing-xs);
+  }
+
+  .chart-legend-color {
+    width: 10px;
+    height: 10px;
+  }
+
+  /*   CHART TOOLTIP   */
+  .spline-chart-bar[data-value]::after {
+    font-size: 0.625rem;
+    padding: var(--spacing-xs);
+    /* Always show on mobile */
+    opacity: 1;
+  }
+
+  /*   HORIZONTAL SCROLL   */
+  .chart-mobile-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .chart-mobile-scroll .spline-chart {
+    min-width: 600px;
+  }
+
+  /* Hide scrollbar but keep functionality */
+  .chart-mobile-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .chart-mobile-scroll {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /*   TOUCH OPTIMIZATIONS   */
+  .spline-chart-bar {
+    min-width: 20px; /* Ensure minimum tap target */
+  }
+
+  /*   DISABLE HOVER EFFECTS   */
+  @media (hover: none) {
+    .spline-chart-bar:hover {
+      filter: none;
+    }
+
+    .spline-chart-bar:hover::before {
+      opacity: 1;
+    }
+
+    .spline-chart-bar:hover::after {
+      opacity: 1;
+    }
+  }
+
+  /*   SAFE AREA SUPPORT   */
+  .chart {
+    padding-left: max(var(--spacing-md), env(safe-area-inset-left));
+    padding-right: max(var(--spacing-md), env(safe-area-inset-right));
+  }
+}

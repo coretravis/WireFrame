@@ -1,0 +1,327 @@
+@page "/components/dropdown"
+
+<PageTitle>Dropdown - WireFrameUI</PageTitle>
+
+<h1>Dropdown</h1>
+<p>Dropdown menu component for contextual actions and selections.</p>
+
+<WfDivider />
+
+<WfContainer>
+    <div class="mb-xl">
+        <h2>Basic Dropdown</h2>
+        <div class="example-box">
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <WfDropdown ButtonText="Actions">
+                    <WfDropdownItem>Edit</WfDropdownItem>
+                    <WfDropdownItem>Delete</WfDropdownItem>
+                    <WfDropdownItem>Share</WfDropdownItem>
+                </WfDropdown>
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfDropdown ButtonText="Actions"&gt;
+    &lt;WfDropdownItem&gt;Edit&lt;/WfDropdownItem&gt;
+    &lt;WfDropdownItem&gt;Delete&lt;/WfDropdownItem&gt;
+    &lt;WfDropdownItem&gt;Share&lt;/WfDropdownItem&gt;
+&lt;/WfDropdown&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Dropdown Variants</h2>
+        <div class="example-box">
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <WfDropdown ButtonText="Primary" Variant="WfDropdown.ButtonVariant.Primary">
+                    <WfDropdownItem>Option 1</WfDropdownItem>
+                    <WfDropdownItem>Option 2</WfDropdownItem>
+                    <WfDropdownItem>Option 3</WfDropdownItem>
+                </WfDropdown>
+
+                <WfDropdown ButtonText="Success" Variant="WfDropdown.ButtonVariant.Success">
+                    <WfDropdownItem>Option 1</WfDropdownItem>
+                    <WfDropdownItem>Option 2</WfDropdownItem>
+                    <WfDropdownItem>Option 3</WfDropdownItem>
+                </WfDropdown>
+
+                <WfDropdown ButtonText="Warning" Variant="WfDropdown.ButtonVariant.Warning">
+                    <WfDropdownItem>Option 1</WfDropdownItem>
+                    <WfDropdownItem>Option 2</WfDropdownItem>
+                    <WfDropdownItem>Option 3</WfDropdownItem>
+                </WfDropdown>
+
+                <WfDropdown ButtonText="Error" Variant="WfDropdown.ButtonVariant.Error">
+                    <WfDropdownItem>Option 1</WfDropdownItem>
+                    <WfDropdownItem>Option 2</WfDropdownItem>
+                    <WfDropdownItem>Option 3</WfDropdownItem>
+                </WfDropdown>
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfDropdown ButtonText="Primary" 
+            Variant="WfDropdown.ButtonVariant.Primary"&gt;
+    &lt;WfDropdownItem&gt;Option 1&lt;/WfDropdownItem&gt;
+&lt;/WfDropdown&gt;
+
+&lt;WfDropdown ButtonText="Success" 
+            Variant="WfDropdown.ButtonVariant.Success"&gt;
+    &lt;WfDropdownItem&gt;Option 1&lt;/WfDropdownItem&gt;
+&lt;/WfDropdown&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>With Icons</h2>
+        <div class="example-box">
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <WfDropdown ButtonText="File Actions" Variant="WfDropdown.ButtonVariant.Primary">
+                    <WfDropdownItem><WfIcon Category="WfIcon.IconCategory.Actions" Name="Edit"></WfIcon> Edit</WfDropdownItem>
+                    <WfDropdownItem><WfIcon Category="WfIcon.IconCategory.Actions" Name="Copy"></WfIcon> Copy</WfDropdownItem>
+                    <WfDropdownItem><WfIcon Category="WfIcon.IconCategory.Actions" Name="Trash"></WfIcon>  Delete</WfDropdownItem>
+                    <WfDropdownItem><WfIcon Category="WfIcon.IconCategory.Communication" Name="Share"></WfIcon>  Share</WfDropdownItem>
+                </WfDropdown>
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfDropdown ButtonText="File Actions"&gt;
+    &lt;WfDropdownItem&gt; Edit&lt;/WfDropdownItem&gt;
+    &lt;WfDropdownItem&gt; Copy&lt;/WfDropdownItem&gt;
+    &lt;WfDropdownItem&gt; Delete&lt;/WfDropdownItem&gt;
+&lt;/WfDropdown&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>With Click Handlers</h2>
+        <div class="example-box">
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <WfDropdown ButtonText="Account" Variant="WfDropdown.ButtonVariant.Primary">
+                    <WfDropdownItem OnClick="@(() => HandleAction("Profile"))">Profile</WfDropdownItem>
+                    <WfDropdownItem OnClick="@(() => HandleAction("Settings"))">Settings</WfDropdownItem>
+                    <WfDropdownItem OnClick="@(() => HandleAction("Logout"))">Logout</WfDropdownItem>
+                </WfDropdown>
+            </div>
+            <p class="mt-md">Last action: @lastAction</p>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfDropdown ButtonText="Account"&gt;
+    &lt;WfDropdownItem OnClick="@@(() =&gt; HandleAction("Profile"))"&gt;
+        Profile
+    &lt;/WfDropdownItem&gt;
+    &lt;WfDropdownItem OnClick="@@(() =&gt; HandleAction("Settings"))"&gt;
+        Settings
+    &lt;/WfDropdownItem&gt;
+&lt;/WfDropdown&gt;
+
+@@code {
+    private string lastAction = "None";
+    
+    private void HandleAction(string action)
+    {
+        lastAction = action;
+    }
+}</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>With Dividers</h2>
+        <div class="example-box">
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <WfDropdown ButtonText="Options" Variant="WfDropdown.ButtonVariant.Primary">
+                    <WfDropdownItem>New Document</WfDropdownItem>
+                    <WfDropdownItem>New Folder</WfDropdownItem>
+                    <WfDivider />
+                    <WfDropdownItem>Upload File</WfDropdownItem>
+                    <WfDropdownItem>Upload Folder</WfDropdownItem>
+                    <WfDivider />
+                    <WfDropdownItem>Settings</WfDropdownItem>
+                </WfDropdown>
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfDropdown ButtonText="Options"&gt;
+    &lt;WfDropdownItem&gt;New Document&lt;/WfDropdownItem&gt;
+    &lt;WfDropdownItem&gt;New Folder&lt;/WfDropdownItem&gt;
+    &lt;WfDivider /&gt;
+    &lt;WfDropdownItem&gt;Upload File&lt;/WfDropdownItem&gt;
+    &lt;WfDivider /&gt;
+    &lt;WfDropdownItem&gt;Settings&lt;/WfDropdownItem&gt;
+&lt;/WfDropdown&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Table Row Actions</h2>
+        <div class="example-box">
+            <WfTable>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>John Doe</td>
+                        <td><WfBadge Variant="WfBadge.BadgeVariant.Success">Active</WfBadge></td>
+                        <td>
+                            <WfDropdown ButtonText="•••" Size="WfDropdown.ButtonSize.Small">
+                                <WfDropdownItem>View</WfDropdownItem>
+                                <WfDropdownItem>Edit</WfDropdownItem>
+                                <WfDropdownItem>Delete</WfDropdownItem>
+                            </WfDropdown>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Jane Smith</td>
+                        <td><WfBadge Variant="WfBadge.BadgeVariant.Warning">Pending</WfBadge></td>
+                        <td>
+                            <WfDropdown ButtonText="•••" Size="WfDropdown.ButtonSize.Small">
+                                <WfDropdownItem>View</WfDropdownItem>
+                                <WfDropdownItem>Edit</WfDropdownItem>
+                                <WfDropdownItem>Delete</WfDropdownItem>
+                            </WfDropdown>
+                        </td>
+                    </tr>
+                </tbody>
+            </WfTable>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfTable&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;td&gt;John Doe&lt;/td&gt;
+            &lt;td&gt;
+                &lt;WfDropdown ButtonText="•••"&gt;
+                    &lt;WfDropdownItem&gt;View&lt;/WfDropdownItem&gt;
+                    &lt;WfDropdownItem&gt;Edit&lt;/WfDropdownItem&gt;
+                    &lt;WfDropdownItem&gt;Delete&lt;/WfDropdownItem&gt;
+                &lt;/WfDropdown&gt;
+            &lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+&lt;/WfTable&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Filter Dropdown</h2>
+        <div class="example-box">
+            <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                <label>Filter by status:</label>
+                <WfDropdown ButtonText="@selectedFilter" Variant="WfDropdown.ButtonVariant.Primary">
+                    <WfDropdownItem OnClick="@(() => SetFilter("All"))">All</WfDropdownItem>
+                    <WfDropdownItem OnClick="@(() => SetFilter("Active"))">Active</WfDropdownItem>
+                    <WfDropdownItem OnClick="@(() => SetFilter("Pending"))">Pending</WfDropdownItem>
+                    <WfDropdownItem OnClick="@(() => SetFilter("Inactive"))">Inactive</WfDropdownItem>
+                </WfDropdown>
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfDropdown ButtonText="@@selectedFilter"&gt;
+    &lt;WfDropdownItem OnClick="@@(() =&gt; SetFilter("All"))"&gt;
+        All
+    &lt;/WfDropdownItem&gt;
+    &lt;WfDropdownItem OnClick="@@(() =&gt; SetFilter("Active"))"&gt;
+        Active
+    &lt;/WfDropdownItem&gt;
+&lt;/WfDropdown&gt;
+
+@@code {
+    private string selectedFilter = "All";
+    
+    private void SetFilter(string filter)
+    {
+        selectedFilter = filter;
+    }
+}</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Disabled Items</h2>
+        <div class="example-box">
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <WfDropdown ButtonText="Actions" Variant="WfDropdown.ButtonVariant.Primary">
+                    <WfDropdownItem>View</WfDropdownItem>
+                    <WfDropdownItem>Edit</WfDropdownItem>
+                    <WfDropdownItem Disabled="true">Delete (No permission)</WfDropdownItem>
+                    <WfDropdownItem Disabled="true">Archive (No permission)</WfDropdownItem>
+                </WfDropdown>
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfDropdown ButtonText="Actions"&gt;
+    &lt;WfDropdownItem&gt;View&lt;/WfDropdownItem&gt;
+    &lt;WfDropdownItem&gt;Edit&lt;/WfDropdownItem&gt;
+    &lt;WfDropdownItem Disabled="true"&gt;
+        Delete (No permission)
+    &lt;/WfDropdownItem&gt;
+&lt;/WfDropdown&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Parameters</h2>
+        
+        <WfCard Title="WfDropdown">
+            <ul>
+                <li><code>ButtonText</code> (string) - Text displayed on the dropdown button</li>
+                <li><code>Variant</code> (ButtonVariant enum) - Visual style of the button</li>
+                <li><code>Size</code> (ButtonSize enum) - Button size (default: Medium)</li>
+                <li><code>Disabled</code> (bool) - Disable the dropdown (default: false)</li>
+                <li><code>Icon</code> (string?) - Optional icon to display</li>
+                <li><code>ChildContent</code> (RenderFragment) - Dropdown items</li>
+                <li><code>AdditionalAttributes</code> - Pass-through attributes</li>
+            </ul>
+            <p class="mt-sm"><strong>ButtonVariant values:</strong> Default, Primary, Success, Warning, Error, Secondary</p>
+            <p class="mt-sm"><strong>ButtonSize values:</strong> Small, Medium, Large, ExtraLarge</p>
+        </WfCard>
+
+        <WfCard Title="WfDropdownItem" class="mt-md">
+            <ul>
+                <li><code>Disabled</code> (bool) - Disable the item (default: false)</li>
+                <li><code>Danger</code> (bool) - Style as dangerous action (default: false)</li>
+                <li><code>OnClick</code> (EventCallback) - Click event handler</li>
+                <li><code>ChildContent</code> (RenderFragment) - Item content</li>
+                <li><code>AdditionalAttributes</code> - Pass-through attributes</li>
+            </ul>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Best Practices</h2>
+        <WfCard>
+            <ul>
+                <li>Keep dropdown menus concise (5-10 items maximum)</li>
+                <li>Group related actions together with dividers</li>
+                <li>Place destructive actions (delete, remove) at the bottom</li>
+                <li>Use icons for better visual scanning</li>
+                <li>Disable unavailable actions rather than hiding them</li>
+                <li>Provide clear, action-oriented labels</li>
+                <li>Consider keyboard navigation support</li>
+                <li>Close dropdown after item selection</li>
+            </ul>
+        </WfCard>
+    </div>
+</WfContainer>
+
+@code {
+    private string lastAction = "None";
+    private string selectedFilter = "All";
+
+    private void HandleAction(string action)
+    {
+        lastAction = action;
+    }
+
+    private void SetFilter(string filter)
+    {
+        selectedFilter = filter;
+    }
+}

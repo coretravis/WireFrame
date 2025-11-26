@@ -1,0 +1,275 @@
+@page "/components/carousel"
+@using WireFrame.UI.Carousels
+
+<PageTitle>Carousel - WireFrameUI</PageTitle>
+
+<h1>Carousel</h1>
+<p>Slideshow component for cycling through content.</p>
+
+<WfDivider />
+
+<WfContainer>
+    <div class="mb-xl">
+        <h2>Basic Carousel</h2>
+        <div class="example-box">
+            <WfCarousel>
+                <WfCarouselItem>
+                    <div class="carousel-demo-item" style="background-color: var(--color-accent-blue);">
+                        <h3>Slide 1</h3>
+                        <p>First carousel slide</p>
+                    </div>
+                </WfCarouselItem>
+                <WfCarouselItem>
+                    <div class="carousel-demo-item" style="background-color: var(--color-accent-green);">
+                        <h3>Slide 2</h3>
+                        <p>Second carousel slide</p>
+                    </div>
+                </WfCarouselItem>
+                <WfCarouselItem>
+                    <div class="carousel-demo-item" style="background-color: var(--color-accent-orange);">
+                        <h3>Slide 3</h3>
+                        <p>Third carousel slide</p>
+                    </div>
+                </WfCarouselItem>
+            </WfCarousel>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfCarousel&gt;
+    &lt;WfCarouselItem&gt;
+        &lt;div&gt;Slide 1 content&lt;/div&gt;
+    &lt;/WfCarouselItem&gt;
+    &lt;WfCarouselItem&gt;
+        &lt;div&gt;Slide 2 content&lt;/div&gt;
+    &lt;/WfCarouselItem&gt;
+    &lt;WfCarouselItem&gt;
+        &lt;div&gt;Slide 3 content&lt;/div&gt;
+    &lt;/WfCarouselItem&gt;
+&lt;/WfCarousel&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Carousel Sizes</h2>
+        <div class="example-box">
+            <div style="margin-bottom: var(--spacing-xl);">
+                <p style="margin-bottom: var(--spacing-sm); color: var(--color-text-secondary);">Small</p>
+                <WfCarousel Size="WfCarousel.CarouselSize.Small">
+                    <WfCarouselItem>
+                        <div class="carousel-demo-item" style="height: 150px; background-color: var(--color-accent-purple);">
+                            <p>Small Slide 1</p>
+                        </div>
+                    </WfCarouselItem>
+                    <WfCarouselItem>
+                        <div class="carousel-demo-item" style="height: 150px; background-color: var(--color-accent-yellow);">
+                            <p>Small Slide 2</p>
+                        </div>
+                    </WfCarouselItem>
+                </WfCarousel>
+            </div>
+            <div>
+                <p style="margin-bottom: var(--spacing-sm); color: var(--color-text-secondary);">Large</p>
+                <WfCarousel Size="WfCarousel.CarouselSize.Large">
+                    <WfCarouselItem>
+                        <div class="carousel-demo-item" style="height: 400px; background-color: var(--color-accent-red);">
+                            <h3>Large Slide 1</h3>
+                        </div>
+                    </WfCarouselItem>
+                    <WfCarouselItem>
+                        <div class="carousel-demo-item" style="height: 400px; background-color: var(--color-accent-blue);">
+                            <h3>Large Slide 2</h3>
+                        </div>
+                    </WfCarouselItem>
+                </WfCarousel>
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfCarousel Size="WfCarousel.CarouselSize.Small"&gt;
+    &lt;!-- Carousel items --&gt;
+&lt;/WfCarousel&gt;
+
+&lt;WfCarousel Size="WfCarousel.CarouselSize.Large"&gt;
+    &lt;!-- Carousel items --&gt;
+&lt;/WfCarousel&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Multiple Items Per View</h2>
+        <div class="example-box">
+            <WfCarousel ItemsPerView="3">
+                @for (int i = 1; i <= 6; i++)
+                {
+                    var index = i;
+                    <WfCarouselItem>
+                        <div class="carousel-demo-item" style="background-color: var(--color-bg-secondary); border: 2px solid var(--color-border-primary);">
+                            <p>Item @index</p>
+                        </div>
+                    </WfCarouselItem>
+                }
+            </WfCarousel>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfCarousel ItemsPerView="3"&gt;
+    @@for (int i = 1; i &lt;= 6; i++)
+    {
+        &lt;WfCarouselItem&gt;
+            &lt;div&gt;Item @@i&lt;/div&gt;
+        &lt;/WfCarouselItem&gt;
+    }
+&lt;/WfCarousel&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Without Controls</h2>
+        <div class="example-box">
+            <WfCarousel ShowControls="false">
+                <WfCarouselItem>
+                    <div class="carousel-demo-item" style="background-color: var(--color-accent-green);">
+                        <p>No navigation controls</p>
+                    </div>
+                </WfCarouselItem>
+                <WfCarouselItem>
+                    <div class="carousel-demo-item" style="background-color: var(--color-accent-orange);">
+                        <p>Use indicators only</p>
+                    </div>
+                </WfCarouselItem>
+            </WfCarousel>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfCarousel ShowControls="false"&gt;
+    &lt;WfCarouselItem&gt;
+        &lt;div&gt;Slide content&lt;/div&gt;
+    &lt;/WfCarouselItem&gt;
+&lt;/WfCarousel&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Without Indicators</h2>
+        <div class="example-box">
+            <WfCarousel ShowIndicators="false">
+                <WfCarouselItem>
+                    <div class="carousel-demo-item" style="background-color: var(--color-accent-purple);">
+                        <p>No slide indicators</p>
+                    </div>
+                </WfCarouselItem>
+                <WfCarouselItem>
+                    <div class="carousel-demo-item" style="background-color: var(--color-accent-yellow);">
+                        <p>Use controls only</p>
+                    </div>
+                </WfCarouselItem>
+            </WfCarousel>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfCarousel ShowIndicators="false"&gt;
+    &lt;WfCarouselItem&gt;
+        &lt;div&gt;Slide content&lt;/div&gt;
+    &lt;/WfCarouselItem&gt;
+&lt;/WfCarousel&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>No Loop</h2>
+        <div class="example-box">
+            <WfCarousel Loop="false">
+                <WfCarouselItem>
+                    <div class="carousel-demo-item" style="background-color: var(--color-accent-blue);">
+                        <p>First slide - Can't go back</p>
+                    </div>
+                </WfCarouselItem>
+                <WfCarouselItem>
+                    <div class="carousel-demo-item" style="background-color: var(--color-accent-green);">
+                        <p>Middle slide</p>
+                    </div>
+                </WfCarouselItem>
+                <WfCarouselItem>
+                    <div class="carousel-demo-item" style="background-color: var(--color-accent-orange);">
+                        <p>Last slide - Can't go forward</p>
+                    </div>
+                </WfCarouselItem>
+            </WfCarousel>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfCarousel Loop="false"&gt;
+    &lt;WfCarouselItem&gt;
+        &lt;div&gt;Slide content&lt;/div&gt;
+    &lt;/WfCarouselItem&gt;
+&lt;/WfCarousel&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Image Carousel</h2>
+        <div class="example-box">
+            <WfCarousel Size="WfCarousel.CarouselSize.Large">
+                <WfCarouselItem>
+                    <div style="height: 400px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center;">
+                        <h2 style="color: white;">Image Placeholder 1</h2>
+                    </div>
+                </WfCarouselItem>
+                <WfCarouselItem>
+                    <div style="height: 400px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); display: flex; align-items: center; justify-content: center;">
+                        <h2 style="color: white;">Image Placeholder 2</h2>
+                    </div>
+                </WfCarouselItem>
+                <WfCarouselItem>
+                    <div style="height: 400px; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); display: flex; align-items: center; justify-content: center;">
+                        <h2 style="color: white;">Image Placeholder 3</h2>
+                    </div>
+                </WfCarouselItem>
+            </WfCarousel>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfCarousel Size="WfCarousel.CarouselSize.Large"&gt;
+    &lt;WfCarouselItem&gt;
+        &lt;img src="image1.jpg" alt="Image 1" /&gt;
+    &lt;/WfCarouselItem&gt;
+    &lt;WfCarouselItem&gt;
+        &lt;img src="image2.jpg" alt="Image 2" /&gt;
+    &lt;/WfCarouselItem&gt;
+&lt;/WfCarousel&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Parameters</h2>
+        <WfCard Title="WfCarousel">
+            <ul>
+                <li><code>ItemsPerView</code> (int) - Number of items visible at once (default: 1)</li>
+                <li><code>Size</code> (CarouselSize enum) - Carousel height preset (default: Medium)</li>
+                <li><code>ShowControls</code> (bool) - Show navigation arrows (default: true)</li>
+                <li><code>ShowIndicators</code> (bool) - Show slide indicator dots (default: true)</li>
+                <li><code>Loop</code> (bool) - Enable infinite loop navigation (default: true)</li>
+                <li><code>AutoPlay</code> (bool) - Automatically advance slides (default: false)</li>
+                <li><code>AutoPlayInterval</code> (int) - Auto-play interval in milliseconds (default: 3000)</li>
+                <li><code>Gap</code> (double) - Gap between items in pixels (default: 16)</li>
+                <li><code>OnSlideChange</code> (EventCallback&lt;int&gt;) - Event fired when slide changes, passes current index</li>
+                <li><code>ChildContent</code> (RenderFragment) - Carousel items (WfCarouselItem components)</li>
+                <li><code>AdditionalAttributes</code> - Pass-through attributes</li>
+            </ul>
+            <p class="mt-sm"><strong>CarouselSize values:</strong> Small, Medium, Large, ExtraLarge</p>
+            <p class="mt-sm"><strong>Note:</strong> When Loop is false, navigation buttons are disabled at start/end. Indicator count is calculated based on ItemsPerView and total items.</p>
+        </WfCard>
+
+        <WfCard Title="WfCarouselItem" class="mt-md">
+            <ul>
+                <li><code>ChildContent</code> (RenderFragment) - Item content (images, cards, custom HTML)</li>
+            </ul>
+            <p class="mt-sm"><strong>Note:</strong> WfCarouselItem automatically registers with parent WfCarousel. Content width adjusts based on parent's ItemsPerView setting.</p>
+        </WfCard>
+    </div>
+</WfContainer>
+
+<style>
+.carousel-demo-item {
+    height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-inverse);
+    text-align: center;
+}
+</style>

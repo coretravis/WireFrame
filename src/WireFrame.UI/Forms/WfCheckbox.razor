@@ -1,0 +1,34 @@
+@inherits BaseComponent
+
+<div class="form-checkbox @ContainerClass" @attributes="FilteredAttributes">
+    <input type="checkbox"
+           id="@Id"
+           checked="@Checked"
+           disabled="@Disabled"
+           @onchange="HandleChange" />
+    @if (!string.IsNullOrEmpty(Label))
+    {
+        <label for="@Id">@Label</label>
+    }
+    @if (ChildContent != null)
+    {
+        <label for="@Id">@ChildContent</label>
+    }
+</div>
+
+@code {
+    [Parameter] public bool Checked { get; set; }
+    [Parameter] public EventCallback<bool> CheckedChanged { get; set; }
+    [Parameter] public string? Label { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public bool Disabled { get; set; }
+    [Parameter] public string ContainerClass { get; set; } = "";
+    
+    private string Id { get; set; } = Guid.NewGuid().ToString("N");
+
+    private async Task HandleChange(ChangeEventArgs e)
+    {
+        Checked = e.Value is bool b && b;
+        await CheckedChanged.InvokeAsync(Checked);
+    }
+}

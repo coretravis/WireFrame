@@ -1,0 +1,76 @@
+@page "/components/alerts"
+
+<PageTitle>Alerts - WireFrameUI</PageTitle>
+
+<h1>Alerts</h1>
+<p>Contextual feedback messages for user actions.</p>
+
+<WfDivider />
+
+<WfContainer>
+    <div class="mb-xl">
+        <h2>Alert Variants</h2>
+        <div class="example-box">
+            <WfAlert Variant="WfAlert.AlertVariant.Info">
+                <strong>Info:</strong> This is an informational alert.
+            </WfAlert>
+            <WfAlert Variant="WfAlert.AlertVariant.Success">
+                <strong>Success:</strong> Your action was completed successfully!
+            </WfAlert>
+            <WfAlert Variant="WfAlert.AlertVariant.Warning">
+                <strong>Warning:</strong> Please review this information carefully.
+            </WfAlert>
+            <WfAlert Variant="WfAlert.AlertVariant.Error">
+                <strong>Error:</strong> An error occurred during processing.
+            </WfAlert>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfAlert Variant="WfAlert.AlertVariant.Success"&gt;
+    &lt;strong&gt;Success:&lt;/strong&gt; Operation completed!
+&lt;/WfAlert&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Dismissible Alerts</h2>
+        <div class="example-box">
+            @if (showAlert)
+            {
+                <WfAlert Variant="WfAlert.AlertVariant.Info" Dismissible="true" OnDismiss="HandleDismiss">
+                    This alert can be dismissed by clicking the X button.
+                </WfAlert>
+            }
+            else
+            {
+                <WfButton OnClick="() => showAlert = true">Show Alert</WfButton>
+            }
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfAlert Dismissible="true" OnDismiss="HandleDismiss"&gt;
+    Dismissible alert
+&lt;/WfAlert&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Parameters</h2>
+        <WfCard Title="WfAlert">
+            <ul>
+                <li><code>Variant</code> (AlertVariant enum) - Visual style</li>
+                <li><code>Dismissible</code> (bool) - Show dismiss button</li>
+                <li><code>OnDismiss</code> (EventCallback) - Dismiss event handler</li>
+                <li><code>ChildContent</code> (RenderFragment) - Alert content</li>
+                <li><code>AdditionalAttributes</code> - Pass-through attributes</li>
+            </ul>
+        </WfCard>
+    </div>
+</WfContainer>
+
+@code {
+    private bool showAlert = true;
+
+    private void HandleDismiss()
+    {
+        showAlert = false;
+    }
+}

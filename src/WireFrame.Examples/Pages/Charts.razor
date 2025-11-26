@@ -1,0 +1,232 @@
+@page "/components/charts"
+
+
+<PageTitle>Charts - WireFrameUI</PageTitle>
+
+<h1>Charts</h1>
+<p>Data visualization components for displaying statistics and metrics.</p>
+
+<WfDivider />
+
+<WfContainer>
+    <div class="mb-xl">
+        <h2>Bar Chart</h2>
+        <div class="example-box">
+            <WfBarChart 
+                Title="Monthly Sales" 
+                Subtitle="Revenue by month"
+                Data="@barChartData" 
+                ShowValues="true" />
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfBarChart 
+    Title="Monthly Sales" 
+    Subtitle="Revenue by month"
+    Data="@@barChartData" 
+    ShowValues="true" /&gt;
+
+@@code {
+    private List&lt;WfBarChart.ChartDataPoint&gt; barChartData = new()
+    {
+        new() { Label = "Jan", Value = 45.5 },
+        new() { Label = "Feb", Value = 52.3 },
+        new() { Label = "Mar", Value = 61.8 }
+    };
+}</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Horizontal Bar Chart</h2>
+        <div class="example-box">
+            <WfBarChart 
+                Title="Product Performance" 
+                Data="@horizontalBarData" 
+                Horizontal="true"
+                ShowValues="true" />
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfBarChart 
+    Title="Product Performance" 
+    Data="@@horizontalBarData" 
+    Horizontal="true"
+    ShowValues="true" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Bar Chart with Legend</h2>
+        <div class="example-box">
+            <WfBarChart 
+                Title="Quarterly Revenue" 
+                Data="@barChartData" 
+                ShowLegend="true"
+                ShowValues="true" />
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfBarChart 
+    Title="Quarterly Revenue" 
+    Data="@@barChartData" 
+    ShowLegend="true"
+    ShowValues="true" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Pie Chart</h2>
+        <div class="example-box">
+            <WfPieChart 
+                Title="Market Share" 
+                Subtitle="By product category"
+                Data="@pieChartData" />
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfPieChart 
+    Title="Market Share" 
+    Subtitle="By product category"
+    Data="@@pieChartData" /&gt;
+
+@@code {
+    private List&lt;WfPieChart.ChartDataPoint&gt; pieChartData = new()
+    {
+        new() { Label = "Product A", Value = 35.0 },
+        new() { Label = "Product B", Value = 28.0 },
+        new() { Label = "Product C", Value = 22.0 },
+        new() { Label = "Product D", Value = 15.0 }
+    };
+}</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Doughnut Chart</h2>
+        <div class="example-box">
+            <WfDoughnutChart 
+                Title="Resource Allocation" 
+                Data="@doughnutChartData" />
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfDoughnutChart 
+    Title="Resource Allocation" 
+    Data="@@doughnutChartData" /&gt;
+
+@@code {
+    private List&lt;WfDoughnutChart.ChartDataPoint&gt; doughnutChartData = new()
+    {
+        new() { Label = "Development", Value = 40.0 },
+        new() { Label = "Marketing", Value = 25.0 },
+        new() { Label = "Operations", Value = 20.0 },
+        new() { Label = "Support", Value = 15.0 }
+    };
+}</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Chart Sizes</h2>
+        <div class="example-box">
+            <div style="margin-bottom: var(--spacing-xl);">
+                <p style="margin-bottom: var(--spacing-sm); color: var(--color-text-secondary);">Small</p>
+                <WfBarChart 
+                    Data="@barChartData" 
+                    Size="WfBarChart.ChartSize.Small"
+                    ShowValues="true" />
+            </div>
+            <div style="margin-bottom: var(--spacing-xl);">
+                <p style="margin-bottom: var(--spacing-sm); color: var(--color-text-secondary);">Large</p>
+                <WfBarChart 
+                    Data="@barChartData" 
+                    Size="WfBarChart.ChartSize.Large"
+                    ShowValues="true" />
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfBarChart 
+    Data="@@barChartData" 
+    Size="WfBarChart.ChartSize.Small" /&gt;
+
+&lt;WfBarChart 
+    Data="@@barChartData" 
+    Size="WfBarChart.ChartSize.Large" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Parameters</h2>
+        <WfCard Title="WfBarChart">
+            <ul>
+                <li><code>Title</code> (string) - Chart title</li>
+                <li><code>Subtitle</code> (string) - Chart subtitle</li>
+                <li><code>Data</code> (List&lt;ChartDataPoint&gt;) - Chart data points</li>
+                <li><code>Size</code> (ChartSize enum) - Chart size (Small, Medium, Large, ExtraLarge)</li>
+                <li><code>ShowLegend</code> (bool) - Display legend</li>
+                <li><code>ShowValues</code> (bool) - Display values on bars (default: true)</li>
+                <li><code>Horizontal</code> (bool) - Display bars horizontally</li>
+                <li><code>AdditionalAttributes</code> - Pass-through attributes</li>
+            </ul>
+        </WfCard>
+        <WfCard Title="WfPieChart">
+            <ul>
+                <li><code>Title</code> (string) - Chart title</li>
+                <li><code>Subtitle</code> (string) - Chart subtitle</li>
+                <li><code>Data</code> (List&lt;ChartDataPoint&gt;) - Chart data points</li>
+                <li><code>Size</code> (ChartSize enum) - Chart size (Small, Medium, Large, ExtraLarge)</li>
+                <li><code>ShowLegend</code> (bool) - Display legend</li>
+                <li><code>AdditionalAttributes</code> - Pass-through attributes</li>
+            </ul>
+        </WfCard>
+        <WfCard Title="WfDoughnutChart">
+            <ul>
+                <li><code>Title</code> (string) - Chart title</li>
+                <li><code>Subtitle</code> (string) - Chart subtitle</li>
+                <li><code>Data</code> (List&lt;ChartDataPoint&gt;) - Chart data points</li>
+                <li><code>Size</code> (ChartSize enum) - Chart size (Small, Medium, Large, ExtraLarge)</li>
+                <li><code>ShowLegend</code> (bool) - Display legend</li>
+                <li><code>AdditionalAttributes</code> - Pass-through attributes</li>
+            </ul>
+        </WfCard>
+        <WfCard Title="ChartDataPoint">
+            <ul>
+                <li><code>Label</code> (string) - Data point label</li>
+                <li><code>Value</code> (double) - Data point value</li>
+                <li><code>Color</code> (string) - Custom color (optional)</li>
+            </ul>
+        </WfCard>
+    </div>
+</WfContainer>
+
+@code {
+    private List<WfBarChart.ChartDataPoint> barChartData = new()
+    {
+        new() { Label = "Jan", Value = 45.5 },
+        new() { Label = "Feb", Value = 52.3 },
+        new() { Label = "Mar", Value = 61.8 },
+        new() { Label = "Apr", Value = 58.2 },
+        new() { Label = "May", Value = 67.9 },
+        new() { Label = "Jun", Value = 74.5 }
+    };
+
+    private List<WfBarChart.ChartDataPoint> horizontalBarData = new()
+    {
+        new() { Label = "Product A", Value = 85.0 },
+        new() { Label = "Product B", Value = 72.0 },
+        new() { Label = "Product C", Value = 91.0 },
+        new() { Label = "Product D", Value = 68.0 }
+    };
+
+    private List<WfPieChart.ChartDataPoint> pieChartData = new()
+    {
+        new() { Label = "Product A", Value = 35.0 },
+        new() { Label = "Product B", Value = 28.0 },
+        new() { Label = "Product C", Value = 22.0 },
+        new() { Label = "Product D", Value = 15.0 }
+    };
+
+    private List<WfDoughnutChart.ChartDataPoint> doughnutChartData = new()
+    {
+        new() { Label = "Development", Value = 40.0 },
+        new() { Label = "Marketing", Value = 25.0 },
+        new() { Label = "Operations", Value = 20.0 },
+        new() { Label = "Support", Value = 15.0 }
+    };
+}

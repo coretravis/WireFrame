@@ -1,0 +1,227 @@
+/**
+ * Wireframe UI Framework
+ * Time Picker Component
+ */
+
+/*   TIME PICKER CONTAINER   */
+.time-picker {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+/*   TIME PICKER INPUT   */
+.time-picker-input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.time-picker-input {
+  padding-right: calc(var(--spacing-xl) + var(--spacing-md));
+  cursor: pointer;
+}
+
+.time-picker-icon {
+  position: absolute;
+  right: var(--spacing-md);
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  font-size: var(--font-size-lg);
+}
+
+/*   TIME PICKER BACKDROP   */
+.time-picker-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: calc(var(--z-index-dropdown) - 1);
+  background: transparent;
+}
+
+/*   TIME PICKER PANEL   */
+.time-picker-panel {
+  position: absolute;
+  top: calc(100% + var(--spacing-xs));
+  left: 0;
+  z-index: var(--z-index-dropdown);
+  min-width: 320px;
+  padding: var(--spacing-md);
+  background-color: var(--color-bg-primary);
+  border: var(--border-width-medium) solid var(--color-border-primary);
+  animation: dropdown-fade-in var(--transition-fast);
+}
+
+/*   TIME PICKER DISPLAY   */
+.time-picker-display {
+  text-align: center;
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+  border-bottom: var(--border-width-thin) solid var(--color-border-primary);
+}
+
+.time-picker-display-value {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-accent-blue);
+  font-variant-numeric: tabular-nums;
+}
+
+/*   TIME PICKER CONTROLS   */
+.time-picker-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+}
+
+.time-picker-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.time-picker-arrow {
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-lg);
+  line-height: 1;
+}
+
+.time-picker-value-wrapper {
+  width: 4rem;
+  height: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-bg-secondary);
+  border: var(--border-width-medium) solid var(--color-border-primary);
+}
+
+.time-picker-value {
+  width: 100%;
+  text-align: center;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  background: transparent;
+  border: none;
+  outline: none;
+  font-variant-numeric: tabular-nums;
+  appearance: textfield;
+}
+
+.time-picker-value::-webkit-inner-spin-button,
+.time-picker-value::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+.time-picker-label {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+  font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.time-picker-separator {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-secondary);
+  margin-top: calc(var(--spacing-lg) * -1);
+}
+
+.time-picker-period {
+  margin-top: calc(var(--spacing-lg) * -1);
+}
+
+.time-picker-period .btn {
+  width: 4rem;
+}
+
+/*   TIME PICKER PRESETS   */
+.time-picker-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+  margin-bottom: var(--spacing-md);
+  padding-bottom: var(--spacing-md);
+  border-bottom: var(--border-width-thin) solid var(--color-border-primary);
+}
+
+.time-picker-preset {
+  flex: 1;
+  min-width: calc(50% - var(--spacing-xs));
+}
+
+/*   TIME PICKER FOOTER   */
+.time-picker-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+}
+
+/*   SIZES   */
+.time-picker-sm .time-picker-panel {
+  min-width: 280px;
+}
+
+.time-picker-sm .time-picker-display-value {
+  font-size: var(--font-size-2xl);
+}
+
+.time-picker-sm .time-picker-value-wrapper {
+  width: 3.5rem;
+  height: 2.5rem;
+}
+
+.time-picker-sm .time-picker-value {
+  font-size: var(--font-size-lg);
+}
+
+.time-picker-lg .time-picker-panel {
+  min-width: 360px;
+}
+
+.time-picker-lg .time-picker-display-value {
+  font-size: var(--font-size-4xl);
+}
+
+.time-picker-lg .time-picker-value-wrapper {
+  width: 4.5rem;
+  height: 3.5rem;
+}
+
+.time-picker-lg .time-picker-value {
+  font-size: var(--font-size-2xl);
+}
+
+/*   VALIDATION STATES   */
+.time-picker-valid .time-picker-input {
+  border-color: var(--color-accent-green);
+}
+
+.time-picker-invalid .time-picker-input {
+  border-color: var(--color-accent-red);
+}
+
+/*   ANIMATIONS   */
+@keyframes dropdown-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

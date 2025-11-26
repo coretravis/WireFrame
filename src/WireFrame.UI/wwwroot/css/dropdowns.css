@@ -1,0 +1,397 @@
+/**
+ * Wireframe UI Framework
+ * Dropdowns Component
+ */
+
+
+/*   DROPDOWN CONTAINER   */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+/*   DROPDOWN TOGGLE   */
+.dropdown-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.dropdown-toggle::after {
+  content: '';
+  display: inline-block;
+  margin-left: var(--spacing-xs);
+  vertical-align: middle;
+  border-top: 4px solid;
+  border-right: 4px solid transparent;
+  border-bottom: 0;
+  border-left: 4px solid transparent;
+}
+
+.dropdown-toggle-split {
+  padding-right: var(--spacing-sm);
+  padding-left: var(--spacing-sm);
+}
+
+.dropdown-toggle-split::after {
+  margin-left: 0;
+}
+
+/*   DROPDOWN MENU   */
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: var(--z-index-dropdown);
+  display: none;
+  min-width: 10rem;
+  margin: var(--spacing-xs) 0 0;
+  padding: var(--spacing-xs) 0;
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  text-align: left;
+  list-style: none;
+  background-color: var(--color-bg-primary);
+  border: var(--border-width-medium) solid var(--color-border-primary);
+  animation: dropdown-fade-in var(--transition-fast);
+}
+
+.dropdown-menu.show {
+  display: block;
+}
+
+/*   DROPDOWN MENU ALIGNMENT   */
+.dropdown-menu-right {
+  right: 0;
+  left: auto;
+}
+
+.dropdown-menu-left {
+  right: auto;
+  left: 0;
+}
+
+/*   DROPDOWN MENU POSITIONING   */
+.dropup .dropdown-menu {
+  top: auto;
+  bottom: 100%;
+  margin-top: 0;
+  margin-bottom: var(--spacing-xs);
+}
+
+.dropend .dropdown-menu {
+  top: 0;
+  right: auto;
+  left: 100%;
+  margin-top: 0;
+  margin-left: var(--spacing-xs);
+}
+
+.dropstart .dropdown-menu {
+  top: 0;
+  right: 100%;
+  left: auto;
+  margin-top: 0;
+  margin-right: var(--spacing-xs);
+}
+
+/*   DROPDOWN ITEMS   */
+.dropdown-item {
+  display: block;
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  clear: both;
+  font-weight: var(--font-weight-normal);
+  color: var(--color-text-primary);
+  text-align: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  background-color: transparent;
+  border: 0;
+  border-left: var(--border-width-medium) solid transparent;
+  transition: all var(--transition-fast);
+  cursor: pointer;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-secondary);
+  border-left-color: var(--color-border-primary);
+}
+
+.dropdown-item.active,
+.dropdown-item:active {
+  color: var(--color-accent-blue);
+  background-color: var(--color-bg-secondary);
+  border-left-color: var(--color-accent-blue);
+}
+
+.dropdown-item:disabled,
+.dropdown-item.disabled {
+  color: var(--color-text-tertiary);
+  pointer-events: none;
+  background-color: transparent;
+  opacity: 0.4;
+}
+
+/*   DROPDOWN ITEM WITH ICON   */
+.dropdown-item-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.dropdown-item-icon .icon {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+/*   DROPDOWN DIVIDER   */
+.dropdown-divider {
+  height: 0;
+  margin: var(--spacing-xs) 0;
+  overflow: hidden;
+  border-top: var(--border-width-thin) solid var(--color-border-primary);
+}
+
+/*   DROPDOWN HEADER   */
+.dropdown-header {
+  display: block;
+  padding: var(--spacing-sm) var(--spacing-md);
+  margin-bottom: 0;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-tertiary);
+  white-space: nowrap;
+}
+
+/*   DROPDOWN TEXT   */
+.dropdown-item-text {
+  display: block;
+  padding: var(--spacing-sm) var(--spacing-md);
+  color: var(--color-text-secondary);
+}
+
+/*   DROPDOWN SUBMENU   */
+.dropdown-submenu {
+  position: relative;
+}
+
+.dropdown-submenu > .dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: calc(var(--spacing-xs) * -1);
+  margin-left: calc(var(--border-width-medium) * -1);
+}
+
+.dropdown-submenu > .dropdown-toggle::after {
+  content: '';
+  display: inline-block;
+  margin-left: auto;
+  border-top: 4px solid transparent;
+  border-right: 0;
+  border-bottom: 4px solid transparent;
+  border-left: 4px solid;
+}
+
+/*   DROPDOWN WITH SEARCH   */
+.dropdown-search {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-bottom: var(--border-width-thin) solid var(--color-border-primary);
+}
+
+.dropdown-search .form-input {
+  width: 100%;
+  border-color: var(--color-border-primary);
+}
+
+/*   DROPDOWN WITH FOOTER   */
+.dropdown-footer {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-top: var(--border-width-thin) solid var(--color-border-primary);
+  background-color: var(--color-bg-secondary);
+}
+
+/*   DROPDOWN SIZES   */
+.dropdown-menu-sm {
+  min-width: 8rem;
+  font-size: var(--font-size-sm);
+}
+
+.dropdown-menu-lg {
+  min-width: 20rem;
+}
+
+.dropdown-menu-xl {
+  min-width: 30rem;
+}
+
+/*   MEGA MENU   */
+.dropdown-mega {
+  position: static;
+}
+
+.dropdown-mega .dropdown-menu {
+  left: 0;
+  right: 0;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  padding: var(--spacing-lg);
+  gap: var(--spacing-xl);
+}
+
+.dropdown-mega-column {
+  flex: 1;
+  min-width: 200px;
+}
+
+.dropdown-mega-heading {
+  margin-bottom: var(--spacing-sm);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-primary);
+  border-bottom: var(--border-width-thin) solid var(--color-border-primary);
+  padding-bottom: var(--spacing-xs);
+}
+
+/*   DROPDOWN ANIMATIONS   */
+@keyframes dropdown-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/*   CONTEXT MENU   */
+.context-menu {
+  position: fixed;
+  z-index: var(--z-index-dropdown);
+  display: none;
+  min-width: 12rem;
+  padding: var(--spacing-xs) 0;
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  list-style: none;
+  background-color: var(--color-bg-primary);
+  border: var(--border-width-medium) solid var(--color-border-primary);
+  animation: dropdown-fade-in var(--transition-fast);
+}
+
+.context-menu.show {
+  display: block;
+}
+
+/*   SELECT DROPDOWN   */
+.select-dropdown {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+.select-dropdown-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  background-color: var(--color-bg-primary);
+  border: var(--border-width-medium) solid var(--color-border-primary);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.select-dropdown-toggle:hover {
+  border-color: var(--color-border-active);
+}
+
+.select-dropdown.open .select-dropdown-toggle {
+  border-color: var(--color-accent-blue);
+}
+
+.select-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: var(--z-index-dropdown);
+  display: none;
+  max-height: 300px;
+  margin-top: var(--spacing-xs);
+  padding: var(--spacing-xs) 0;
+  background-color: var(--color-bg-primary);
+  border: var(--border-width-medium) solid var(--color-border-primary);
+  overflow-y: auto;
+  animation: dropdown-fade-in var(--transition-fast);
+}
+
+.select-dropdown.open .select-dropdown-menu {
+  display: block;
+}
+
+.select-dropdown-item {
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-sm) var(--spacing-md);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.select-dropdown-item:hover {
+  background-color: var(--color-bg-secondary);
+}
+
+.select-dropdown-item.selected {
+  background-color: var(--color-bg-secondary);
+  color: var(--color-accent-blue);
+  border-left: var(--border-width-medium) solid var(--color-accent-blue);
+}
+
+/*   MULTISELECT DROPDOWN   */
+.multiselect-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.multiselect-dropdown-item input[type="checkbox"] {
+  margin: 0;
+}
+
+/*   RESPONSIVE   */
+@media (max-width: 768px) {
+  .dropdown-menu {
+    position: fixed;
+    top: auto;
+    right: var(--spacing-md);
+    bottom: var(--spacing-md);
+    left: var(--spacing-md);
+    margin: 0;
+    max-width: none;
+    max-height: 50vh;
+    overflow-y: auto;
+  }
+}
+
+/*   DROPDOWN BACKDROP   */
+.dropdown-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: calc(var(--z-index-dropdown) - 1);
+  background: transparent;
+}

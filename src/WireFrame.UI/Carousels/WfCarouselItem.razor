@@ -1,0 +1,17 @@
+@inherits ComponentBase
+@implements IDisposable
+
+@code {
+    [CascadingParameter] private WfCarousel? ParentCarousel { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    
+    protected override void OnInitialized()
+    {
+        ParentCarousel?.AddItem(this);
+    }
+
+    public void Dispose()
+    {
+        ParentCarousel?.RemoveItem(this);
+    }
+}

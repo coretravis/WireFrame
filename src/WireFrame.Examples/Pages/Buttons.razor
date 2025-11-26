@@ -1,0 +1,168 @@
+@page "/components/buttons"
+
+<PageTitle>Buttons - WireFrameUI</PageTitle>
+
+<h1>Buttons</h1>
+<p>Button components for user actions with multiple variants and sizes.</p>
+
+<WfDivider />
+
+<WfContainer>
+    <div class="mb-xl">
+        <h2>Button Variants</h2>
+        <div class="example-box">
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <WfButton Variant="WfButton.ButtonVariant.Default">Default</WfButton>
+                <WfButton Variant="WfButton.ButtonVariant.Primary">Primary</WfButton>
+                <WfButton Variant="WfButton.ButtonVariant.Success">Success</WfButton>
+                <WfButton Variant="WfButton.ButtonVariant.Warning">Warning</WfButton>
+                <WfButton Variant="WfButton.ButtonVariant.Error">Error</WfButton>
+                <WfButton Variant="WfButton.ButtonVariant.Secondary">Secondary</WfButton>
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfButton Variant="WfButton.ButtonVariant.Default"&gt;Default&lt;/WfButton&gt;
+&lt;WfButton Variant="WfButton.ButtonVariant.Primary"&gt;Primary&lt;/WfButton&gt;
+&lt;WfButton Variant="WfButton.ButtonVariant.Success"&gt;Success&lt;/WfButton&gt;
+&lt;WfButton Variant="WfButton.ButtonVariant.Warning"&gt;Warning&lt;/WfButton&gt;
+&lt;WfButton Variant="WfButton.ButtonVariant.Error"&gt;Error&lt;/WfButton&gt;
+&lt;WfButton Variant="WfButton.ButtonVariant.Secondary"&gt;Secondary&lt;/WfButton&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Filled Buttons</h2>
+        <div class="example-box">
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <WfButton Variant="WfButton.ButtonVariant.Primary" Filled="true">Primary</WfButton>
+                <WfButton Variant="WfButton.ButtonVariant.Success" Filled="true">Success</WfButton>
+                <WfButton Variant="WfButton.ButtonVariant.Warning" Filled="true">Warning</WfButton>
+                <WfButton Variant="WfButton.ButtonVariant.Error" Filled="true">Error</WfButton>
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfButton Variant="WfButton.ButtonVariant.Primary" Filled="true"&gt;
+    Primary
+&lt;/WfButton&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Button Sizes</h2>
+        <div class="example-box">
+            <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                <WfButton Size="WfButton.ButtonSize.Small" Variant="WfButton.ButtonVariant.Primary">Small</WfButton>
+                <WfButton Size="WfButton.ButtonSize.Medium" Variant="WfButton.ButtonVariant.Primary">Medium</WfButton>
+                <WfButton Size="WfButton.ButtonSize.Large" Variant="WfButton.ButtonVariant.Primary">Large</WfButton>
+                <WfButton Size="WfButton.ButtonSize.ExtraLarge" Variant="WfButton.ButtonVariant.Primary">Extra Large</WfButton>
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfButton Size="WfButton.ButtonSize.Small"&gt;Small&lt;/WfButton&gt;
+&lt;WfButton Size="WfButton.ButtonSize.Medium"&gt;Medium&lt;/WfButton&gt;
+&lt;WfButton Size="WfButton.ButtonSize.Large"&gt;Large&lt;/WfButton&gt;
+&lt;WfButton Size="WfButton.ButtonSize.ExtraLarge"&gt;Extra Large&lt;/WfButton&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Button States</h2>
+        <div class="example-box">
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <WfButton Variant="WfButton.ButtonVariant.Primary">Normal</WfButton>
+                <WfButton Variant="WfButton.ButtonVariant.Primary" Disabled="true">Disabled</WfButton>
+                <WfButton Variant="WfButton.ButtonVariant.Primary" Loading="true">Loading</WfButton>
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfButton Disabled="true"&gt;Disabled&lt;/WfButton&gt;
+&lt;WfButton Loading="true"&gt;Loading&lt;/WfButton&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Button with Icons</h2>
+        <div class="example-box">
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <WfButton Variant="WfButton.ButtonVariant.Primary" Icon="→">Next</WfButton>
+                <WfButton Variant="WfButton.ButtonVariant.Primary" Icon="←" IconPosition="WfButton.IconPlacement.Left">Back</WfButton>
+                <WfButton Variant="WfButton.ButtonVariant.Primary" Icon="✓" IconOnly="true" />
+            </div>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfButton Icon="→"&gt;Next&lt;/WfButton&gt;
+&lt;WfButton Icon="←" IconPosition="WfButton.IconPlacement.Left"&gt;Back&lt;/WfButton&gt;
+&lt;WfButton Icon="✓" IconOnly="true" /&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Button Group</h2>
+        <div class="example-box">
+            <WfButtonGroup>
+                <WfButton Variant="WfButton.ButtonVariant.Primary">Left</WfButton>
+                <WfButton Variant="WfButton.ButtonVariant.Primary">Middle</WfButton>
+                <WfButton Variant="WfButton.ButtonVariant.Primary">Right</WfButton>
+            </WfButtonGroup>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfButtonGroup&gt;
+    &lt;WfButton Variant="WfButton.ButtonVariant.Primary"&gt;Left&lt;/WfButton&gt;
+    &lt;WfButton Variant="WfButton.ButtonVariant.Primary"&gt;Middle&lt;/WfButton&gt;
+    &lt;WfButton Variant="WfButton.ButtonVariant.Primary"&gt;Right&lt;/WfButton&gt;
+&lt;/WfButtonGroup&gt;</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>With Event Handler</h2>
+        <div class="example-box">
+            <WfButton Variant="WfButton.ButtonVariant.Success" Filled="true" OnClick="HandleClick">
+                Click Me (@clickCount)
+            </WfButton>
+        </div>
+        <WfCard>
+            <pre><code>&lt;WfButton OnClick="HandleClick"&gt;Click Me&lt;/WfButton&gt;
+
+@@code {
+    private int clickCount = 0;
+    
+    private void HandleClick()
+    {
+        clickCount++;
+    }
+}</code></pre>
+        </WfCard>
+    </div>
+
+    <div class="mb-xl">
+        <h2>Parameters</h2>
+        <WfCard Title="WfButton">
+            <ul>
+                <li><code>Variant</code> (ButtonVariant enum) - Visual style</li>
+                <li><code>Size</code> (ButtonSize enum) - Button size</li>
+                <li><code>Filled</code> (bool) - Solid background</li>
+                <li><code>Ghost</code> (bool) - Minimal style</li>
+                <li><code>Disabled</code> (bool) - Disabled state</li>
+                <li><code>Loading</code> (bool) - Loading state</li>
+                <li><code>Icon</code> (string) - Icon text</li>
+                <li><code>IconPosition</code> (IconPlacement enum) - Icon position</li>
+                <li><code>IconOnly</code> (bool) - Icon button</li>
+                <li><code>FullWidthMobile</code> (bool) - Full width on mobile</li>
+                <li><code>Type</code> (string) - HTML button type</li>
+                <li><code>OnClick</code> (EventCallback) - Click handler</li>
+                <li><code>ChildContent</code> (RenderFragment) - Button content</li>
+                <li><code>AdditionalAttributes</code> - Pass-through attributes</li>
+            </ul>
+        </WfCard>
+    </div>
+</WfContainer>
+
+@code {
+    private int clickCount = 0;
+
+    private void HandleClick()
+    {
+        clickCount++;
+    }
+}

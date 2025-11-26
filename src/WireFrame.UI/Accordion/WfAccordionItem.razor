@@ -1,0 +1,63 @@
+@inherits BaseComponent
+@implements IDisposable
+
+<div class="accordion-item @(IsExpanded ? "accordion-item-expanded" : "") @(Disabled ? "accordion-item-disabled" : "")" @attributes="FilteredAttributes">
+    <div class="accordion-header" @onclick="Toggle">
+        <button class="accordion-button" type="button" disabled="@Disabled">
+            <span class="accordion-icon pr-sm">@(IsExpanded ? "− " : "+ ")</span>
+            @if (TitleContent != null)
+            {
+                <span class="pr-sm">@TitleContent</span>
+            }
+            @Title
+        </button>
+    </div>
+    @if (IsExpanded)
+    {
+        <div class="accordion-body">
+            @ChildContent
+        </div>
+    }
+</div>
+
+@code {
+    [CascadingParameter] private WfAccordion? Parent { get; set; }
+
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public string? Title { get; set; }
+    [Parameter] public RenderFragment? TitleContent { get; set; }
+    [Parameter] public bool IsExpanded { get; set; }
+    [Parameter] public bool Disabled { get; set; }
+    [Parameter] public EventCallback<bool> OnToggle { get; set; }
+
+    protected override void OnInitialized()
+    {
+        Parent?.RegisterItem(this);
+    }
+
+    private async Task Toggle()
+    {
+        if (Disabled) return;
+
+        IsExpanded = !IsExpanded;
+        Parent?.OnItemToggled(this);
+
+        if (OnToggle.HasDelegate)
+        {
+            await OnToggle.InvokeAsync(IsExpanded);
+        }
+
+        StateHasChanged();
+    }
+
+    internal void Collapse()
+    {
+        IsExpanded = false;
+        StateHasChanged();
+    }
+
+    public void Dispose()
+    {
+        Parent?.UnregisterItem(this);
+    }
+}

@@ -1,0 +1,232 @@
+/**
+ * Wireframe UI Framework
+ * Neo Corporate Theme
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/** 1. ANIMATION & KEYFRAMES DEFINITIONS **/
+
+@keyframes line-draw {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+@keyframes glow-pulse {
+    0%, 100% { box-shadow: 0 0 5px 0px var(--color-accent-blue); }
+    50% { box-shadow: 0 0 15px 3px var(--color-accent-blue); }
+}
+
+
+/** 2. CORE VARIABLE OVERRIDES **/
+:root {
+    /* Typography: Clean & Modern Sans-Serif */
+    --font-family-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    --font-family-mono: 'SF Mono', 'Monaco', 'Consolas', monospace;
+
+    /* Color Palette: Deep Navy & Steel Gray */
+    --color-bg-primary: #0D1B2A;      /* Deep Navy */
+    --color-bg-secondary: #1B263B;    /* Lighter Navy */
+    --color-bg-tertiary: #2A344A;     /* Dark Steel Gray */
+
+    --color-text-primary: #E0E6F1;     /* Crisp Off-White */
+    --color-text-secondary: #778DA9;   /* Medium Steel Gray */
+    --color-text-tertiary: #415A77;    /* Dark Steel Gray */
+    --color-text-inverse: #0D1B2A;
+
+    /* Accents: Electric Blue & Complements */
+    --color-accent-blue: #00BFFF;      /* Electric Blue (Deep Sky Blue) */
+    --color-accent-green: #2ECC71;
+    --color-accent-red: #E74C3C;
+    --color-accent-yellow: #F1C40F;
+    --color-accent-orange: #E67E22;
+    --color-accent-purple: #9B59B6;
+
+    /* Borders: Sharp & Subtle */
+    --color-border-primary: #415A77;
+    --color-border-secondary: #2A344A;
+    --color-border-active: var(--color-accent-blue);
+
+    /* Geometry: Sharp but not harsh */
+    --border-radius-sm: 2px;
+    --border-radius-md: 4px;
+    --border-radius-lg: 6px;
+    --border-width-medium: 1px;
+    --border-width-thick: 2px;
+}
+
+
+/** 3. GLOBAL STYLES & ENHANCEMENTS **/
+
+body {
+    background-color: var(--color-bg-primary);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+}
+
+/* Animated Divider Line */
+hr {
+    border: none;
+    height: 1px;
+    background: var(--color-border-primary);
+    position: relative;
+    overflow: hidden;
+}
+hr::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--color-accent-blue);
+    transform-origin: left;
+    animation: line-draw 1.5s ease-out forwards;
+}
+
+
+/** 4. COMPONENT-SPECIFIC STYLING **/
+
+/* Containers: Cards, Modals, Panels */
+.card, .modal-content, .dialog, .accordion, .panel, .chart, .richtext-container, .datatable-wrapper {
+    background: linear-gradient(145deg, var(--color-bg-secondary), var(--color-bg-primary));
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--color-border-secondary);
+}
+.card:hover {
+    border-color: var(--color-border-primary);
+}
+
+.card-header, .panel-header, .modal-header, .dialog-header {
+    background-color: transparent;
+    border-bottom: 1px solid var(--color-border-primary);
+    position: relative;
+    padding-bottom: 1rem;
+}
+/* Animated header underline */
+.card-header::after, .panel-header::after, .modal-header::after, .dialog-header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 30%;
+    height: 2px;
+    background: var(--color-accent-blue);
+    transform-origin: left;
+    transition: width 0.3s ease;
+}
+.card:hover .card-header::after, .panel:hover .panel-header::after {
+    width: 100%;
+}
+
+/* Buttons */
+.btn {
+    box-shadow: none;
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+.btn.btn-primary {
+    border-color: var(--color-accent-blue);
+    color: var(--color-accent-blue);
+}
+.btn.btn-primary:hover {
+    background: var(--color-accent-blue);
+    color: var(--color-text-inverse);
+}
+.btn.btn-filled.btn-primary {
+    background: var(--color-accent-blue);
+    color: var(--color-text-inverse);
+    border-color: var(--color-accent-blue);
+    box-shadow: 0 0 10px rgba(0, 191, 255, 0.4);
+}
+.btn.btn-filled.btn-primary:hover {
+    background: transparent;
+    color: var(--color-accent-blue);
+}
+
+/* Forms */
+.form-input, .form-textarea, .form-select {
+    background-color: var(--color-bg-primary);
+    border-color: var(--color-border-primary);
+}
+.form-input:focus, .form-textarea:focus, .form-select:focus {
+    box-shadow: 0 0 0 3px rgba(0, 191, 255, 0.25);
+    border-color: var(--color-accent-blue);
+}
+.form-select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23778DA9' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+}
+
+/* Navigation & Tabs */
+.navbar, .sidebar {
+    background: var(--color-bg-secondary);
+}
+.nav-underline .nav-link.active, .nav-tabs .nav-link.active {
+    border-bottom-color: var(--color-accent-blue);
+    position: relative;
+}
+.nav-underline .nav-link.active::after, .nav-tabs .nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--color-accent-blue);
+    box-shadow: 0 0 8px var(--color-accent-blue);
+    animation: line-draw 0.3s ease;
+}
+.pagination .page-item.active .page-link {
+    background-color: var(--color-accent-blue);
+    color: var(--color-text-inverse);
+}
+.page-link:hover {
+    border-color: var(--color-accent-blue);
+    color: var(--color-accent-blue);
+}
+
+/* Tables */
+.table > thead > tr > th {
+    background-color: var(--color-bg-secondary);
+    border-bottom: 2px solid var(--color-accent-blue);
+}
+.table-striped > tbody > tr:nth-of-type(odd) {
+    background-color: rgba(27, 38, 59, 0.5); /* Semi-transparent secondary bg */
+}
+.table-hover > tbody > tr:hover {
+    background-color: var(--color-bg-tertiary);
+}
+
+/* Progress & Spinners */
+.progress {
+    background-color: var(--color-bg-secondary);
+}
+.progress-bar {
+    background: linear-gradient(90deg, var(--color-accent-blue), #58a6ff);
+}
+.spinner {
+    animation: spinner-rotate 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+
+/* Badges & Tags */
+.badge-filled, .chip {
+    background-color: var(--color-bg-tertiary);
+}
+.badge-primary.badge-filled {
+    background: linear-gradient(135deg, var(--color-accent-blue), #415A77);
+    color: var(--color-text-primary);
+    border: none;
+}
+
+/* Modals & Dialogs */
+.modal-backdrop, .dialog-overlay {
+    background-color: rgba(13, 27, 42, 0.7);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}

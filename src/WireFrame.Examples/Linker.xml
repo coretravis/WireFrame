@@ -1,0 +1,9 @@
+﻿<linker>
+	<assembly fullname="WireFrame.Examples">
+		<!-- Preserve all components with route attributes -->
+		<type fullname="WireFrame.Examples.*" preserve="all" />
+	</assembly>
+	<assembly fullname="WireFrame.UI">
+		<type fullname="WireFrame.UI.*" preserve="all" />
+	</assembly>
+</linker>
